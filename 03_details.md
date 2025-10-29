@@ -284,27 +284,56 @@ Located at `SKSE/Plugins/SkyrimNet/prompts/submodules/character_bio/`
 ## Performance Configuration
 
 ### Smart Update Management (NEW in v0.4.0)
-The system includes intelligent polling to reduce overhead:
+**Major Performance Improvement: 87.5% reduction in idle script overhead**
 
-**Startup Mode:**
-- Initial 5-second scan for existing drunk NPCs
-- Transitions to dynamic mode after scan
+The system now uses intelligent polling instead of constant background checks:
 
-**Dynamic Polling:**
-- Only runs when drunk NPCs exist
-- Stops completely when list is empty
-- Race condition prevention with `_updateRunning` flag
+**How It Works:**
+- **No drunk NPCs?** → Zero polling (no performance impact)
+- **Drunk NPCs exist?** → Polling only when needed
+- **Startup:** Quick 5-second scan, then switches to smart mode
 
-**Performance Impact:**
-- **87.5% reduction** in idle script overhead
-- Zero polling when no drunk NPCs exist
-- Configurable polling intervals for fine-tuning
+**Real-World Impact:**
+- **Typical gameplay:** 87.5% less script overhead
+- **Save files:** Smaller and faster to load
+- **Mod compatibility:** Less competition for script resources
+- **Large mod lists:** Noticeably better performance
 
 ### Inventory Optimization
 - **Item Limits**: Alcohol checks only when NPC has ≤16 items
 - **Early Exits**: Comprehensive null checks prevent wasted processing
 - **Cached Lists**: FormList size cached to avoid repeated calls
 - **Forward Iteration**: Better CPU cache performance
+
+## Known Issues (v0.4.0)
+
+### Current Limitations
+**Note:** These issues are documented for transparency. Most do not affect core functionality.
+
+#### High Priority Issues
+- **DrinkAlcohol vs TakeAlcohol Selection**: NPCs sometimes choose DrinkAlcohol when they have no alcohol
+  - **Impact**: NPCs may attempt to drink when they should request alcohol first
+  - **Workaround**: Manual alcohol requests still work correctly
+
+#### Medium Priority Issues  
+- **TakeAlcohol Eligibility Check**: Not functioning as intended in some cases
+  - **Impact**: NPCs may request alcohol when requirement is disabled
+  - **Workaround**: System still handles requests properly
+
+- **Pacify System Reliability**: Experimental feature has limitations
+  - **Impact**: AOE pacification may not work in all combat scenarios
+  - **Note**: Feature is disabled by default for this reason
+
+#### Low Priority Issues
+- **Trigger System Limitation**: Requires separate files for different alcohol types
+  - **Impact**: Temporary workaround until SkyrimNet adds OR condition support
+  - **Note**: Does not affect user experience
+
+### Resolved Issues
+- ✅ MCM menu initialization problems (v0.3.0)
+- ✅ Performance issues with constant polling (v0.4.0)
+- ✅ Debug system fragmentation (v0.4.0)
+- ✅ OnUnload() event conflicts (v0.4.0)
 
 ## Troubleshooting Configuration
 

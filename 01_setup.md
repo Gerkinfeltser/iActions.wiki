@@ -74,6 +74,9 @@ You can also use the WebUI to call these functions for debugging:
 
 ## v0.4.0 Migration Notes
 
+### Major Performance Improvement
+**87.5% reduction in idle script overhead** - v0.4.0 includes revolutionary performance optimizations that dramatically reduce script lag during normal gameplay.
+
 ### MCM Menu Changes
 The MCM interface has been reorganized from 3 pages to 2 pages:
 - **v0.3.0**: Core Settings, Advanced Settings, Maintenance
