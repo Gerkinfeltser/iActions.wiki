@@ -479,6 +479,48 @@ EndFunction
 
 ## Performance Optimizations
 
+### Performance Logging System (Developer Feature)
+
+**Property:** `EnablePerformanceLogging` (default: False)
+**Access:** Creation Kit only (not exposed in MCM)
+**Purpose:** Logs execution time for performance-critical functions
+
+**Implementation:**
+```papyrus
+Function LogPerformance(String functionName, Float startTime)
+    If EnablePerformanceLogging && Lib.EnableDebugNotify
+        Float elapsed = (Utility.GetCurrentRealTime() - startTime) * 1000.0 ; Convert to milliseconds
+        LogAlert("PERF: " + functionName + " took " + elapsed + "ms", True)
+    EndIf
+EndFunction
+```
+
+**Example Usage:**
+```papyrus
+Form Function GetAlcoholItem(Actor akActor)
+    Float startTime = Utility.GetCurrentRealTime()
+    
+    ; ... function logic ...
+    
+    LogPerformance("GetAlcoholItem", startTime)
+    Return result
+EndFunction
+```
+
+**Example Output:**
+```
+[iAct PERF] GetAlcoholItem took 2.3ms
+[iAct PERF] FindTransferredItem took 5.1ms
+```
+
+**When to Enable:**
+- Profiling script performance during development
+- Debugging lag issues with large mod lists
+- Optimizing inventory scanning operations
+- Identifying performance bottlenecks
+
+**Performance Impact:** Minimal overhead from `Utility.GetCurrentRealTime()` calls. The logging only occurs when both `EnablePerformanceLogging` AND `EnableDebugNotify` are true.
+
 ### Inventory Transfer Detection Optimization (v0.4.0)
 
 The alcohol provisioning system uses a **16-item scan limit** to prevent script lag when detecting transferred items:
@@ -678,7 +720,7 @@ ElseIf option == _oidUninstall
 EndIf
 ```
 
-### Why WebUI Uninstall is Incomplete
+### Why WebUI Uninstall Was Incomplete (v0.3.0 and Earlier)
 
 **WebUI limitations:**
 - Can only call individual script functions directly
@@ -697,19 +739,94 @@ EndIf
 
 **Result:** Incomplete cleanup that may cause issues on save reload or mod reinstallation.
 
+---
+
+### WebUI Bridge Functions (v0.4.0) - Solution
+
+**Problem:** WebUI can only call individual script functions directly, missing the Bootstrap orchestration layer.
+
+**Solution:** Bridge functions in MCM that internally call `Bootstrap.Shutdown()` to provide complete cleanup.
+
+**Implementation:** Located in `iActions_MCM.psc`
+
+```papyrus
+; Bridge function that provides complete cleanup via Bootstrap
+Function WebUI_PrepareForUninstall()
+    iActions_BootstrapAlias bootstrapScript = 
+        BootstrapQuest.GetAliasByName("BootstrapAlias") as iActions_BootstrapAlias
+    
+    If bootstrapScript
+        bootstrapScript.Shutdown()  ; Complete orchestrated cleanup
+        Debug.Notification("Uninstall complete. Save your game, exit Skyrim completely, then disable the mod ESP in MO2.")
+    Else
+        Debug.Notification("ERROR - Bootstrap not found. Contact mod author.")
+    EndIf
+EndFunction
+
+; Additional WebUI bridge functions for debugging
+Function WebUI_ListDrunkNPCs()
+    DrunkSystem.ListDrunkMembersNotify()
+EndFunction
+
+Function WebUI_ClearAllDrunkNPCs()
+    DrunkSystem.ClearAllDrunkMembersNotify()
+EndFunction
+
+Function WebUI_ScanAndFixOrphanedDrunks()
+    DrunkSystem.ScanAndFixOrphanedDrunksNotify()
+EndFunction
+```
+
+**What This Solves:**
+
+| Component | v0.3.0 WebUI | v0.4.0 WebUI Bridge | MCM Method |
+|-----------|--------------|---------------------|------------|
+| DrunkSystem cleanup | ✅ | ✅ | ✅ |
+| Lib.Cleanup() | ❌ | ✅ | ✅ |
+| Decorators.Cleanup() | ❌ | ✅ | ✅ |
+| Quest shutdown | ❌ | ✅ | ✅ |
+| **Result** | **Incomplete** | **Complete** | **Complete** |
+
+**WebUI Access Path:**
+1. Game Data Explorer → Quests
+2. Find "SKI_ConfigManagerQuest"
+3. View Scripts → "iActions_MCM"
+4. Execute desired `WebUI_*` function
+
+**Benefits:**
+- WebUI users get the same complete cleanup as MCM users
+- Single source of truth (Bootstrap.Shutdown) for all uninstall methods
+- Maintains separation of concerns (MCM handles UI, Bootstrap handles orchestration)
+- Future-proof pattern for other WebUI-accessible functionality
+
+**Design Pattern:**
+```
+WebUI Request
+     ↓
+iActions_MCM.WebUI_PrepareForUninstall()
+     ↓
+Bootstrap.Shutdown()
+     ↓
+[✓] DrunkSystem.PrepareForUninstall()
+[✓] Lib.Cleanup()
+[✓] Decorators.Cleanup()
+[✓] Stop all quests
+```
+
 ### Best Practices
 
 **For mod users:**
-- ALWAYS use the MCM uninstall button
-- NEVER call cleanup functions directly via WebUI
+- Use MCM (Method 1) or WebUI bridge functions (Method 2) for uninstallation
+- NEVER call `DrunkSystem.PrepareForUninstall()` directly via WebUI (use `WebUI_PrepareForUninstall()` on MCM instead)
 - Exit Skyrim completely after uninstalling
 - Save before and after uninstall
 
 **For mod developers:**
 - Use centralized orchestration for complex cleanup
+- Provide WebUI bridge functions for debugging/maintenance tools
 - Document internal-only functions (like PrepareForUninstall)
 - Provide clear user-facing uninstall instructions
-- Test uninstall/reinstall cycles thoroughly
+- Test uninstall/reinstall cycles thoroughly via both MCM and WebUI methods
 
 ## Bootstrap System Enhancements (v0.4.0)
 

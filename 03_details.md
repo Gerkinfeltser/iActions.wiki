@@ -170,6 +170,7 @@ For mod developers or advanced users who need to modify settings via Creation Ki
 ### iActions_DrunkSystem Properties
 - `Lib` - Reference to iActions_Lib quest for shared utilities
 - `DrunkFaction` - Tracks intoxication state and rank
+- `DrunkSpell` - Dummy spell used as OAR animation condition (applied at Drunk level and above)
 - `iActions_AlcoholList` - FormList defining what items count as alcohol for drinking
 - `RequireAlcohol` - Whether NPCs must have alcohol in inventory to get drunk (default: True)
 - `EnableAutoSobering` - Whether automatic decay is enabled (default: True)
@@ -184,7 +185,7 @@ For mod developers or advanced users who need to modify settings via Creation Ki
 - `LocTypeInn` - Keyword for inn location detection
 - `PlayerIsInInn` - Dynamic property tracking player location
 - `EffectiveRequireAlcohol` - Computed property for prompts (location-aware)
-- `EnablePerformanceLogging` - Whether to log performance metrics (default: False)
+- `EnablePerformanceLogging` - Developer-only: Logs function execution times in milliseconds (default: False)
 
 ### iActions_Lib Properties
 - `RespondDirectlyToActions` - Whether actions trigger immediate responses (default: True)

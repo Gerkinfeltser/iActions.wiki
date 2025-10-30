@@ -14,6 +14,13 @@
 
 **Note**: Without OAR and the drunk animation mod, NPCs will enter drunk faction but won't display animations. A legacy idle-based fallback exists but is disabled by default.
 
+### Drunk Animation System
+The mod uses a dummy spell (`iActions_DrunkSpell`) as a condition for OAR drunk animations:
+- **When Applied**: NPCs at "Drunk" level and above (rank ÷ PointsPerLevel > 0)
+- **Effect**: Triggers OAR drunk animations via conditional system
+- **Required**: Must be properly configured in ESP for animations to work
+- **No Gameplay Effect**: The spell itself has no magicka cost or duration - it's purely for OAR detection
+
 ## Installation
 
 1. Install all requirements listed above
@@ -55,9 +62,13 @@ After installation, access the MCM menu:
 
 ⚠️ **IMPORTANT**: This mod uses StorageUtil to track drunk NPCs across your save. Always run cleanup before disabling the mod, or NPCs may remain permanently stuck in drunk animations.
 
-### MCM Method (REQUIRED)
+**Both methods below provide complete cleanup.** Choose whichever is more convenient for you.
 
-**This is the ONLY correct uninstall method.** The MCM uninstall function orchestrates complete cleanup across all mod systems.
+---
+
+### Method 1: MCM (Recommended)
+
+**Why recommended:** Most convenient for typical gameplay situations.
 
 1. Open MCM menu in-game
 2. Navigate to "SkyrimNet iActions [Drunk+]" → "Configuration" page
@@ -67,7 +78,31 @@ After installation, access the MCM menu:
 6. **Exit Skyrim completely** (to desktop)
 7. Disable `SkyrimNet_iActions.esp` in your mod manager
 
-**What gets cleaned up:**
+---
+
+### Method 2: WebUI (Alternative)
+
+**When to use:** If MCM is broken, or you prefer the WebUI for debugging.
+
+**⚠️ CRITICAL:** Use the NEW `WebUI_PrepareForUninstall()` function (added in v0.4.0). This provides the same complete cleanup as MCM.
+
+**WebUI Access Steps:**
+1. Open SkyrimNet's WebUI **Game Data Explorer** interface
+2. Click the **📜 Quests** button
+3. Find **"iActions MCM"** and click the **🔍 View Scripts** button
+4. Click the **"iActions_MCM"** entry to expand it
+5. Find **"WebUI_PrepareForUninstall"** and click the green **"Execute Function"** button
+6. Refocus Skyrim and wait for notification: **"[iAct] Uninstall complete. Save your game, exit Skyrim, then disable the mod."**
+7. **Save your game**
+8. **Exit Skyrim completely** (to desktop)
+9. Disable `SkyrimNet_iActions.esp` in your mod manager
+
+**DO NOT use the old WebUI method** (calling `PrepareForUninstall()` directly on DrunkSystem script). That method is incomplete and deprecated.
+
+---
+
+### What Gets Cleaned Up (Both Methods)
+
 - ✅ All drunk NPCs sobered
 - ✅ All inventory transfer snapshots cleared
 - ✅ All StorageUtil tracking data removed
@@ -76,23 +111,25 @@ After installation, access the MCM menu:
 - ✅ All quests stopped (Main, MCM, Bootstrap)
 - ✅ All script instances shut down
 
-### ⚠️ WebUI Method is NOT Supported
+---
 
-**Do NOT use WebUI for uninstallation.** The WebUI can only call individual script functions, which results in incomplete cleanup:
+### Troubleshooting Uninstall Issues
 
-❌ Lib cleanup not executed (hotkeys remain registered)  
-❌ Decorators cleanup not executed  
-❌ Quests not stopped  
-❌ MCM quest continues running  
-❌ Bootstrap quest continues running  
+**If MCM method fails:**
+- Try the WebUI method instead
+- Or: Reinstall the mod, run uninstall again, then disable
 
-**If MCM is broken:**
-1. Try reinstalling the mod
-2. Load a save from before MCM broke
-3. Run MCM uninstall
-4. Then disable the mod
+**If WebUI method fails:**
+- Try the MCM method instead
+- Check that you're calling `WebUI_PrepareForUninstall()` on the `iActions_MCM` script (NOT on DrunkSystem)
 
-**Last resort:** If MCM is completely inaccessible and reinstalling doesn't fix it, you can manually clean using console commands, but this requires advanced knowledge. Ask for help on the mod's support thread.
+**If you disabled the mod WITHOUT running uninstall first:**
+1. Re-enable the mod
+2. Load your most recent save from before you disabled it
+3. Run uninstall via MCM or WebUI
+4. Save your game
+5. Exit Skyrim completely
+6. Now disable the mod properly
 
 ## Post-Uninstall: Expected Warnings
 
