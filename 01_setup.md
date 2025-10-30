@@ -33,9 +33,11 @@ After installation, access the MCM menu:
 
 ## Safe Uninstallation
 
-⚠️ **IMPORTANT**: This mod uses StorageUtil to track drunk NPCs across your save. **"Save corruption" refers to NPCs remaining stuck in the drunk faction without proper tracking** - they won't automatically sober up and may stay permanently drunk.
+⚠️ **IMPORTANT**: This mod uses StorageUtil to track drunk NPCs across your save. Always run cleanup before disabling the mod, or NPCs may remain permanently stuck in drunk animations.
 
-### For v0.3.0+ users (Recommended - MCM Method):
+**Choose ONE method below** - both achieve the same result:
+
+### Method 1: MCM (Recommended)
 1. Open MCM menu in-game
 2. Navigate to "SkyrimNet iActions [Drunk+]" → "Configuration" page
 3. Click "Prepare for Uninstall" → Confirm with "Yes"
@@ -43,7 +45,9 @@ After installation, access the MCM menu:
 5. Save your game
 6. Disable `SkyrimNet_iActions.esp` in your mod manager
 
-### Alternative (WebUI Method):
+### Method 2: WebUI (Alternative)
+Use this method if MCM is unavailable or broken:
+
 1. Open SkyrimNet's WebUI **Game Data Explorer** interface
 2. Click the **📜 Quests** button
 3. Find **"iActions for SkyrimNet (Drunk & Misc)"** and click the **🔍 View Scripts** button
@@ -52,11 +56,6 @@ After installation, access the MCM menu:
 6. Refocus Skyrim and wait for confirmation: **"iActions: Uninstall cleanup complete. Safe to disable mod."**
 7. Save your game
 8. Disable `SkyrimNet_iActions.esp` in your mod manager
-
-### For users upgrading from v0.1.0 or earlier:
-The OnInit function automatically scans for and fixes "orphaned" drunk NPCs from previous versions, adding them back to the tracking system. No manual intervention needed.
-
-**Do not skip the uninstall steps** or drunk NPCs may remain permanently stuck in drunk animations without the ability to naturally sober up.
 
 ## Debug Functions
 
@@ -74,9 +73,6 @@ You can also use the WebUI to call these functions for debugging:
 
 ## v0.4.0 Migration Notes
 
-### Major Performance Improvement
-**87.5% reduction in idle script overhead** - v0.4.0 includes revolutionary performance optimizations that dramatically reduce script lag during normal gameplay.
-
 ### MCM Menu Changes
 - **v0.3.0**: Core Settings, Maintenance
 - **v0.4.0**: Drunk Behavior, Configuration (includes maintenance functions)
@@ -87,8 +83,11 @@ If you experience MCM menu issues after upgrading:
 3. Install v0.4.0 on a clean save
 
 ### Default Setting Changes
-- **Auto-Take Alcohol**: Now defaults to **OFF** (was ON in earlier v0.4.0 development)
+- **Auto-Take Alcohol**: Now defaults to **OFF** (was ON in earlier development)
 - **Cooldowns**: Increased from 15 seconds to 20 seconds for all major actions
 - **Terminology**: "Booze" changed to "Alcohol" throughout the interface
+
+### Upgrading from v0.1.0 or earlier
+The OnInit function automatically scans for and fixes "orphaned" drunk NPCs from previous versions, adding them back to the tracking system. No manual intervention needed.
 
 For additional troubleshooting, see the [Reference](05_reference.md) page for known issues and solutions.

@@ -1,12 +1,37 @@
 # SkyrimNet iActions - User Documentation
 
+## In This Guide:
+1. [How Drinking Works](#how-drinking-works)
+2. [Enhanced Drunk System](#enhanced-drunk-system)
+3. [Unified Alcohol Interaction System](#unified-alcohol-interaction-system)
+4. [Additional Actions](#additional-actions)
+5. [Player Features](#player-features)
+6. [AI Integration Examples](#ai-integration-examples)
+
+---
+
+## How Drinking Works
+
+When NPCs want to drink alcohol, the mod follows this flow:
+
+1. **NPC wants to drink** → AI evaluates if NPC has alcohol in inventory
+2. **Has alcohol?** → Triggers **DrinkAlcohol** action (consumes from inventory)
+3. **No alcohol?** → Shows **4-option dialog** asking player how to handle the request
+4. **Player responds** → Alcohol transferred (or not) based on player choice
+
+This system gives you complete control over when and how NPCs get drunk.
+
+---
+
 ## Overview
 
-SkyrimNet iActions adds dynamic NPC drunk states with OAR-driven animations, automatic sobering, and additional utility actions. The system integrates with SkyrimNet's AI to create "realistic" drinking scenarios and social interactions.
+SkyrimNet iActions adds dynamic NPC drunk states with OAR-driven animations, automatic sobering, and additional utility actions. The system integrates with SkyrimNet's AI to create realistic drinking scenarios and social interactions.
 
 ## Enhanced Drunk System
 
-The drunk system makes NPCs visibly intoxicated with swaying animations based on dialogue context, using a faction rank system to track intoxication levels with automatic decay. **NOTE: These animations are only applied to levels "drunk" & above (new behavior for v0.4.0).**
+The drunk system makes NPCs visibly intoxicated with swaying animations based on dialogue context. It uses a faction rank system to track intoxication levels with automatic decay.
+
+**NOTE:** Animations are only applied to "drunk" level and above (new behavior for v0.4.0).
 
 ### DrinkAlcohol Action
 **Triggers:**
@@ -18,10 +43,10 @@ The drunk system makes NPCs visibly intoxicated with swaying animations based on
 **Effect:** 
 - Adds NPC to `DrunkFaction` or increments rank (if already drunk)
 - Consumes alcohol item from NPC's inventory (if RequireAlcohol enabled)
-- Triggers OAR drunk animations based on faction membership drunk & above
+- Triggers OAR drunk animations based on faction membership (drunk level and above)
 - Stumble effect for heavily intoxicated NPCs (black-out drunk level)
 - In-game notification showing drunk level and remaining alcohol count
-- **Cooldown**: Configurable cooldown prevents drink spamming (default: 20 seconds in v0.4.0)
+- **Cooldown**: 20 seconds (configurable via MCM)
 
 ### Alcohol Inventory System
 When `RequireAlcohol` is enabled (default, configurable via MCM), NPCs must have alcohol in their inventory to get drunk:
@@ -30,14 +55,14 @@ When `RequireAlcohol` is enabled (default, configurable via MCM), NPCs must have
 - **When Enabled** (default): NPCs must have alcohol items to get drunk
 - **When Disabled**: NPCs can get drunk without alcohol (like v0.1.0 behavior)
 - **Real-time Toggle**: Changes apply immediately to new drink attempts
-- **Detection**: Uses `iActions_AlcoholList` FormList to define valid alcohol items (See [iActions_AlcoholList](03_details#iactions_alcohollist) for the complete list)
+- **Detection**: Uses `iActions_AlcoholList` FormList to define valid alcohol items (See FormList Configuration in [Configuration Details](03_details.md))
 - **Consumption**: NPCs equip and "drink" actual alcohol items from their inventory
 - **Tracking**: Shows remaining alcohol count in notifications
 - **AI Integration**: Prompt system shows alcohol inventory status to help AI understand drinking capability
 - **Failure Handling**: If no alcohol found, shows "has no alcohol to drink!" message
 
-### Location-Based Alcohol System (NEW in v0.4.0)
-The system now includes location-aware alcohol requirements:
+### Location-Based Alcohol System
+The system includes location-aware alcohol requirements:
 
 - **Inn/Tavern Detection**: Automatically detects when player is in an inn or tavern
 - **Optional Override**: Can disable alcohol requirement in inns via MCM setting
@@ -80,7 +105,7 @@ The system uses configurable point-based progression with automatic decay:
 - **Use Case**: Disable for permanent drunk NPCs or specific roleplay scenarios
 - **Real-time Toggle**: Can be changed during gameplay without affecting existing drunk NPCs
 
-**Drunk Cap System (NEW in v0.4.0):**
+**Drunk Cap System:**
 - **Optional Limit**: Can enable maximum drunk level enforcement
 - **MCM Control**: Toggle "Enable Drunk Level Cap" in Drunk Behavior settings
 - **Confirmation Dialog**: Warns about irreversible reduction when enabling cap
@@ -101,17 +126,9 @@ The system uses configurable point-based progression with automatic decay:
 - In-game notification: "is sobering up"
 - `EvaluatePackage()` call to refresh AI behavior
 
-## Unified Alcohol Interaction System (NEW in v0.4.0)
+## Unified Alcohol Interaction System
 
-The alcohol interaction system has been completely refactored into a unified, intelligent dialog system that gives players granular control over how NPCs acquire drinks.
-
-### TakeAlcohol Action
-**Triggers:**
-- When NPC wants to drink but has no alcohol in inventory
-- When NPCs mention wanting a drink or asking for alcohol
-- Social drinking scenarios where NPCs request drinks from others
-
-**Priority:** 8
+The alcohol interaction system gives players granular control over how NPCs acquire drinks through an intelligent dialog system.
 
 ### The Dialog System
 
@@ -190,7 +207,7 @@ When an NPC requests alcohol, players see this dialog:
 **Scenario 1: Player Has No Alcohol (Alcohol Required)**
 - Dialog never shown, user notified, NPC gets nothing
 
-**Scenario 2: Player Selects Non-Alcohol Item/Non-Valid-Alcohol (Manual Mode)**
+**Scenario 2: Player Selects Non-Alcohol Item (Manual Mode)**
 - Humorous message, NPC does NOT drink (no valid alcohol)
 
 **Scenario 3: Player Cancels Inventory (Manual Mode)**
@@ -209,7 +226,7 @@ When an NPC requests alcohol, players see this dialog:
 **Priority:** 8
 
 **Effect:** 
-- Removes embedded arrows and crossbow bolts from the character using iActions_Lib.ClearExtraArrows
+- Removes embedded arrows and crossbow bolts from the character
 - Works on both self-extraction and extraction by others
 - Provides visual cleanup of combat aftermath
 - In-game notification: "arrow/bolts have been extracted"
@@ -225,10 +242,9 @@ When an NPC requests alcohol, players see this dialog:
 - Causes NPC to stumble and fall using standalone stumble effect
 - Works independently of the drunk system for various scenarios
 - Provides visual feedback for loss of balance
-- Uses iActions_Lib.StumbleStandalone_Execute for standalone execution
-- **Cooldown**: Configurable cooldown prevents stumble spamming (default: 20 seconds in v0.4.0)
+- **Cooldown**: 20 seconds (configurable via MCM)
 
-### AggressivelyComply Action (EXPERIMENTAL - v0.4.0)
+### AggressivelyComply Action (EXPERIMENTAL)
 **Status:** DISABLED BY DEFAULT - Not fully tested
 
 **Triggers:**
@@ -245,10 +261,10 @@ When an NPC requests alcohol, players see this dialog:
 
 ## Player Features
 
-### Force Push System (v0.3.0+)
+### Force Push System
 
-#### Player Force Push Feature:
 **Default Key Binding**: Unbound (configurable via MCM)
+
 **Effect**: 
 - Physics-based pushing of objects and NPCs under crosshair
 - Mass-based impulse calculations for realistic effects
@@ -267,26 +283,25 @@ When an NPC requests alcohol, players see this dialog:
 
 ## Configurable Action Cooldowns
 
-All major actions have configurable cooldowns via MCM:
+All major actions have configurable cooldowns via MCM. For complete MCM settings reference, see [Configuration Details](03_details.md).
 
 **DrinkAlcohol Cooldown:**
-- Default: 20 seconds (increased from 8s in v0.3.0)
+- Default: 20 seconds
 - Range: 1-300 seconds  
 - Prevents drink spamming by same NPC
-- Updates SkyrimNet immediately when changed
 
 **Stumble & Fall Cooldown:**
-- Default: 20 seconds (increased from 8s in v0.3.0)
+- Default: 20 seconds
 - Range: 1-300 seconds
-- Prevents stumble spamming by same NPC  
-- Updates SkyrimNet immediately when changed
+- Prevents stumble spamming by same NPC
 
 **Real-time Updates**: Cooldown changes apply immediately to new action attempts
 
 ## Debug Features
 
-### Enhanced Debug Mode (v0.4.0)
+### Enhanced Debug Mode
 **Purpose**: Display detailed system information during gameplay
+
 **Access**: MCM Configuration → "Enable Debug Notifications"
 
 **When Enabled:**
@@ -299,13 +314,12 @@ All major actions have configurable cooldowns via MCM:
 **Example Debug Output:**
 - "Lyne is drunk (rank 3/6, Plastered level)"
 - "Force push on Brynjolf: rank 2/6 (Drunk level)"
-- Shows both current rank and maximum possible rank for context
 
 **Performance**: Minimal impact, safe to leave enabled for regular gameplay
 
 ## Enhanced LLM Integration
 
-The mod includes an improved prompt file (`SKSE/Plugins/SkyrimNet/prompts/submodules/character_bio/1020_iaction_drunk.prompt`) that **automatically exposes drunk state and alcohol inventory to the LLM**.
+The mod includes an improved prompt file that **automatically exposes drunk state and alcohol inventory to the LLM**.
 
 **How it works:**
 - Uses `get_faction_rank()` decorator to check `DrunkFaction` membership
@@ -367,11 +381,10 @@ NPC: "Why not!" *drinks again*
 *NPC makes increasingly poor decisions*
 ```
 
-### TakeAlcohol (New Dialog System):
+### Requesting Alcohol (Dialog System):
 ```
 Player: "Anyone have a drink?"
 NPC: "I'd love one, but I'm out! Could you spare some ale?"
-[AI triggers TakeAlcohol action]
 [Dialog appears: "Someone is asking you for a drink..."]
 [Player selects: "Yes, give them a drink"]
 [Notification: "Player gives ale to Lyne"]
@@ -406,11 +419,11 @@ NPC: *stumbles drunkenly*
 
 ### Automatic Cleanup
 - **Smart Polling**: NPCs gradually sober up every 5 minutes automatically (can be disabled)
-- **Performance Optimized**: System only polls when drunk NPCs exist (87.5% idle overhead reduction)
+- **Performance Optimized**: System only polls when drunk NPCs exist
 - **Emergency Functions**: Manual cleanup available via MCM or WebUI
 
 ### Cooldown Protection
-- **Configurable Cooldowns**: Prevents action spamming (20 seconds default in v0.4.0)
+- **Configurable Cooldowns**: Prevents action spamming (20 seconds default)
 - **Per-NPC Tracking**: Each NPC has individual cooldown timers
 - **Real-time Updates**: Changes apply immediately
 

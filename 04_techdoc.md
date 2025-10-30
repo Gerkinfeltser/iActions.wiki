@@ -61,31 +61,29 @@ The mod uses a modular design with clear separation of concerns for maintainabil
 └─────────────────────────────────────────┘
 ```
 
-## Smart Update Management System (NEW in v0.4.0)
+## Smart Update Management System (v0.4.0)
 
-### 🚀 Performance Breakthrough: 87.5% Reduction in Idle Script Overhead
+v0.4.0 introduces smart polling that reduces unnecessary background processing.
 
-v0.4.0 introduces revolutionary smart polling that eliminates unnecessary background processing.
-
-#### How It Works
+### How It Works
 - **No drunk NPCs?** → **Zero polling** (no performance impact)
 - **Drunk NPCs exist?** → Polling only when actually needed
 - **Startup:** Quick 5-second scan, then switches to smart mode
 
-#### Performance Impact
+### Performance Impact
 
 | Scenario | v0.3.0 | v0.4.0 | Improvement |
 |----------|--------|--------|-------------|
 | **No drunk NPCs** | Constant polling | **Zero polling** | **∞ improvement** |
 | **Typical gameplay** | 80% wasted cycles | 10% wasted cycles | **87.5% reduction** |
 
-#### Real-World Benefits
+### Real-World Benefits
 - **Dramatically less script lag** during normal gameplay
 - **Smaller, faster save files**
 - **Better compatibility** with other script-heavy mods
 - **Noticeable performance boost** on large mod lists
 
-## Location-Based Alcohol System (NEW in v0.4.0)
+## Location-Based Alcohol System (v0.4.0)
 
 ### Implementation Details
 
@@ -125,10 +123,10 @@ EndFunction
 - **Computed Properties**: Simplifies prompt logic by moving complexity to scripts
 - **Keyword-Based Detection**: Efficient location checking using Skyrim's keyword system
 
-## Unified Alcohol Interaction System (NEW in v0.4.0)
+## Unified Alcohol Interaction System (v0.4.0)
 
 ### Complete Refactoring
-The alcohol interaction system was completely rewritten from separate auto/manual modes into a dialogbox/MCM menu item.
+The alcohol interaction system was completely rewritten from separate auto/manual modes into a unified dialog/MCM system.
 
 ### New Helper Functions
 
@@ -237,11 +235,12 @@ Function PlayAnim(Actor akActor, String asAnim = "", Bool abChainTakeAndDrink = 
 EndFunction
 ```
 
-### FNIS Integration (Complete but Deferred)
-- **Infrastructure Ready**: All animation systems tested and working
+### FNIS Integration (Functional but Disabled)
+- **Development Status**: Tested and working in development builds
 - **Behavior Files**: FNIS_SkyrimNet_iActions_Behavior.hkx generated successfully
 - **Animation Assets**: iActDrinkUp.hkx integrated
-- **Status**: Deferred to v0.5.0 per developer decision
+- **Release Status**: Disabled in v0.4.0 to limit scope and ensure stability
+- **Timeline**: Planned for v0.5.0 after additional testing and polish
 
 ## Centralized Systems (v0.4.0)
 
@@ -418,11 +417,8 @@ EndEvent
 - **Duration**: Temporary effect with relationship changes
 - **Integration**: Uses PotentialFollowerFaction for compatibility
 
-### Known Limitations
-- **Partial Effectiveness**: Enemies within AOE radius pacify initially
-- **Re-engagement Risk**: Unaffected faction members may pull pacified NPCs back into combat
-- **LLM Dependency**: Action selection relies on AI correctly interpreting player intent
-- **Status**: Disabled by default pending further testing
+### Status & Limitations
+See [Known Issues](05_reference.md#known-issues) for current limitations and testing status. Disabled by default pending further testing.
 
 ## OAR Integration
 

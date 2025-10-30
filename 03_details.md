@@ -1,10 +1,10 @@
 # SkyrimNet iActions - Configuration Details
 
-## MCM Configuration (v0.4.0+)
+## MCM Configuration
 
-All settings are easily configurable in-game via the MCM interface with real-time updates - no game restart required.
+All settings are configurable in-game via MCM. Changes apply immediately without restarting.
 
-### MCM Page Structure (v0.4.0)
+### MCM Page Structure
 
 The MCM interface has been reorganized for better usability:
 
@@ -29,15 +29,15 @@ The MCM interface has been reorganized for better usability:
   - When disabled: NPCs can get drunk without alcohol (v0.1.0 behavior)
   - Real-time toggle: Changes apply immediately to new drink attempts
 
-- **Disable Alcohol Requirement in Inns** (NEW in v0.4.0)
+- **Disable Alcohol Requirement in Inns**
   - Default: **Disabled**
   - Effect: Waives alcohol requirement when player is in inn/tavern
   - Location detection: Automatic using inn keywords
   - Immersive feature: NPCs can drink "on the house" in taverns
 
 ### Auto-Take Alcohol
-- **Auto-Take Alcohol** (Updated in v0.4.0)
-  - Default: **Disabled** (changed from True in early development)
+- **Auto-Take Alcohol**
+  - Default: **Disabled**
   - Effect: When enabled, NPCs automatically receive alcohol from player without dialog
   - When disabled: Players see 4-option dialog for each request
   - Recommendation: Keep disabled for better user control
@@ -49,7 +49,7 @@ The MCM interface has been reorganized for better usability:
   - When disabled: NPCs remain drunk until manually sobered
   - Real-time toggle: Starts/stops polling immediately
 
-- **Enable Drunk Level Cap** (NEW in v0.4.0)
+- **Enable Drunk Level Cap**
   - Default: **Enabled**
   - Effect: Enforces maximum drunk level (prevents unlimited progression)
   - Confirmation dialog: Warns about irreversible reduction when enabling
@@ -86,20 +86,20 @@ The MCM interface has been reorganized for better usability:
 ## Configuration Page Settings
 
 ### Debug Options
-- **Enable Debug Notifications** (Updated in v0.4.0)
+- **Enable Debug Notifications**
   - Default: **Disabled**
   - Effect: Shows detailed system information during gameplay
   - Centralized system: Controls debug for all iActions features
   - Uses: Force push drunk levels, rank transitions, setting changes
 
-- **Respond Directly to Actions** (NEW in v0.4.0)
+- **Respond Directly to Actions**
   - Default: **Disabled**
   - Effect: Actions trigger immediate character responses via DirectNarration
   - When enabled: More immersive feedback
   - When disabled: Standard notifications only
 
 ### Action Cooldowns
-All cooldowns have been increased in v0.4.0 (from 15s to 20s):
+All cooldowns increased to 20 seconds in v0.4.0:
 
 - **Drink Alcohol Cooldown**
   - Default: **20 seconds** (Range: 1-30)
@@ -111,7 +111,7 @@ All cooldowns have been increased in v0.4.0 (from 15s to 20s):
   - Effect: Prevents stumble spamming by same NPC
   - Applies to: Both drunk and non-drunk stumbling scenarios
 
-- **Pacify Cooldown** (NEW in v0.4.0)
+- **Pacify Cooldown**
   - Default: **20 seconds** (Range: 1-30)
   - Effect: Cooldown for experimental AggressivelyComply action
   - Note: Action is disabled by default
@@ -199,7 +199,7 @@ For mod developers or advanced users who need to modify settings via Creation Ki
 - `IdleForceDefaultState` - Force default state animation
 - `IdleDrink` - Drinking animation
 - `IdleWipeBrow` - Wipe brow animation (sobering)
-- `IdleGive` - Give/take animation (NEW in v0.4.0)
+- `IdleGive` - Give/take animation
 
 ### Local Properties (Hardcoded)
 - `VerboseLogging = True` - Debug traces with `[iAct]` prefix
@@ -218,7 +218,7 @@ For mod developers or advanced users who need to modify settings via Creation Ki
 - `stumble_and_fall.yaml` - Stumbling action
 
 ### Experimental Actions
-- `aggressively_comply.yaml` - Pacify action (DISABLED by default in v0.4.0)
+- `aggressively_comply.yaml` - Pacify action (DISABLED by default)
 
 ### Action Configuration Structure
 Each action file contains:
@@ -246,10 +246,10 @@ Defines which items count as alcoholic beverages:
 - Nord Mead
 - Spiced Wine
 - Wine (2 entries)
-- Flin (NEW in v0.4.0)
-- Sujamma (NEW in v0.4.0)
-- Shein (NEW in v0.4.0)
-- Matze (NEW in v0.4.0 - Dragonborn DLC)
+- Flin
+- Sujamma
+- Shein
+- Matze (Dragonborn DLC)
 
 **FormList Features:**
 - Supports potions, food items, or any ingestible with alcohol theme
@@ -276,29 +276,15 @@ Located at `SKSE/Plugins/SkyrimNet/prompts/submodules/character_bio/`
 
 ## Performance Configuration
 
-### Smart Update Management (NEW in v0.4.0)
-**Major Performance Improvement: 87.5% reduction in idle script overhead**
-
-The system now uses intelligent polling instead of constant background checks:
-
-**How It Works:**
-- **No drunk NPCs?** → Zero polling (no performance impact)
-- **Drunk NPCs exist?** → Polling only when needed
-- **Startup:** Quick 5-second scan, then switches to smart mode
-
-**Real-World Impact:**
-- **Typical gameplay:** 87.5% less script overhead
-- **Save files:** Smaller and faster to load
-- **Mod compatibility:** Less competition for script resources
-- **Large mod lists:** Noticeably better performance
-
 ### Inventory Optimization
 - **Item Limits**: Alcohol checks only when NPC has ≤16 items
 - **Early Exits**: Comprehensive null checks prevent wasted processing
 - **Cached Lists**: FormList size cached to avoid repeated calls
 - **Forward Iteration**: Better CPU cache performance
 
-## Known Issues (v0.4.0)
+For detailed performance architecture, see [Technical Documentation](04_techdoc.md).
+
+## Known Issues
 
 ### Current Limitations
 **Note:** These issues are documented for transparency. Most do not affect core functionality.
