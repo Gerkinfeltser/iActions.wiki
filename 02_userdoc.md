@@ -2,8 +2,8 @@
 
 ## In This Guide:
 1. [How Drinking Works](#how-drinking-works)
-2. [Enhanced Drunk System](#enhanced-drunk-system)
-3. [Unified Alcohol Interaction System](#unified-alcohol-interaction-system)
+2. [Alcohol Provisioning](#alcohol-provisioning)
+3. [Enhanced Drunk System](#enhanced-drunk-system)
 4. [Additional Actions](#additional-actions)
 5. [Player Features](#player-features)
 6. [AI Integration Examples](#ai-integration-examples)
@@ -20,6 +20,30 @@ When NPCs want to drink alcohol, the mod follows this flow:
 4. **Player responds** → Alcohol transferred (or not) based on player choice
 
 This system gives you complete control over when and how NPCs get drunk.
+
+---
+
+## Alcohol Provisioning
+
+When an NPC wants to drink but doesn't have alcohol, a simple message box appears asking how you want to handle it:
+
+**Message:** "Someone is asking you for a drink. How would you like to handle this request?"
+
+**Your Options:**
+1. **"Yes, give them a drink"** - Gives them a random drink from your inventory (one time only)
+2. **"Yes (Always do this)"** - Gives them a drink AND enables auto-give for all future requests (skip the dialog)
+3. **"Let me choose"** - Opens trading menu so you can pick which drink to give
+4. **"No, sorry"** - Don't give them anything
+
+**MCM Option:** Toggle "Auto-Take Alcohol" in Configuration page to skip this dialog and always auto-give drinks.
+
+### What Counts as Alcohol?
+
+The mod uses a **FormList** (`iActions_AlcoholList`) to define valid alcoholic beverages. This list includes common drinks like ale, mead, and wine - specifically chosen because they're **non-unique and non-quest items** to avoid breaking quests or causing conflicts.
+
+**Why a FormList?** It's the most straightforward way to handle alcohol detection in Skyrim's scripting system without needing complex keyword checks or external dependencies.
+
+For the complete list of drinks and how to modify it, see [Configuration Details](03_details.md#formlist-configuration).
 
 ---
 
@@ -125,96 +149,6 @@ The system uses configurable point-based progression with automatic decay:
 - Stops drunk animations immediately
 - In-game notification: "is sobering up"
 - `EvaluatePackage()` call to refresh AI behavior
-
-## Unified Alcohol Interaction System
-
-The alcohol interaction system gives players granular control over how NPCs acquire drinks through an intelligent dialog system.
-
-### The Dialog System
-
-When an NPC requests alcohol, players see this dialog:
-
-**Message:** "Someone is asking you for a drink. How would you like to handle this request?"
-
-**Dialog Options:**
-1. **"Yes, give them a drink"** (Index 0)
-   - One-time alcohol transfer from player to NPC
-   - Auto-selects a valid drink from player inventory
-   - Does NOT change future behavior
-   - Player retains control per-interaction
-
-2. **"Yes (Always do this)"** (Index 1)  
-   - Transfers alcohol immediately
-   - **Enables `EnableAutoTakeAlcohol = True`** for all future requests
-   - Future interactions skip dialog (instant transfer)
-   - Can be disabled later in MCM
-   - Persistent preference setting
-
-3. **"Let me choose"** (Index 2)
-   - Opens player inventory for manual selection
-   - Validates item is actually alcohol
-   - Provides feedback for non-alcohol items (with humor)
-   - Waits for inventory close, then processes transfer
-   - Full player control over which drink
-
-4. **"No, sorry"** (Index 3)
-   - Cancels interaction
-   - NPC receives nothing
-   - Graceful exit with notification
-
-### Intelligent Alcohol Acquisition Flow
-
-```
-┌─────────────────────────────────────────┐
-│ NPC Requests Alcohol                    │
-└────────────────┬────────────────────────┘
-                 │
-                 ▼
-    ┌────────────────────────┐
-    │ Is Alcohol Required?   │
-    │ (EffectiveRequireAlcohol)│
-    └─────┬──────────────┬───┘
-          │              │
-      YES │              │ NO
-          │              │
-          ▼              ▼
-┌─────────────────┐  ┌──────────────────┐
-│ Check Player    │  │ Spawn Random     │
-│ Inventory       │  │ Alcohol for NPC  │
-└────┬────────────┘  └────┬─────────────┘
-     │                    │
-     │ Has Alcohol?       │ Success?
-     │                    │
-     ▼                    ▼
-┌─────────────────┐  ┌──────────────────┐
-│ Show Dialog     │  │ NPC Drinks       │
-│ (4 Options)     │  │ Spawned Alcohol  │
-└────┬────────────┘  └──────────────────┘
-     │
-     ▼
-┌─────────────────────────────────┐
-│ Process Based on User Choice    │
-├─────────────────────────────────┤
-│ 0: Transfer once                │
-│ 1: Transfer + Enable Auto-Take  │
-│ 2: Open Inventory (Manual)      │
-│ 3: Cancel                       │
-└─────────────────────────────────┘
-```
-
-### Edge Case Handling
-
-**Scenario 1: Player Has No Alcohol (Alcohol Required)**
-- Dialog never shown, user notified, NPC gets nothing
-
-**Scenario 2: Player Selects Non-Alcohol Item (Manual Mode)**
-- Humorous message, NPC does NOT drink (no valid alcohol)
-
-**Scenario 3: Player Cancels Inventory (Manual Mode)**
-- Graceful exit with notification
-
-**Scenario 4: In Inn with Requirement Disabled**
-- NPC receives spawned alcohol automatically (no dialog needed)
 
 ## Additional Actions
 

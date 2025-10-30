@@ -123,6 +123,194 @@ EndFunction
 - **Computed Properties**: Simplifies prompt logic by moving complexity to scripts
 - **Keyword-Based Detection**: Efficient location checking using Skyrim's keyword system
 
+## Enhanced Inventory Transfer Detection (v0.4.0)
+
+### Direction-Aware Transfer Tracking
+
+The inventory transfer system was significantly enhanced to detect not just *what* was transferred, but *which direction* the transfer occurred.
+
+**New Capabilities:**
+- Detects when player gives items to NPC
+- Detects when player takes items from NPC
+- Handles edge cases where both give and take occur in one transaction
+- Provides contextual feedback based on transfer type
+- Prioritizes alcohol detection over general items
+
+### Transfer Detection Flow
+
+```
+Player opens NPC inventory
+        ↓
+StoreInventorySnapshot()
+  - Takes snapshot of NPC inventory
+  - Prioritizes alcohol items first
+  - Stores up to 16 items max
+        ↓
+Player transfers items
+        ↓
+OnMenuClose("ContainerMenu")
+        ↓
+FindTransferredItemWithDirection()
+  - Compares current inventory to snapshot
+  - Detects items added (player → NPC)
+  - Detects items removed (NPC → player)
+  - Determines primary transfer direction
+        ↓
+Contextual Response:
+  - If player gave alcohol → MakeActorDrunk()
+  - If player gave non-alcohol → Narrate
+  - If player took item → Narrate theft
+```
+
+### Key Functions
+
+#### FindTransferredItemWithDirection()
+**Location:** `iActions_DrunkSystem.psc` (Lines 245-309)
+
+**Purpose:** Detects transferred items AND transfer direction
+
+**Result Variables:**
+```papyrus
+Form _transferItem = None
+Bool _transferIsTransfer = False
+Bool _transferIsGiveDirection = False  ; True = player→NPC, False = player←NPC
+String _transferTransferType = "none"  ; "give", "take", or "none"
+```
+
+**Logic:**
+```papyrus
+Function FindTransferredItemWithDirection(Actor akActor)
+    ; Reset result variables
+    _transferItem = None
+    _transferIsTransfer = False
+    _transferIsGiveDirection = False
+    _transferTransferType = "none"
+    
+    ; Get snapshot
+    String snapshotKey = "iActions_InventorySnapshot_" + akActor.GetFormID()
+    
+    ; Track changes
+    Form giveItem = None  ; Items added to NPC
+    Form takeItem = None  ; Items removed from NPC
+    Int giveCount = 0
+    Int takeCount = 0
+    
+    ; Compare current inventory with snapshot
+    ; ... (detection logic)
+    
+    ; Determine primary transfer direction
+    If giveItem != None && takeItem == None
+        ; Only gave items
+        _transferItem = giveItem
+        _transferIsTransfer = True
+        _transferIsGiveDirection = True
+        _transferTransferType = "give"
+    ElseIf takeItem != None && giveItem == None
+        ; Only took items
+        _transferItem = takeItem
+        _transferIsTransfer = True
+        _transferIsGiveDirection = False
+        _transferTransferType = "take"
+    ElseIf giveItem != None && takeItem != None
+        ; Both occurred - prioritize by quantity
+        If giveCount >= takeCount
+            _transferItem = giveItem
+            _transferTransferType = "give"
+        Else
+            _transferItem = takeItem
+            _transferTransferType = "take"
+        EndIf
+    EndIf
+    
+    CleanupInventorySnapshot(akActor)
+EndFunction
+```
+
+#### CleanupAllInventorySnapshots()
+**Location:** `iActions_DrunkSystem.psc` (Lines 310-367)
+
+**Purpose:** System-wide cleanup of inventory snapshot data
+
+**When Called:**
+- During `PrepareForUninstall()` (prevents save bloat)
+- Comprehensive cleanup across all tracked actors
+- Scans current cell for any orphaned snapshot data
+
+```papyrus
+Function CleanupAllInventorySnapshots()
+    ; Clean up pending transfer actor
+    If _pendingTransferActor != None
+        CleanupInventorySnapshot(_pendingTransferActor)
+    EndIf
+    
+    ; Clean up all drunk members
+    ; ... (iterate and clean)
+    
+    ; Clean up actors in current cell
+    ; ... (comprehensive scan)
+EndFunction
+```
+
+### OnMenuClose Event Handler
+**Location:** `iActions_DrunkSystem.psc` (Lines 369-403)
+
+**Enhanced Behavior:**
+```papyrus
+Event OnMenuClose(String MenuName)
+    If MenuName == "ContainerMenu" && _pendingTransferActor != None
+        FindTransferredItemWithDirection(_pendingTransferActor)
+        
+        If _transferIsTransfer
+            If _transferIsGiveDirection && IsItemInAlcoholList(_transferItem)
+                ; Player gave alcohol - make them drink it
+                LogAlert("...hands..." + _transferItem.GetName())
+                MakeActorDrunk(_pendingTransferActor, _transferItem, False)
+            ElseIf _transferIsGiveDirection
+                ; Player gave non-alcohol item
+                LogAlert("...hands...for some reason...", True, Lib.RespondDirectlyToActions)
+            Else
+                ; Player took item from NPC
+                LogAlert("...takes...from...", True, Lib.RespondDirectlyToActions)
+            EndIf
+        Else
+            ; No transfer detected
+            LogAlert("...did not receive any items...")
+        EndIf
+        
+        ; Cleanup
+        _pendingTransferActor = None
+        UnregisterForMenu("ContainerMenu")
+    EndIf
+EndEvent
+```
+
+**Smart AI Integration:**
+- Alcohol transfers trigger automatic drinking
+- Non-alcohol transfers get narrated for AI context
+- Item theft gets narrated for AI awareness
+- All notifications respect `RespondDirectlyToActions` setting
+
+### Performance Considerations
+
+**16-Item Snapshot Limit:**
+- Prevents lag with large NPC inventories
+- Alcohol items scanned with no limit (always prioritized)
+- General items limited to 16 for comparison
+- Graceful fallback to heuristic detection if needed
+
+**Memory Management:**
+- Snapshots cleaned immediately after transfer detection
+- System-wide cleanup during uninstall
+- No persistent snapshot data in saves
+
+### Edge Cases Handled
+
+1. **Both give and take in one transaction** → Prioritizes by quantity
+2. **No snapshot exists** → Falls back to heuristic detection
+3. **Item completely removed** → Detects via snapshot comparison
+4. **Multiple items transferred** → Reports first detected change
+5. **Menu closed with no transfer** → Graceful handling with notification
+
 ## Unified Alcohol Interaction System (v0.4.0)
 
 ### Complete Refactoring
@@ -291,6 +479,32 @@ EndFunction
 
 ## Performance Optimizations
 
+### Inventory Transfer Detection Optimization (v0.4.0)
+
+The alcohol provisioning system uses a **16-item scan limit** to prevent script lag when detecting transferred items:
+
+**Constant Definition:**
+```papyrus
+Int Property MAX_ALCOHOL_SCAN_ITEMS = 16 AutoReadOnly
+```
+
+**How It Works:**
+- When taking inventory snapshots, the system prioritizes **alcohol items first** (unlimited scan)
+- Then stores up to 16 additional items for comparison
+- Inventory comparison checks max 16 items for changes
+- Heuristic fallback (when no snapshot exists) also uses 16-item limit
+
+**Performance Impact:**
+- Prevents script lag with NPCs carrying hundreds of items
+- Alcohol detection always works regardless of inventory size
+- General item detection works for NPCs with reasonable inventories
+- Graceful degradation for edge cases
+
+**Code Locations:**
+- `StoreInventorySnapshot()` - Prioritizes alcohol, then stores up to 16 items
+- `FindTransferredItem()` - Compares up to 16 items for changes
+- `FindMostRecentTransferredItem()` - Heuristic search limited to 16 items
+
 ### GetAlcoholItem() Function Enhancement
 ```papyrus
 Form Function GetAlcoholItem(Actor akActor)
@@ -328,6 +542,174 @@ Function LogPerformance(String functionName, Float startTime)
     EndIf
 EndFunction
 ```
+
+## Uninstall System Architecture (v0.4.0)
+
+### Comprehensive Shutdown Orchestration
+
+The uninstall system uses a centralized Bootstrap orchestration pattern to ensure complete cleanup across all mod systems.
+
+**Architecture:**
+```
+MCM "Prepare for Uninstall" Button
+        ↓
+  Bootstrap.Shutdown()
+        ↓
+   ┌──────┴──────┐
+   │               │
+DrunkSystem    Lib.Cleanup()
+.PrepareFor    │
+Uninstall()    Decorators.Cleanup()
+   │               │
+   └──────┬──────┘
+        ↓
+Stop all quests (Main, MCM, Bootstrap)
+```
+
+### Bootstrap.Shutdown() Function
+
+**Location:** `iActions_BootstrapAlias.psc`
+
+```papyrus
+Function Shutdown()
+    ; Get script instances from main quest
+    iActions_DrunkSystem drunkScript = iActions_MainQuest as iActions_DrunkSystem
+    iActions_Lib libScript = iActions_MainQuest as iActions_Lib
+    iActions_Decorators decoratorsScript = iActions_MainQuest as iActions_Decorators
+    
+    ; Clean up DrunkSystem
+    If drunkScript
+        drunkScript.PrepareForUninstall()
+    EndIf
+    
+    ; Clean up Lib
+    If libScript
+        libScript.Cleanup()
+    EndIf
+    
+    ; Clean up Decorators
+    If decoratorsScript
+        decoratorsScript.Cleanup()
+    EndIf
+    
+    ; Stop all quests
+    iActions_MainQuest.Stop()
+    iActions_MCMQuest.Stop()
+    GetOwningQuest().Stop()  ; Bootstrap quest
+EndFunction
+```
+
+### Individual Cleanup Functions
+
+#### DrunkSystem.PrepareForUninstall()
+**Responsibilities:**
+- Clean up inventory transfer snapshots (NEW in v0.4.0)
+- Sober all drunk NPCs
+- Clear all StorageUtil tracking data
+- Stop polling system
+- Reset internal state flags
+
+```papyrus
+Function PrepareForUninstall()
+    ; Clean up inventory transfer data
+    CleanupAllInventorySnapshots()
+    
+    ; Sober all drunk NPCs
+    ClearAllDrunkMembers(False)
+    
+    ; Clear all StorageUtil data
+    StorageUtil.ClearAllPrefix(Self)
+    
+    ; Stop polling
+    UnregisterForUpdate()
+    _updateRunning = False
+    _isStartupMode = False
+EndFunction
+```
+
+#### Lib.Cleanup()
+**Responsibilities:**
+- Unregister all hotkeys
+- Clear SkyrimNet action cooldowns
+
+```papyrus
+Function Cleanup()
+    ; Unregister hotkeys
+    UnregisterForAllKeys()
+    
+    ; Clear SkyrimNet action cooldowns
+    SkyrimNetAPI.SetActionCooldown("StumbleAndFall", 0)
+    SkyrimNetAPI.SetActionCooldown("AggressivelyComply", 0)
+    SkyrimNetAPI.SetActionCooldown("DrinkAlcohol", 0)
+EndFunction
+```
+
+#### Decorators.Cleanup()
+**Responsibilities:**
+- Currently a placeholder (no decorators actively registered)
+- Future-proofing for decorator unregistration
+
+```papyrus
+Function Cleanup()
+    ; Placeholder - no cleanup needed currently
+    ; If decorators were registered:
+    ; SkyrimNetAPI.UnregisterDecorator("decorator_name")
+EndFunction
+```
+
+### MCM Integration
+
+**Location:** `iActions_MCM.psc`
+
+```papyrus
+ElseIf option == _oidUninstall
+    Bool confirm = ShowMessage("...")
+    If confirm
+        ; Get Bootstrap alias and call Shutdown
+        iActions_BootstrapAlias bootstrapScript = 
+            BootstrapQuest.GetAliasByName("BootstrapAlias") as iActions_BootstrapAlias
+        
+        If bootstrapScript
+            bootstrapScript.Shutdown()
+            SetTextOptionValue(option, "Done - Safe to Disable", False)
+            ShowMessage("Uninstall complete...")
+        EndIf
+    EndIf
+EndIf
+```
+
+### Why WebUI Uninstall is Incomplete
+
+**WebUI limitations:**
+- Can only call individual script functions directly
+- Cannot access the Bootstrap orchestration layer
+- Cannot stop quests
+- Cannot coordinate cleanup across multiple scripts
+
+**If WebUI calls `DrunkSystem.PrepareForUninstall()` directly:**
+
+✅ DrunkSystem cleanup executes  
+❌ Lib.Cleanup() never called → hotkeys remain registered  
+❌ Decorators.Cleanup() never called  
+❌ Quests continue running  
+❌ MCM quest persists  
+❌ Bootstrap quest persists  
+
+**Result:** Incomplete cleanup that may cause issues on save reload or mod reinstallation.
+
+### Best Practices
+
+**For mod users:**
+- ALWAYS use the MCM uninstall button
+- NEVER call cleanup functions directly via WebUI
+- Exit Skyrim completely after uninstalling
+- Save before and after uninstall
+
+**For mod developers:**
+- Use centralized orchestration for complex cleanup
+- Document internal-only functions (like PrepareForUninstall)
+- Provide clear user-facing uninstall instructions
+- Test uninstall/reinstall cycles thoroughly
 
 ## Bootstrap System Enhancements (v0.4.0)
 
@@ -376,49 +758,36 @@ EndEvent
 
 ## Experimental Pacify System (v0.4.0)
 
-### Architecture Overview
+**Simple Implementation:** This is just a spell with a magic effect script. When the (disabled by default) AggressivelyComply action triggers, **the hostile NPC casts the pacify spell on themselves and nearby hostiles**.
+
+**Why "Aggressively" Comply?** The name is intentionally a bit aggressive-sounding to help the LLM select this action for hostile NPCs. Since the hostile NPC needs to cast the spell themselves, the action name needed to sound like something an angry/hostile NPC would do.
+
+### How It Works
 ```papyrus
 ; iActions_PacifyMagicEffect.psc
-Faction Property PotentialFollowerFaction Auto
-Int Property _FinalRelationshipRank = 1 Auto
-Int Property _FinalAgressionValue = 0 Auto
+; Basic magic effect that makes NPCs friendly
 
-Function SetFriendship(Actor akActor, Bool abEvalPackage)
-    akActor.StopCombat()
-    akActor.SetAV("Aggression", 0)
-    akActor.SetRelationshipRank(_player, 1)
-    akActor.AddToFaction(PotentialFollowerFaction)
-    
-    If abEvalPackage
-        akActor.EvaluatePackage()
-    EndIf
-EndFunction
-```
-
-### Event Lifecycle
-```papyrus
 Event OnEffectStart(Actor akTarget, Actor akCaster)
-    SetFriendship(akTarget, False)
-    RegisterForSingleUpdate(1.5)  ; Re-apply after 1.5s
+    akTarget.StopCombat()
+    akTarget.SetAV("Aggression", 0)
+    akTarget.SetRelationshipRank(Game.GetPlayer(), 1)
+    akTarget.AddToFaction(PotentialFollowerFaction)
+    RegisterForSingleUpdate(1.5)  ; Re-apply after brief delay
 EndEvent
 
 Event OnUpdate()
-    SetFriendship(akTarget, True)  ; Final package evaluation
-EndEvent
-
-Event OnEffectFinish(Actor akTarget, Actor akCaster)
-    ; Cleanup handled by system
+    ; Final package evaluation to ensure AI state updates
+    akTarget.EvaluatePackage()
 EndEvent
 ```
 
 ### Spell Configuration
-- **iActions_PacifySelfSpell** - Self-targeting version (unused)
-- **iActions_PacifyAOESpell** - Area-of-effect version
-- **Duration**: Temporary effect with relationship changes
-- **Integration**: Uses PotentialFollowerFaction for compatibility
+- **iActions_PacifyAOESpell** - Area-of-effect spell cast by the hostile NPC on themselves
+- **Effect Duration**: Temporary friendship changes
+- **Uses**: PotentialFollowerFaction for compatibility with vanilla systems
 
 ### Status & Limitations
-See [Known Issues](05_reference.md#known-issues) for current limitations and testing status. Disabled by default pending further testing.
+See [Known Issues](05_reference.md#known-issues) for current limitations. Disabled by default pending further testing.
 
 ## OAR Integration
 

@@ -51,9 +51,10 @@ The MCM interface has been reorganized for better usability:
 
 - **Enable Drunk Level Cap**
   - Default: **Enabled**
-  - Effect: Enforces maximum drunk level (prevents unlimited progression)
+  - Effect: Caps the drunk rank at maximum value (NPCs can still drink, but rank won't increase beyond cap)
   - Confirmation dialog: Warns about irreversible reduction when enabling
-  - When disabled: Allows unlimited drunk progression
+  - When disabled: Allows unlimited drunk rank progression
+  - Note: This only affects the rank number - NPCs can continue drinking regardless of cap setting
 
 ### Drunk System Parameters
 - **Points Per Level**
@@ -93,26 +94,27 @@ The MCM interface has been reorganized for better usability:
   - Uses: Force push drunk levels, rank transitions, setting changes
 
 - **Respond Directly to Actions**
-  - Default: **Disabled**
-  - Effect: Actions trigger immediate character responses via DirectNarration
-  - When enabled: More immersive feedback
-  - When disabled: Standard notifications only
+  - Default: **Enabled** (changed in v0.4.0)
+  - Effect: When enabled, stumble actions, alcohol acquisition failure messages, alcohol consumption success messages, and area pacify actions send direct narration for immediate character responses via SkyrimNet's DirectNarration system
+  - When disabled: Only regular in-game notifications are shown
+  - Use case: Direct narration provides more consistent AI responses compared to event triggers
+  - Note: If character responses feel spammy, disable this setting to reduce feedback
 
 ### Action Cooldowns
 All cooldowns increased to 20 seconds in v0.4.0:
 
 - **Drink Alcohol Cooldown**
-  - Default: **20 seconds** (Range: 1-30)
+  - Default: **20 seconds** (Range: 1-300)
   - Effect: Prevents drink spamming by same NPC
   - Updates: Applies immediately to new action attempts
 
 - **Stumble & Fall Cooldown**
-  - Default: **20 seconds** (Range: 1-30)
+  - Default: **20 seconds** (Range: 1-300)
   - Effect: Prevents stumble spamming by same NPC
   - Applies to: Both drunk and non-drunk stumbling scenarios
 
 - **Pacify Cooldown**
-  - Default: **20 seconds** (Range: 1-30)
+  - Default: **20 seconds** (Range: 1-300)
   - Effect: Cooldown for experimental AggressivelyComply action
   - Note: Action is disabled by default
 
@@ -150,10 +152,11 @@ All cooldowns increased to 20 seconds in v0.4.0:
 - **Cooldown Updates**: Changes apply to new action attempts immediately
 - **Property Validation**: Enhanced error handling prevents crashes from invalid values
 
-### Backward Compatibility
-- **Save Game Support**: New properties initialize cleanly for existing saves
-- **Property Migration**: Handles renamed properties gracefully
+### Backward Compatibility Notes
+- **Save Game Support**: New properties initialize cleanly for existing saves in most cases
+- **Property Migration**: Handles renamed properties gracefully where possible
 - **Version Detection**: MCM shows current mod version in footer
+- **Known Issue**: MCM menu issues have been observed when upgrading between versions - use "Prepare for Uninstall" on old version before upgrading, or use WebUI uninstall method if issues occur
 
 ### Enhanced Error Handling
 - **Null Checks**: Comprehensive validation prevents crashes
@@ -184,7 +187,7 @@ For mod developers or advanced users who need to modify settings via Creation Ki
 - `EnablePerformanceLogging` - Whether to log performance metrics (default: False)
 
 ### iActions_Lib Properties
-- `RespondDirectlyToActions` - Whether actions trigger immediate responses (default: False)
+- `RespondDirectlyToActions` - Whether actions trigger immediate responses (default: True)
 - `EnableDebugNotify` - Centralized debug toggle (default: False)
 - `PacifySelfSpell` - Self-targeting pacify spell
 - `PacifyAOESpell` - AOE pacify spell
@@ -205,31 +208,25 @@ For mod developers or advanced users who need to modify settings via Creation Ki
 - `VerboseLogging = True` - Debug traces with `[iAct]` prefix
 - `UseFaction = True` - Enable faction-based system
 - `AllowStumble = True` - Enable `PushActorAway` visual feedback
-- `DrunkIdleHack = False` - Disable legacy idle system
 
-## Action Files Configuration
+## SkyrimNet Action Files
 
-### Core Actions
+**Important:** These are **SkyrimNet action files** - part of SkyrimNet's core system for registering AI-triggerable actions. This mod uses SkyrimNet's action registration API to add drunk-related behaviors to the AI's available action set.
+
+**What are SkyrimNet actions?** SkyrimNet provides an action system where YAML files define what NPCs can do during AI-driven conversations. When the LLM decides an NPC should drink, stumble, or sober up, it selects from these registered actions. The `.yaml` files tell SkyrimNet what's available and how to execute each action via Papyrus scripts.
+
+### Core SkyrimNet Actions
 - `drink_alcohol.yaml` - Main drinking action (renamed from drink_booze.yaml)
 - `sobers_up.yaml` - Sobering action
 
-### Utility Actions
+### Utility SkyrimNet Actions
 - `have_arrows_extracted.yaml` - Arrow extraction action
 - `stumble_and_fall.yaml` - Stumbling action
 
-### Experimental Actions
+### Experimental SkyrimNet Actions
 - `aggressively_comply.yaml` - Pacify action (DISABLED by default)
 
-### Action Configuration Structure
-Each action file contains:
-- `action_name` - Internal name for the action
-- `description` - Human-readable description
-- `priority` - Action selection priority (higher = more likely to be selected)
-- `enabled` - Whether action is available (can be disabled)
-- `eligibility_check` - Script and function for determining if action can run
-- `execution` - Script and function for action implementation
-- `cooldown` - Cooldown time in seconds
-- `params` - Parameters passed to execution function
+For more details about SkyrimNet's action system and file format, see the [SkyrimNet documentation](https://goncalo22.github.io/SkyrimNet-GamePlugin/).
 
 ## FormList Configuration
 
@@ -292,10 +289,6 @@ For detailed performance architecture, see [Technical Documentation](04_techdoc.
 - **Pacify System Reliability**: Experimental feature has limitations
   - **Impact**: AOE pacification may not work in all combat scenarios
   - **Note**: Feature is disabled by default for this reason
-
-- **Trigger System Limitation**: Requires separate files for different alcohol types
-  - **Impact**: Temporary workaround until SkyrimNet adds OR condition support
-  - **Note**: Does not affect user experience
 
 ## Troubleshooting Configuration
 

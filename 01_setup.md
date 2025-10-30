@@ -23,6 +23,20 @@
    - In MO2, drag SkyrimNet_iActions below "Drunk or drugged animations OAR" in the left pane
 4. Enable `SkyrimNet_iActions.esp`
 
+### About the Included Prompt File
+
+This mod includes a **custom SkyrimNet prompt file** that automatically integrates drunk states into the AI's understanding of NPCs:
+
+- **Location**: `SKSE/Plugins/SkyrimNet/prompts/submodules/character_bio/1020_iaction_drunk.prompt`
+- **What it does**: Injects intoxication level into NPC character bios. When "Require Alcohol" is enabled, also shows whether the NPC has alcohol in their inventory
+- **No setup required**: Automatically loaded by SkyrimNet on game start
+- **How it works**: The LLM sees descriptions like "Lyne is plastered - heavily drunk, very unsteady" and "Lyne has no alcoholic beverages on hand" to naturally incorporate drinking behavior into dialogue
+- **Context-aware**: Only shows alcohol inventory status when it matters (when RequireAlcohol is enabled)
+
+For technical details about the prompt system and how it affects AI behavior, see the [User Guide](02_userdoc.md#enhanced-llm-integration).
+
+---
+
 ## First-Time Configuration
 
 After installation, access the MCM menu:
@@ -41,27 +55,44 @@ After installation, access the MCM menu:
 
 ⚠️ **IMPORTANT**: This mod uses StorageUtil to track drunk NPCs across your save. Always run cleanup before disabling the mod, or NPCs may remain permanently stuck in drunk animations.
 
-**Choose ONE method below** - both achieve the same result:
+### MCM Method (REQUIRED)
 
-### Method 1: MCM (Recommended)
+**This is the ONLY correct uninstall method.** The MCM uninstall function orchestrates complete cleanup across all mod systems.
+
 1. Open MCM menu in-game
 2. Navigate to "SkyrimNet iActions [Drunk+]" → "Configuration" page
 3. Click "Prepare for Uninstall" → Confirm with "Yes"
-4. Wait for confirmation: "Uninstall preparation complete. Save your game, then disable the mod."
-5. Save your game
-6. Disable `SkyrimNet_iActions.esp` in your mod manager
+4. Wait for confirmation: "Uninstall complete. Save your game, exit Skyrim completely, then disable the mod ESP in MO2."
+5. **Save your game**
+6. **Exit Skyrim completely** (to desktop)
+7. Disable `SkyrimNet_iActions.esp` in your mod manager
 
-### Method 2: WebUI (Alternative)
-Use this method if MCM is unavailable or broken:
+**What gets cleaned up:**
+- ✅ All drunk NPCs sobered
+- ✅ All inventory transfer snapshots cleared
+- ✅ All StorageUtil tracking data removed
+- ✅ All hotkey registrations unregistered
+- ✅ All SkyrimNet action cooldowns cleared
+- ✅ All quests stopped (Main, MCM, Bootstrap)
+- ✅ All script instances shut down
 
-1. Open SkyrimNet's WebUI **Game Data Explorer** interface
-2. Click the **📜 Quests** button
-3. Find **"iActions for SkyrimNet (Drunk & Misc)"** and click the **🔍 View Scripts** button
-4. Click the **"iActions_DrunkSystem"** entry to expand it
-5. Find **"_PrepareForUninstall"** and click the green **"Execute Function"** button
-6. Refocus Skyrim and wait for confirmation: **"iActions: Uninstall cleanup complete. Safe to disable mod."**
-7. Save your game
-8. Disable `SkyrimNet_iActions.esp` in your mod manager
+### ⚠️ WebUI Method is NOT Supported
+
+**Do NOT use WebUI for uninstallation.** The WebUI can only call individual script functions, which results in incomplete cleanup:
+
+❌ Lib cleanup not executed (hotkeys remain registered)  
+❌ Decorators cleanup not executed  
+❌ Quests not stopped  
+❌ MCM quest continues running  
+❌ Bootstrap quest continues running  
+
+**If MCM is broken:**
+1. Try reinstalling the mod
+2. Load a save from before MCM broke
+3. Run MCM uninstall
+4. Then disable the mod
+
+**Last resort:** If MCM is completely inaccessible and reinstalling doesn't fix it, you can manually clean using console commands, but this requires advanced knowledge. Ask for help on the mod's support thread.
 
 ## Post-Uninstall: Expected Warnings
 
@@ -189,6 +220,14 @@ You can also use the WebUI to call these functions for debugging:
 - **ListDrunkMembersNotify** - Shows all currently drunk NPCs with their levels
 - **ClearAllDrunkMembersNotify** - Emergency cleanup, removes ALL drunk NPCs immediately
 - **ScanAndFixOrphanedDrunksNotify** - Finds and fixes NPCs stuck in drunk faction
+
+### Force Push Keybind (In-Game Testing)
+Access via MCM → "SkyrimNet iActions [Drunk+]" → "Configuration" page → "Keybindings":
+- **Force Push Key** - Unbound by default
+  - **Primary Function**: Pushes objects/NPCs under your crosshair when pressed
+  - **Debug Function**: When "Enable Debug Notifications" is ON, also shows drunk levels of NPCs you target
+  - Useful for quickly testing drunk NPC interactions or checking NPC drunk status in real-time
+  - **Dev note**: The mod author uses Middle Mouse Button (MMB) for this, but bind it to whatever works for you
 
 ## v0.4.0 Migration Notes
 

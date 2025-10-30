@@ -26,8 +26,17 @@
 #### Technical Enhancements
 - **Added**: iActions_Decorators.psc - Framework for future SkyrimNet decorators
 - **Added**: iActions_PacifyMagicEffect.psc - Experimental pacify implementation
+- **Added**: Direction-aware inventory transfer detection system
+- **Added**: Enhanced OnMenuClose handler for contextual transfer responses
+- **Added**: CleanupAllInventorySnapshots() for comprehensive uninstall cleanup
+- **Added**: Bootstrap.Shutdown() orchestration for complete mod uninstallation
+- **Added**: Lib.Cleanup() and Decorators.Cleanup() functions
+- **Enhanced**: Inventory transfer system now detects give/take direction
+- **Enhanced**: Smart AI integration for alcohol transfers vs item theft
+- **Enhanced**: Uninstall process now comprehensive across all mod systems
 - **Removed**: OnUnload() events from all scripts (was causing MCM issues)
-- **Removed**: Short-term events system (simplified architecture)
+- **Removed**: Event trigger system in favor of direct narration (RespondDirectlyToActions, now enabled by default)
+- **Removed**: WebUI uninstall support (incomplete cleanup, use MCM only)
 
 #### Configuration Changes
 - **Increased**: All action cooldowns from 15 seconds to 20 seconds
@@ -157,13 +166,6 @@
    - **Current Mitigation**: Disabled by default, marked as experimental
    - **Future Direction**: Consider longer duration effect with clear player communication
 
-#### Low Priority
-4. **Trigger System Workaround**
-   - **Status**: Temporary workaround in place
-   - **Problem**: SkyrimNet only supports AND conditions, not OR
-   - **Impact**: Requires 3 separate trigger files for alcohol types
-   - **Future**: Consolidate when SkyrimNet adds OR support
-
 ### Resolved Issues
 
 #### v0.3.0 Resolutions
@@ -236,17 +238,10 @@
 - [ ] **Drunk member count limits**
   - Performance safeguard for large NPC populations
 
-#### Infrastructure (Already Complete)
-✅ Event triggers directory structure (may use in v0.4.0 or later)  
-✅ Animation system infrastructure (FNIS integration confirmed working)  
-✅ Decorator framework (ready for future data providers)  
-✅ Pacify system foundation (experimental, needs refinement)
-
 ### Deferred Features
 The following features were considered for v0.4.0 but deferred to maintain release quality:
 
 - **Animation System**: Infrastructure complete but deferred to v0.5.0 for polish
-- **Trigger System**: Temporary workaround in place, awaiting SkyrimNet OR condition support
 - **Advanced Pacify**: Needs more testing and refinement
 
 ## Credits
