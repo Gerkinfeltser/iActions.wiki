@@ -49,7 +49,7 @@ For technical details about the prompt system and how it affects AI behavior, se
 After installation, access the MCM menu:
 1. Open Skyrim and access the MCM through SkyUI
 2. Navigate to "SkyrimNet iActions [Drunk+]"
-   - **Note**: The MCM menu may take a few seconds to appear on first startup
+   - **Note**: The MCM menu may take a few/several/many seconds to appear on first startup
    - **If the menu doesn't appear**: Open console (`~` key) and run:
      ```
      setstage SKI_ConfigManagerInstance 1
@@ -82,7 +82,10 @@ After installation, access the MCM menu:
 
 ### Method 2: WebUI (Alternative)
 
-**When to use:** If MCM is broken, or you prefer the WebUI for debugging.
+**When to use:** 
+- If MCM is broken or inaccessible
+- When upgrading from 0.3.0 and MCM pages appear blank
+- If you prefer the WebUI for debugging
 
 **⚠️ CRITICAL:** Use the NEW `WebUI_PrepareForUninstall()` function (added in v0.4.0). This provides the same complete cleanup as MCM.
 
@@ -130,6 +133,44 @@ After installation, access the MCM menu:
 4. Save your game
 5. Exit Skyrim completely
 6. Now disable the mod properly
+
+---
+
+### Upgrading from v0.3.0 with Broken MCM
+
+**Symptom:** After upgrading to 0.4.0, MCM entry appears but pages are blank (or show old 0.3.0 labels).
+
+**Root Cause:** 0.3.0 lacks the comprehensive `WebUI_PrepareForUninstall()` function, but 0.4.0 has it.
+
+**Recommended Solution: Use 0.4.0's WebUI Uninstall**
+
+1. **With 0.4.0 enabled**, access SkyrimNet's WebUI Game Data Explorer
+2. Follow Method 2 instructions above to run `WebUI_PrepareForUninstall()`
+3. Wait for notification: **"[iAct] Uninstall complete. Save your game, exit Skyrim, then disable the mod."**
+4. **Save your game**
+5. **Exit Skyrim completely** (to desktop)
+6. **Disable `SkyrimNet_iActions.esp`** in your mod manager
+7. **Start Skyrim**, load your last save
+8. **(Optional)** Open console (`~`) and run: `setstage SKI_ConfigManagerInstance 1`
+   - This command refreshes MCM and can help clear old menu entries
+   - Useful for the impatient, but not strictly required
+9. **Save your game**
+10. **Exit Skyrim completely** again
+11. **Enable `SkyrimNet_iActions.esp`** in your mod manager
+12. **Start Skyrim**, load your most recent save
+13. Wait a few seconds - MCM should populate correctly
+14. **(Optional)** If MCM still doesn't appear, run `setstage SKI_ConfigManagerInstance 1` again
+
+**Alternative: Revert to 0.3.0 (Fallback Method)**
+
+If you prefer not to use WebUI:
+1. Disable 0.4.0 and re-enable 0.3.0
+2. Use MCM uninstall in 0.3.0 (less comprehensive, but works)
+3. Save, exit Skyrim, disable mod
+4. Load save, save again, exit Skyrim
+5. Enable 0.4.0 and load save
+
+**Why 0.4.0's WebUI method is better:** The old 0.3.0 version doesn't have the full cleanup routine, so using 0.4.0's own uninstall function is actually cleaner and more thorough.
 
 ## Post-Uninstall: Expected Warnings
 
