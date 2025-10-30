@@ -2,24 +2,23 @@
 
 ## Overview
 
-SkyrimNet iActions adds dynamic NPC drunk states with OAR-driven animations, automatic sobering, and additional utility actions. The system integrates with SkyrimNet's AI to create realistic drinking scenarios and social interactions.
+SkyrimNet iActions adds dynamic NPC drunk states with OAR-driven animations, automatic sobering, and additional utility actions. The system integrates with SkyrimNet's AI to create "realistic" drinking scenarios and social interactions.
 
 ## Enhanced Drunk System
 
-The drunk system makes NPCs visibly intoxicated with swaying animations based on dialogue context, using a faction rank system to track intoxication levels with automatic decay.
+The drunk system makes NPCs visibly intoxicated with swaying animations based on dialogue context, using a faction rank system to track intoxication levels with automatic decay. **NOTE: These animations are only applied to levels "drunk" & above (new behavior for v0.4.0).**
 
 ### DrinkAlcohol Action
 **Triggers:**
-- When NPC drinks alcohol in dialogue (ale, mead, wine)
+- When NPC drinks alcohol in dialogue
 - When dialogue/narration indicates intoxication
-- When explicitly prompted via narration
 
 **Priority:** 9 (higher priority than most actions - ALWAYS select over GESTURE when alcohol is involved)
 
 **Effect:** 
 - Adds NPC to `DrunkFaction` or increments rank (if already drunk)
 - Consumes alcohol item from NPC's inventory (if RequireAlcohol enabled)
-- Triggers OAR drunk animations based on faction membership
+- Triggers OAR drunk animations based on faction membership drunk & above
 - Stumble effect for heavily intoxicated NPCs (black-out drunk level)
 - In-game notification showing drunk level and remaining alcohol count
 - **Cooldown**: Configurable cooldown prevents drink spamming (default: 20 seconds in v0.4.0)
@@ -31,7 +30,7 @@ When `RequireAlcohol` is enabled (default, configurable via MCM), NPCs must have
 - **When Enabled** (default): NPCs must have alcohol items to get drunk
 - **When Disabled**: NPCs can get drunk without alcohol (like v0.1.0 behavior)
 - **Real-time Toggle**: Changes apply immediately to new drink attempts
-- **Detection**: Uses `iActions_AlcoholList` FormList to define valid alcohol items
+- **Detection**: Uses `iActions_AlcoholList` FormList to define valid alcohol items (See [iActions_AlcoholList](03_details#iactions_alcohollist) for the complete list)
 - **Consumption**: NPCs equip and "drink" actual alcohol items from their inventory
 - **Tracking**: Shows remaining alcohol count in notifications
 - **AI Integration**: Prompt system shows alcohol inventory status to help AI understand drinking capability
@@ -150,11 +149,11 @@ When an NPC requests alcohol, players see this dialog:
 
 ```
 ┌─────────────────────────────────────────┐
-│ NPC Requests Alcohol                     │
+│ NPC Requests Alcohol                    │
 └────────────────┬────────────────────────┘
                  │
                  ▼
-    ┌────────────────┐
+    ┌────────────────────────┐
     │ Is Alcohol Required?   │
     │ (EffectiveRequireAlcohol)│
     └─────┬──────────────┬───┘
@@ -182,7 +181,7 @@ When an NPC requests alcohol, players see this dialog:
 │ 0: Transfer once                │
 │ 1: Transfer + Enable Auto-Take  │
 │ 2: Open Inventory (Manual)      │
-│ 3: Cancel                        │
+│ 3: Cancel                       │
 └─────────────────────────────────┘
 ```
 
@@ -191,7 +190,7 @@ When an NPC requests alcohol, players see this dialog:
 **Scenario 1: Player Has No Alcohol (Alcohol Required)**
 - Dialog never shown, user notified, NPC gets nothing
 
-**Scenario 2: Player Selects Non-Alcohol Item (Manual Mode)**
+**Scenario 2: Player Selects Non-Alcohol Item/Non-Valid-Alcohol (Manual Mode)**
 - Humorous message, NPC does NOT drink (no valid alcohol)
 
 **Scenario 3: Player Cancels Inventory (Manual Mode)**
@@ -272,20 +271,15 @@ All major actions have configurable cooldowns via MCM:
 
 **DrinkAlcohol Cooldown:**
 - Default: 20 seconds (increased from 8s in v0.3.0)
-- Range: 1-30 seconds  
+- Range: 1-300 seconds  
 - Prevents drink spamming by same NPC
 - Updates SkyrimNet immediately when changed
 
 **Stumble & Fall Cooldown:**
 - Default: 20 seconds (increased from 8s in v0.3.0)
-- Range: 1-30 seconds
+- Range: 1-300 seconds
 - Prevents stumble spamming by same NPC  
 - Updates SkyrimNet immediately when changed
-
-**TakeAlcohol Cooldown:**
-- Default: 20 seconds (NEW in v0.4.0)
-- Range: 1-30 seconds
-- Prevents alcohol request spamming
 
 **Real-time Updates**: Cooldown changes apply immediately to new action attempts
 

@@ -128,7 +128,7 @@ EndFunction
 ## Unified Alcohol Interaction System (NEW in v0.4.0)
 
 ### Complete Refactoring
-The alcohol interaction system was completely rewritten from separate auto/manual modes into a unified, intelligent dialog system.
+The alcohol interaction system was completely rewritten from separate auto/manual modes into a dialogbox/MCM menu item.
 
 ### New Helper Functions
 
@@ -281,7 +281,6 @@ SkyrimNetAPI.SetActionCooldown("StumbleAndFall", 8)
 ; Lib - Single cooldown management
 Function SetCooldowns()
     SetActionCooldown("DrinkAlcohol", DrinkAlcoholCooldown)
-    SetActionCooldown("TakeAlcohol", TakeAlcoholCooldown)
     SetActionCooldown("StumbleAndFall", StumbleAndFallCooldown)
     SetActionCooldown("AggressivelyComply", PacifyCooldown)
 EndFunction
@@ -376,37 +375,6 @@ Event OnCellLoad()
 EndEvent
 ```
 
-## Removed Functionality (v0.4.0)
-
-### OnUnload() Events - COMPLETELY REMOVED
-**Critical Discovery**: OnUnload() event in BootstrapAlias was preventing MCM menu updates.
-
-**Removed from all scripts:**
-- iActions_BootstrapAlias.psc
-- iActions_DrunkSystem.psc
-- iActions_Lib.psc
-- iActions_PacifyMagicEffect.psc
-
-**Reason for Removal:**
-- Not necessary for proper script operation
-- **Actively discouraged** in Papyrus best practices
-- Can cause unexpected issues with menu systems
-- Simplified script lifecycle is more reliable
-
-### Short-Term Events System - REMOVED
-**Status**: May not have been present in v0.3.0 public release, but removed if present.
-
-**What was removed:**
-- JSON event building functions
-- Event TTL constants
-- Short-term event registration
-- Event broadcasting logic
-
-**Replacement:**
-- Direct narration via `LogAlert()`
-- `RespondDirectlyToActions` property for optional narration
-- Simplified architecture
-
 ## Experimental Pacify System (v0.4.0)
 
 ### Architecture Overview
@@ -445,7 +413,7 @@ EndEvent
 ```
 
 ### Spell Configuration
-- **iActions_PacifySelfSpell** - Self-targeting version
+- **iActions_PacifySelfSpell** - Self-targeting version (unused)
 - **iActions_PacifyAOESpell** - Area-of-effect version
 - **Duration**: Temporary effect with relationship changes
 - **Integration**: Uses PotentialFollowerFaction for compatibility
@@ -602,7 +570,6 @@ SkyrimNet_iActions/
 │   │       ├── have_arrows_extracted.yaml
 │   │       ├── sobers_up.yaml
 │   │       ├── stumble_and_fall.yaml
-│   │       └── take_alcohol.yaml
 │   └── prompts/
 │       └── submodules/
 │           └── character_bio/

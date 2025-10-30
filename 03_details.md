@@ -106,11 +106,6 @@ All cooldowns have been increased in v0.4.0 (from 15s to 20s):
   - Effect: Prevents drink spamming by same NPC
   - Updates: Applies immediately to new action attempts
 
-- **Take Alcohol Cooldown** (NEW in v0.4.0)
-  - Default: **20 seconds** (Range: 1-30)
-  - Effect: Prevents alcohol request spamming
-  - Per-NPC: Individual cooldown timers
-
 - **Stumble & Fall Cooldown**
   - Default: **20 seconds** (Range: 1-30)
   - Effect: Prevents stumble spamming by same NPC
@@ -194,7 +189,6 @@ For mod developers or advanced users who need to modify settings via Creation Ki
 - `PacifySelfSpell` - Self-targeting pacify spell
 - `PacifyAOESpell` - AOE pacify spell
 - `DrinkAlcoholCooldown` - Cooldown for DrinkAlcohol action (default: 20)
-- `TakeAlcoholCooldown` - Cooldown for TakeAlcohol action (default: 20)
 - `StumbleAndFallCooldown` - Cooldown for StumbleAndFall action (default: 20)
 - `PacifyCooldown` - Cooldown for Pacify actions (default: 20)
 
@@ -218,7 +212,6 @@ For mod developers or advanced users who need to modify settings via Creation Ki
 ### Core Actions
 - `drink_alcohol.yaml` - Main drinking action (renamed from drink_booze.yaml)
 - `sobers_up.yaml` - Sobering action
-- `take_alcohol.yaml` - Alcohol request action (NEW in v0.3.0)
 
 ### Utility Actions
 - `have_arrows_extracted.yaml` - Arrow extraction action
@@ -310,38 +303,15 @@ The system now uses intelligent polling instead of constant background checks:
 ### Current Limitations
 **Note:** These issues are documented for transparency. Most do not affect core functionality.
 
-#### High Priority Issues
-- **DrinkAlcohol vs TakeAlcohol Selection**: NPCs sometimes choose DrinkAlcohol when they have no alcohol
-  - **Impact**: NPCs may attempt to drink when they should request alcohol first
-  - **Workaround**: Manual alcohol requests still work correctly
-
-#### Medium Priority Issues  
-- **TakeAlcohol Eligibility Check**: Not functioning as intended in some cases
-  - **Impact**: NPCs may request alcohol when requirement is disabled
-  - **Workaround**: System still handles requests properly
-
 - **Pacify System Reliability**: Experimental feature has limitations
   - **Impact**: AOE pacification may not work in all combat scenarios
   - **Note**: Feature is disabled by default for this reason
 
-#### Low Priority Issues
 - **Trigger System Limitation**: Requires separate files for different alcohol types
   - **Impact**: Temporary workaround until SkyrimNet adds OR condition support
   - **Note**: Does not affect user experience
 
-### Resolved Issues
-- ✅ MCM menu initialization problems (v0.3.0)
-- ✅ Performance issues with constant polling (v0.4.0)
-- ✅ Debug system fragmentation (v0.4.0)
-- ✅ OnUnload() event conflicts (v0.4.0)
-
 ## Troubleshooting Configuration
-
-### Common Issues
-- **Settings Not Saving**: Ensure MCM is properly initialized
-- **Cooldowns Not Working**: Verify SkyrimNet integration is functional
-- **Location Detection Not Working**: Check inn keyword assignments
-- **Performance Issues**: Increase polling intervals or reduce debug logging
 
 ### Debug Configuration
 - Enable debug notifications to see system operations

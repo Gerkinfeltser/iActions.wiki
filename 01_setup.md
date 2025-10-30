@@ -68,9 +68,9 @@ Access via MCM → "SkyrimNet iActions [Drunk+]" → "Configuration" page:
 
 ### WebUI Access (Alternative Method)
 You can also use the WebUI to call these functions for debugging:
-- **_ListDrunkMembersNotify** - Shows all currently drunk NPCs with their levels
-- **_ClearAllDrunkMembersNotify** - Emergency cleanup, removes ALL drunk NPCs immediately
-- **_ScanAndFixOrphanedDrunksNotify** - Finds and fixes NPCs stuck in drunk faction
+- **ListDrunkMembersNotify** - Shows all currently drunk NPCs with their levels
+- **ClearAllDrunkMembersNotify** - Emergency cleanup, removes ALL drunk NPCs immediately
+- **ScanAndFixOrphanedDrunksNotify** - Finds and fixes NPCs stuck in drunk faction
 
 ## v0.4.0 Migration Notes
 
@@ -78,8 +78,7 @@ You can also use the WebUI to call these functions for debugging:
 **87.5% reduction in idle script overhead** - v0.4.0 includes revolutionary performance optimizations that dramatically reduce script lag during normal gameplay.
 
 ### MCM Menu Changes
-The MCM interface has been reorganized from 3 pages to 2 pages:
-- **v0.3.0**: Core Settings, Advanced Settings, Maintenance
+- **v0.3.0**: Core Settings, Maintenance
 - **v0.4.0**: Drunk Behavior, Configuration (includes maintenance functions)
 
 If you experience MCM menu issues after upgrading:
@@ -91,20 +90,5 @@ If you experience MCM menu issues after upgrading:
 - **Auto-Take Alcohol**: Now defaults to **OFF** (was ON in earlier v0.4.0 development)
 - **Cooldowns**: Increased from 15 seconds to 20 seconds for all major actions
 - **Terminology**: "Booze" changed to "Alcohol" throughout the interface
-
-## Troubleshooting
-
-### Common Installation Issues
-- **MCM menu not appearing**: Ensure SkyUI is properly installed and MCM is working
-- **Animations not playing**: Verify OAR and drunk animation mod are installed and loaded before SkyrimNet_iActions
-- **Load order issues**: Double-check that SkyrimNet_iActions.esp is AFTER the drunk animation mod
-
-### Performance Issues
-- **Lag during alcohol checks**: The system limits inventory checks to NPCs with ≤16 items to prevent performance issues
-- **Script overhead**: v0.4.0 includes major performance optimizations (87.5% reduction in idle overhead)
-
-### Save Game Issues
-- **"Orphaned" drunk NPCs**: Use the "Scan & Fix Orphaned Drunks" function
-- **Upgrade problems**: Use the uninstall procedure before upgrading versions
 
 For additional troubleshooting, see the [Reference](05_reference.md) page for known issues and solutions.

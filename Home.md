@@ -3,10 +3,6 @@
 
 ## What's New in v0.4.0
 
-### 🚀 Major Performance Improvement
-- **87.5% reduction** in idle script overhead through smart update management
-- Dynamic polling that stops completely when no drunk NPCs exist
-
 ### 🍺 Enhanced Alcohol Features
 - **Location-aware drinking** - NPCs can drink "on the house" in inns/taverns
 - **4-option dialog system** - Granular control when NPCs request alcohol
@@ -16,6 +12,8 @@
 - **Drunk level cap** - Optional maximum intoxication enforcement
 - **Experimental pacify action** - Combat de-escalation (disabled by default)
 - **Centralized debug system** - Single toggle for all features
+- **87.5% reduction** in idle script overhead through smart update management
+- Dynamic polling that stops completely when no drunk NPCs exist
 
 ### 🔧 Improvements
 - **Terminology standardized** - "Booze" → "Alcohol" throughout

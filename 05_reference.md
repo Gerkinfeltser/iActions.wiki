@@ -218,9 +218,6 @@
   - If technically possible with current game engine
 
 #### Configuration Enhancements
-- [ ] **Configurable animation timing**
-  - MCM options for animation duration
-  - Customizable wait times
 
 - [ ] **Additional edge case validation**
   - More robust error handling
@@ -228,19 +225,6 @@
 
 - [ ] **Drunk member count limits**
   - Performance safeguard for large NPC populations
-
-### Later Development (v0.6.0+)
-
-#### Advanced Features
-- [ ] **Dynamic NPC relationships** affected by drinking behavior
-- [ ] **Location-specific drunk behaviors** (different behaviors in different venue types)
-- [ ] **Weather/Time-based drinking patterns**
-- [ ] **Economic system integration** (cost of drinks, barkeep interactions)
-
-#### Performance & Compatibility
-- [ ] **Multiplayer compatibility** (if SkyrimNet adds support)
-- [ ] **Enhanced mod compatibility** patches
-- [ ] **Advanced performance monitoring** tools
 
 #### Infrastructure (Already Complete)
 ✅ Event triggers directory structure (may use in v0.4.0 or later)  
@@ -275,7 +259,7 @@ The following features were considered for v0.4.0 but deferred to maintain relea
 ## Credits
 
 ### Core Development
-- **SkyrimNet team** for the LLM integration framework
+- **SkyrimNet team** for the AMAZING LLM integration framework
 - **Gerkinfeltser** - SkyrimNet iActions developer
 
 ### Assets & Tools
@@ -293,14 +277,6 @@ The following features were considered for v0.4.0 but deferred to maintain relea
 **MIT License**
 
 Do whatever, just credit if you redistribute.
-
-### Summary
-- ✅ Commercial use allowed
-- ✅ Modification allowed
-- ✅ Distribution allowed
-- ✅ Private use allowed
-- ⚠️ Must include copyright and license notice
-- ⚠️ Must credit original authors
 
 ## File Structure Reference
 
@@ -324,7 +300,6 @@ SkyrimNet_iActions_v0.4.0/
 │           │       ├── have_arrows_extracted.yaml
 │           │       ├── sobers_up.yaml
 │           │       ├── stumble_and_fall.yaml
-│           │       └── take_alcohol.yaml
 │           └── prompts/
 │               └── submodules/
 │                   └── character_bio/
@@ -340,32 +315,6 @@ SkyrimNet_iActions_v0.4.0/
 ├── SkyrimNet_iActions.esp
 ├── README.md
 └── CHANGELOG.md
-```
-
-### Development Structure
-```
-SkyrimNet_iActions_dev/
-├── Source/
-│   └── Scripts/
-│       ├── iActions_BootstrapAlias.psc
-│       ├── iActions_Decorators.psc
-│       ├── iActions_DrunkSystem.psc
-│       ├── iActions_Lib.psc
-│       ├── iActions_MCM.psc
-│       └── iActions_PacifyMagicEffect.psc
-├── _build_tools/
-├── _docs/
-├── _releases/
-│   └── SkyrimNet_iActions_wiki/
-│       ├── 01_setup.md
-│       ├── 02_userdoc.md
-│       ├── 03_details.md
-│       ├── 04_techdoc.md
-│       └── 05_reference.md
-├── meshes/
-├── Scripts/
-├── SKSE/
-└── SkyrimNet_iActions.esp
 ```
 
 ## Version Compatibility
