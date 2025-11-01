@@ -12,9 +12,10 @@ The MCM interface has been reorganized for better usability:
 - Core drunk system settings
 - Alcohol requirements and location-based features
 - Auto-sobering and progression controls
-- Keybinding configuration
+- Drunk level progression settings
 
 **Page 2: Configuration**
+- Keybinding configuration
 - Maintenance and debug functions
 - Advanced settings and performance options
 - Cooldown configuration

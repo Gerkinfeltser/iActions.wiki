@@ -7,6 +7,8 @@
 4. [Additional Actions](#additional-actions)
 5. [Player Features](#player-features)
 6. [AI Integration Examples](#ai-integration-examples)
+7. [Troubleshooting](#troubleshooting)
+8. [Important Notes](#important-notes)
 
 ---
 
@@ -37,6 +39,52 @@ When an NPC wants to drink but doesn't have alcohol, a simple message box appear
 
 **MCM Option:** Toggle "Auto-Take Alcohol" in Configuration page to skip this dialog and always auto-give drinks.
 
+### Inventory Transfer System
+
+When you choose **"Let me choose"**, the mod uses an advanced inventory transfer detection system:
+
+**How it Works:**
+```
+1. Opens NPC's inventory container menu immediately
+2. Takes deferred snapshot of inventory (non-blocking, doesn't lag UI)
+3. Waits for you to transfer items or close menu
+4. On menu close:
+   ├─> FAST PATH: Checks for alcohol transfers first (common case)
+   └─> SLOW PATH: Full direction detection if needed
+5. Detects what was transferred and in which direction
+6. Responds appropriately based on transfer type
+```
+
+**Transfer Detection:**
+- **Alcohol Priority**: System checks alcohol items first for optimal performance
+- **Direction Aware**: Knows if you gave items TO the NPC or took items FROM them
+- **Smart Narration**: Reports transfers with context-appropriate messages
+- **No Limit on Alcohol**: Scans entire inventory for alcohol (not limited to 16 items)
+- **16-Item Limit for Others**: Non-alcohol scans limited to prevent script lag
+
+**What Gets Reported:**
+- **Gave Alcohol**: "Player hands NPC [drink name]" → NPC drinks it immediately
+- **Gave Non-Alcohol**: "Player gives NPC [item name]" → No drinking occurs
+- **Took Item**: "Player takes [item name] from NPC" → LLM is notified
+- **No Transfer**: "NPC waits as Player looks through inventory but takes nothing"
+
+**Performance Notes:**
+- Snapshot happens AFTER menu opens (prevents UI stutter)
+- Uses `WaitMenuMode()` for non-blocking delays
+- Alcohol detection prioritized (most common use case)
+- Cleanup happens automatically on menu close
+
+**Technical Details (For Modders):**
+The system uses a two-phase detection approach:
+1. **Fast Path** (`QuickCheckAlcoholTransfer`): Immediately checks if alcohol was added to NPC inventory by comparing against FormList
+2. **Slow Path** (`FindTransferredItemWithDirection`): Comprehensive scan that:
+   - Compares pre/post inventory snapshots
+   - Detects both additions (player gave) and removals (player took)
+   - Prioritizes quantity changes for determining primary transfer
+   - Falls back to heuristic scoring if no snapshot exists
+
+This approach ensures the common case (giving alcohol) is handled instantly while still supporting complex scenarios like taking items back or giving non-alcohol items.
+
 ### What Counts as Alcohol?
 
 The mod uses a **FormList** (`iActions_AlcoholList`) to define valid alcoholic beverages. This list includes common drinks like ale, mead, and wine - specifically chosen because they're **non-unique and non-quest items** to avoid breaking quests or causing conflicts.
@@ -46,10 +94,6 @@ The mod uses a **FormList** (`iActions_AlcoholList`) to define valid alcoholic b
 For the complete list of drinks and how to modify it, see [Configuration Details](03_details.md#formlist-configuration).
 
 ---
-
-## Overview
-
-SkyrimNet iActions adds dynamic NPC drunk states with OAR-driven animations, automatic sobering, and additional utility actions. The system integrates with SkyrimNet's AI to create realistic drinking scenarios and social interactions.
 
 ## Enhanced Drunk System
 
@@ -205,7 +249,7 @@ The system uses configurable point-based progression with automatic decay:
 - Debug integration shows drunk levels when used on NPCs (if debug enabled)
 
 **Configuration via MCM:**
-- Navigate to "Drunk Behavior" → "Keybindings"
+- Navigate to "Configuration" → "Keybindings"
 - Set "Force Push Key" to any desired key
 - Key conflicts are detected and warned about
 - Can be unbound by setting to "Unbound"
@@ -326,6 +370,41 @@ NPC: "I'd love one, but I'm out! Could you spare some ale?"
 *NPC can now use DrinkAlcohol action*
 ```
 
+### Giving Alcohol via Inventory Menu:
+```
+NPC: "Could really use a drink..."
+[Player selects: "Let me choose"]
+[Container menu opens]
+[Player transfers Black-Briar Mead to NPC]
+[Container menu closes]
+[Fast path detects alcohol transfer]
+[Notification: "Player hands Lyne Black-Briar Mead"]
+[AI triggers DrinkAlcohol action]
+*NPC drinks immediately*
+```
+
+### Taking Items Back:
+```
+NPC: "Here, hold onto this for me."
+[Player opens inventory via "Let me choose"]
+[Player takes lockpick from NPC]
+[Container menu closes]
+[Direction detection activates]
+[Notification: "Player takes Lockpick from Lyne"]
+[LLM is notified of the take action]
+*No drinking occurs*
+```
+
+### No Transfer:
+```
+NPC: "Need anything from my pack?"
+[Player opens inventory]
+[Player browses but doesn't transfer anything]
+[Container menu closes]
+[Notification: "Lyne waits as Player looks through their inventory but takes nothing"]
+[LLM receives context about the inspection]
+```
+
 ### Arrow Extraction:
 ```
 Player: "Hold still, I'll get those arrows out."
@@ -342,6 +421,39 @@ NPC: *stumbles drunkenly*
 [Notification: "Lyne loses their balance."]
 *NPC pushed away and falls*
 ```
+
+## Troubleshooting
+
+### Inventory Transfer Issues
+
+**Problem: "NPC doesn't drink after I give them alcohol via inventory"**
+- **Cause**: The 16-item scan limit may not have detected the alcohol if NPC has many items
+- **Solution**: Use options 1 or 2 in the dialog (auto-give) instead, or give alcohol items earlier in the NPC's inventory order
+
+**Problem: "Transfer detection seems slow or inaccurate"**
+- **Cause**: Slow path activated due to complex inventory changes
+- **Solution**: This is normal for edge cases. For best results, transfer one item at a time when using "Let me choose"
+
+**Problem: "System detected wrong item as transferred"**
+- **Cause**: Heuristic scoring may misidentify if no snapshot exists or multiple items changed
+- **Solution**: Alcohol is always checked first, so this typically only affects non-alcohol items. Consider using auto-give for alcohol specifically
+
+**Problem: "Got notification about no transfer when I did transfer something"**
+- **Cause**: Item may have been outside the 16-item scan limit (non-alcohol only)
+- **Solution**: Alcohol has no scan limit. For other items, ensure they're in the first 16 slots of NPC inventory
+
+### Performance Issues
+
+**Problem: "Game stutters when opening NPC inventory"**
+- **Cause**: Large NPC inventories or heavy script load
+- **Solution**: 
+  - Use "Auto-Take Alcohol" MCM option to bypass inventory menu entirely
+  - Remove unnecessary items from NPC inventory
+  - Check for script-heavy mods that might compound the issue
+
+**Problem: "Long delay before transfer notification appears"**
+- **Cause**: Comprehensive direction detection running on slow path
+- **Solution**: Normal for complex transfers. Fast path handles common alcohol transfers instantly
 
 ## Important Notes
 
