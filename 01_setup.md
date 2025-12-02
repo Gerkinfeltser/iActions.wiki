@@ -1,10 +1,12 @@
-# SkyrimNet iActions - Setup & Installation
+# iActions - Setup & Installation (v0.5.0)
 
 ## Requirements
 
 ### Core Requirements
 - **Skyrim SE/AE** (tested on 1.6.1170)
 - **SkyrimNet** (& its requirements)
+- **JContainers SE** - Required for optimized cache system and JDB storage
+- **powerofthree's Papyrus Extender** (PO3_SKSEFunctions) - Required for inventory optimization
 
 ### Animation Requirements
 - **Open Animation Replacer (OAR)**
@@ -16,26 +18,99 @@
 
 ### Drunk Animation System
 The mod uses a dummy spell (`iActions_DrunkSpell`) as a condition for OAR drunk animations:
-- **When Applied**: NPCs at "Drunk" level and above (rank ÷ PointsPerLevel > 0)
+- **When Applied**: NPCs at "Drunk" level and above (categories 2-4)
 - **Effect**: Triggers OAR drunk animations via conditional system
-- **Required**: Must be properly configured in ESP for animations to work
+- **Required**: Must be properly configured in ESL for animations to work
 - **No Gameplay Effect**: The spell itself has no magicka cost or duration - it's purely for OAR detection
+- **FormID Note**: Due to ESL conversion in v0.5.0, the spell FormID has changed (now uses ESL format)
 
 ## Installation
 
+### Fresh Installation (New Users)
+
 1. Install all requirements listed above
-2. Install SkyrimNet_iActions with your mod manager
-3. **Load Order (Critical)**: Place `SkyrimNet_iActions.esp` **AFTER** the OAR drunk animation mod in your mod manager
+2. Install iActions with your mod manager
+3. **Load Order (Critical)**: Place `iActions.esp` **AFTER** the OAR drunk animation mod in your mod manager
    - This ensures the included OAR config override applies the faction condition to drunk animations
-   - In MO2, drag SkyrimNet_iActions below "Drunk or drugged animations OAR" in the left pane
-4. Enable `SkyrimNet_iActions.esp`
+   - In MO2, drag iActions below "Drunk or drugged animations OAR" in the left pane
+4. Enable `iActions.esp`
+
+### Upgrading from v0.4.0 or Earlier
+
+> ## ⚠️ **CRITICAL: Clean Migration Required**
+> v0.5.0 converts the mod from ESP to ESL format. This requires a **complete clean uninstall** of the old version before installing v0.5.0. Direct upgrades are **not supported** and will cause issues.
+
+**Migration Process:**
+
+1. **Prepare Old Version for Removal**
+   - Open MCM menu → "SkyrimNet iActions [Drunk+]" → "Configuration" page
+   - Click "Prepare for Uninstall" → Confirm with "Yes"
+   - Wait for confirmation: "Uninstall complete. Save your game, exit Skyrim completely, then disable the mod ESP in MO2."
+
+2. **Remove Old Version**
+   - **Save your game**
+   - **Exit Skyrim completely** (to desktop)
+   - Disable the old `SkyrimNet_iActions.esp` in your mod manager
+   - (Optional) Uninstall the old mod completely
+
+3. **Clean the Save**
+   - Start Skyrim, load your most recent save
+   - You will see warnings about missing scripts - **this is normal and expected** (see Post-Uninstall section)
+   - Save your game again
+   - Exit Skyrim completely
+
+4. **Install v0.5.0**
+   - Install the new iActions v0.5.0 with your mod manager
+   - Enable `iActions.esp`
+   - Ensure load order: Place AFTER OAR drunk animations mod
+
+5. **Initialize New Version**
+   - Start Skyrim, load your save
+   - **Note**: MCM menu may take a moment to register on first install
+   - **If MCM doesn't appear**: Open console (`~` key) and run:
+     ```
+     setstage SKI_ConfigManagerInstance 1
+     ```
+   - Configure settings as desired in the new MCM menu
+
+### Upgrading from v0.3.0 with Broken MCM
+
+**Symptom:** After upgrading to 0.4.0, MCM entry appears but pages are blank (or show old 0.3.0 labels).
+
+**Recommended Solution: Use 0.4.0's WebUI Uninstall First**
+
+1. **With 0.4.0 enabled**, access SkyrimNet's WebUI Game Data Explorer
+2. Click the **📜 Quests** button
+3. Find **"iActions MCM"** and click the **🔍 View Scripts** button
+4. Click the **"iActions_MCM"** entry to expand it
+5. Find **"WebUI_PrepareForUninstall"** and click the green **"Execute Function"** button
+6. Wait for notification: **"[iAct] Uninstall complete. Save your game, exit Skyrim, then disable the mod."**
+7. **Save your game** → **Exit Skyrim completely** → **Disable mod**
+8. **Start Skyrim**, load your last save
+9. (Optional) Open console (`~`) and run: `setstage SKI_ConfigManagerInstance 1`
+10. **Save your game** → **Exit Skyrim completely**
+11. Follow the v0.5.0 installation steps above
+
+**Alternative: Revert to 0.3.0 (Fallback Method)**
+
+If you prefer not to use WebUI:
+1. Disable 0.4.0 and re-enable 0.3.0
+2. Use MCM uninstall in 0.3.0
+3. Save, exit Skyrim, disable mod
+4. Load save, save again, exit Skyrim
+5. Follow the v0.5.0 installation steps above
+
+---
 
 ### About the Included Prompt File
 
 This mod includes a **custom SkyrimNet prompt file** that automatically integrates drunk states into the AI's understanding of NPCs:
 
-- **Location**: `SKSE/Plugins/SkyrimNet/prompts/submodules/character_bio/1020_iaction_drunk.prompt`
-- **What it does**: Injects intoxication level into NPC character bios. When "Require Alcohol" is enabled, also shows whether the NPC has alcohol in their inventory
+- **Location**: `SKSE/Plugins/SkyrimNet/prompts/submodules/character_bio/0405_iaction_drunk.prompt`
+- **Changed in v0.5.0**: Renamed from `1020_iaction_drunk.prompt` to `0405_iaction_drunk.prompt`
+  - **Impact**: Drunk character information now appears slightly earlier (& hopefully more sensibly) in the text prompt sent to the LLM
+  - **Result**: Better context positioning for more consistent drink related roleplay responses
+- **What it does**: Injects intoxication level into NPC character bios using the new 5-tier system. When "Require Alcohol" is enabled, also shows whether the NPC has alcohol in their inventory
 - **No setup required**: Automatically loaded by SkyrimNet on game start
 - **How it works**: The LLM sees descriptions like "Lyne is plastered - heavily drunk, very unsteady" and "Lyne has no alcoholic beverages on hand" to naturally incorporate drinking behavior into dialogue
 - **Context-aware**: Only shows alcohol inventory status when it matters (when RequireAlcohol is enabled)
@@ -48,7 +123,7 @@ For technical details about the prompt system and how it affects AI behavior, se
 
 After installation, access the MCM menu:
 1. Open Skyrim and access the MCM through SkyUI
-2. Navigate to "SkyrimNet iActions [Drunk+]"
+2. Navigate to "iActions [Drunk+] for SkyrimNet"
    - **Note**: The MCM menu may take a few/several/many seconds to appear on first startup
    - **If the menu doesn't appear**: Open console (`~` key) and run:
      ```
@@ -57,6 +132,31 @@ After installation, access the MCM menu:
      Then close console, wait a few seconds, and reopen MCM menu
 3. Review settings in both "Drunk Behavior" and "Configuration" pages
 4. Adjust settings to your preference (all changes apply immediately)
+
+### New Settings in v0.5.0
+
+The following settings are new in v0.5.0:
+
+#### Configuration Page
+
+- **Enable Drink Animations** (default: ON)
+  - Toggle drinking/sobering animations
+  - **Disable if you prefer no animations** (can still be janky/unreliable)
+  - User preference setting
+
+- **Enable Performance Logging** (default: OFF)
+  - Logs execution time for key functions to Papyrus logs
+  - Use for performance optimization and debugging only
+  - Not recommended for normal gameplay
+
+#### Drunk Behavior Page
+
+- **Max Simultaneous Drunk NPCs** (default: 32)
+  - Range: 8-128
+  - Performance safety measure to prevent too many drunk NPCs at once
+  - Adjust based on your system performance
+
+---
 
 ## Safe Uninstallation
 
@@ -71,23 +171,23 @@ After installation, access the MCM menu:
 **Why recommended:** Most convenient for typical gameplay situations.
 
 1. Open MCM menu in-game
-2. Navigate to "SkyrimNet iActions [Drunk+]" → "Configuration" page
+2. Navigate to "iActions [Drunk+] for SkyrimNet" → "Configuration" page
 3. Click "Prepare for Uninstall" → Confirm with "Yes"
-4. Wait for confirmation: "Uninstall complete. Save your game, exit Skyrim completely, then disable the mod ESP in MO2."
+4. Wait for confirmation: "Uninstall complete. Save your game, exit Skyrim completely, then disable the mod ESL in MO2."
 5. **Save your game**
 6. **Exit Skyrim completely** (to desktop)
-7. Disable `SkyrimNet_iActions.esp` in your mod manager
+7. Disable `iActions.esp` in your mod manager
 
 ---
 
 ### Method 2: WebUI (Alternative)
 
-**When to use:** 
+**When to use:**
 - If MCM is broken or inaccessible
-- When upgrading from 0.3.0 and MCM pages appear blank
+- When upgrading from 0.3.0/0.4.0 and MCM pages appear blank
 - If you prefer the WebUI for debugging
 
-**⚠️ CRITICAL:** Use the NEW `WebUI_PrepareForUninstall()` function (added in v0.4.0). This provides the same complete cleanup as MCM.
+**⚠️ CRITICAL:** Use the `WebUI_PrepareForUninstall()` function. This provides the same complete cleanup as MCM.
 
 **WebUI Access Steps:**
 1. Open SkyrimNet's WebUI **Game Data Explorer** interface
@@ -98,7 +198,7 @@ After installation, access the MCM menu:
 6. Refocus Skyrim and wait for notification: **"[iAct] Uninstall complete. Save your game, exit Skyrim, then disable the mod."**
 7. **Save your game**
 8. **Exit Skyrim completely** (to desktop)
-9. Disable `SkyrimNet_iActions.esp` in your mod manager
+9. Disable `iActions.esp` in your mod manager
 
 **DO NOT use the old WebUI method** (calling `PrepareForUninstall()` directly on DrunkSystem script). That method is incomplete and deprecated.
 
@@ -107,8 +207,9 @@ After installation, access the MCM menu:
 ### What Gets Cleaned Up (Both Methods)
 
 - ✅ All drunk NPCs sobered
-- ✅ All inventory transfer snapshots cleared
+- ✅ All inventory transfer snapshots cleared (JDB storage)
 - ✅ All StorageUtil tracking data removed
+- ✅ All alcohol cache data cleared
 - ✅ All hotkey registrations unregistered
 - ✅ All SkyrimNet action cooldowns cleared
 - ✅ All quests stopped (Main, MCM, Bootstrap)
@@ -135,42 +236,6 @@ After installation, access the MCM menu:
 6. Now disable the mod properly
 
 ---
-
-### Upgrading from v0.3.0 with Broken MCM
-
-**Symptom:** After upgrading to 0.4.0, MCM entry appears but pages are blank (or show old 0.3.0 labels).
-
-**Root Cause:** 0.3.0 lacks the comprehensive `WebUI_PrepareForUninstall()` function, but 0.4.0 has it.
-
-**Recommended Solution: Use 0.4.0's WebUI Uninstall**
-
-1. **With 0.4.0 enabled**, access SkyrimNet's WebUI Game Data Explorer
-2. Follow Method 2 instructions above to run `WebUI_PrepareForUninstall()`
-3. Wait for notification: **"[iAct] Uninstall complete. Save your game, exit Skyrim, then disable the mod."**
-4. **Save your game**
-5. **Exit Skyrim completely** (to desktop)
-6. **Disable `SkyrimNet_iActions.esp`** in your mod manager
-7. **Start Skyrim**, load your last save
-8. **(Optional)** Open console (`~`) and run: `setstage SKI_ConfigManagerInstance 1`
-   - This command refreshes MCM and can help clear old menu entries
-   - Useful for the impatient, but not strictly required
-9. **Save your game**
-10. **Exit Skyrim completely** again
-11. **Enable `SkyrimNet_iActions.esp`** in your mod manager
-12. **Start Skyrim**, load your most recent save
-13. Wait a few seconds - MCM should populate correctly
-14. **(Optional)** If MCM still doesn't appear, run `setstage SKI_ConfigManagerInstance 1` again
-
-**Alternative: Revert to 0.3.0 (Fallback Method)**
-
-If you prefer not to use WebUI:
-1. Disable 0.4.0 and re-enable 0.3.0
-2. Use MCM uninstall in 0.3.0 (less comprehensive, but works)
-3. Save, exit Skyrim, disable mod
-4. Load save, save again, exit Skyrim
-5. Enable 0.4.0 and load save
-
-**Why 0.4.0's WebUI method is better:** The old 0.3.0 version doesn't have the full cleanup routine, so using 0.4.0's own uninstall function is actually cleaner and more thorough.
 
 ## Post-Uninstall: Expected Warnings
 
@@ -223,6 +288,8 @@ The "Prepare for Uninstall" function properly cleaned up:
 - ✅ All quests were shut down
 - ✅ All faction memberships were cleared
 - ✅ All runtime data was deleted
+- ✅ All JDB storage cleared
+- ✅ All alcohol cache cleared
 
 **Only the script class definitions remain referenced** - these are harmless metadata entries.
 
@@ -248,30 +315,12 @@ The "Prepare for Uninstall" function properly cleaned up:
 
 ### This Affects ALL Skyrim Mods
 
-This is not unique to SkyrimNet iActions:
+This is not unique to iActions:
 
 - **Every script-based mod** leaves these references after uninstall
 - Skyrim Special Edition, Fallout 4, and other Creation Engine games all work this way
 - It's a fundamental limitation of Bethesda's save file format
 - No mod author can prevent this - it's engine-level behavior
-
-### Troubleshooting Uninstall Issues
-
-**If you see "ERROR - Quest None" during uninstall:**
-- The BootstrapQuest property wasn't set up correctly
-- Solution: Use the WebUI uninstall method instead
-
-**If you see "ERROR - Script Not Found" during uninstall:**
-- The BootstrapAlias doesn't have the script attached properly
-- Solution: Try reinstalling the mod, run uninstall again, then disable
-- Alternative: Use WebUI uninstall method
-
-**If you disabled the mod WITHOUT running uninstall first:**
-1. Re-enable the mod
-2. Load your most recent save from before you disabled it
-3. Run "Prepare for Uninstall" via MCM or WebUI
-4. Save your game
-5. Now disable the mod properly
 
 ### Summary
 
@@ -288,8 +337,8 @@ This is not unique to SkyrimNet iActions:
 ## Debug Functions
 
 ### MCM Access (Easier Method)
-Access via MCM → "SkyrimNet iActions [Drunk+]" → "Configuration" page:
-- **List All Drunk NPCs** - Shows all currently drunk NPCs with their levels
+Access via MCM → "iActions [Drunk+] for SkyrimNet" → "Configuration" page:
+- **List All Drunk NPCs** - Shows all currently drunk NPCs with their levels (now uses 5-tier system)
 - **Clear All Drunk NPCs** - Emergency cleanup, removes ALL drunk NPCs immediately (requires confirmation)
 - **Scan & Fix Orphaned Drunks** - Finds and fixes NPCs stuck in drunk faction
 
@@ -298,32 +347,87 @@ You can also use the WebUI to call these functions for debugging:
 - **ListDrunkMembersNotify** - Shows all currently drunk NPCs with their levels
 - **ClearAllDrunkMembersNotify** - Emergency cleanup, removes ALL drunk NPCs immediately
 - **ScanAndFixOrphanedDrunksNotify** - Finds and fixes NPCs stuck in drunk faction
+- **RefreshAlcoholCache** - Manually refreshes the alcohol cache system
 
 ### Force Push Keybind (In-Game Testing)
-Access via MCM → "SkyrimNet iActions [Drunk+]" → "Configuration" page → "Keybindings":
+Access via MCM → "iActions [Drunk+] for SkyrimNet" → "Configuration" page → "Keybindings":
 - **Force Push Key** - Unbound by default
   - **Primary Function**: Pushes objects/NPCs under your crosshair when pressed
   - **Debug Function**: When "Enable Debug Notifications" is ON, also shows drunk levels of NPCs you target
   - Useful for quickly testing drunk NPC interactions or checking NPC drunk status in real-time
   - **Dev note**: The mod author uses Middle Mouse Button (MMB) for this, but bind it to whatever works for you
 
-## v0.4.0 Migration Notes
+---
+
+## v0.5.0 Migration Notes
+
+### Critical Changes
+
+**ESL Conversion:**
+- Mod converted from ESP to ESL format
+- **Requires clean uninstall** - cannot upgrade directly
+- FormIDs have changed (OAR Drunk Spell ID now uses ESL format)
+
+**Mod Name Change:**
+- **Old**: "SkyrimNet iActions [Drunk+]"
+- **New**: "iActions [Drunk+] for SkyrimNet"
+- Clarifies that this mod is **not officially developed by the SkyrimNet team**
+
+**5-Tier Drunk System:**
+- **Old System** (4 tiers): Tipsy(0), Drunk(1), Plastered(2), Blackout(3)
+- **New System** (5 tiers): Buzzed(0), Tipsy(1), Drunk(2), Plastered(3), Blackout(4)
+- Drunk spell now applies at Tipsy level and above (level > 0) instead of Drunk and above
+
+**SkyrimNet Integration:**
+- Prompt file renamed: `1020_iaction_drunk.prompt` → `0405_iaction_drunk.prompt`
+- **Impact**: Drunk status now injected much earlier in AI processing pipeline
+- Results in more consistent drunk behavior in NPC dialogue
+
+### New Dependencies
+
+**Required (NEW in v0.5.0):**
+- **JContainers SE** - Required for optimized alcohol cache and JDB storage
+- **powerofthree's Papyrus Extender** - Required for inventory optimization
+
+### Performance Improvements
+
+- **Inventory Cleanup**: 544ms → ~1ms (99% improvement via JDB storage)
+- **Alcohol Detection**: O(n) → O(1) via hash map cache
+- **Potion Scanning**: Multiple calls → Single PO3 native call
+- **Cache System**: One-time cost of 10-50ms for FormList setup
 
 ### MCM Menu Changes
-- **v0.3.0**: Core Settings, Maintenance
-- **v0.4.0**: Drunk Behavior, Configuration (includes maintenance functions)
-
-If you experience MCM menu issues after upgrading:
-1. Use the "Prepare for Uninstall" function in v0.3.0 before upgrading
-2. Or use the WebUI uninstall method
-3. Install v0.4.0 on a clean save
+- **v0.4.0**: Drunk Behavior, Configuration
+- **v0.5.0**: Same pages, updated with new settings and 5-tier drunk system info
 
 ### Default Setting Changes
-- **Auto-Take Alcohol**: Now defaults to **OFF** (was ON in earlier development)
-- **Cooldowns**: Increased from 15 seconds to 20 seconds for all major actions
-- **Terminology**: "Booze" changed to "Alcohol" throughout the interface
+- **Auto-Take Alcohol**: Still defaults to **OFF**
+- **Cooldowns**: Remain at 20 seconds for all major actions
+- **New Defaults**: Max Drunk Members (32), Enable Animations (ON), Performance Logging (OFF)
 
-### Upgrading from v0.1.0 or earlier
-The OnInit function automatically scans for and fixes "orphaned" drunk NPCs from previous versions, adding them back to the tracking system. No manual intervention needed.
+---
 
-For additional troubleshooting, see the [Reference](05_reference.md) page for known issues and solutions.
+## Performance Considerations
+
+### Animation Settings
+If you experience lag or freezing when NPCs drink:
+1. Open MCM → "Configuration" page
+2. Toggle **"Enable Drink Animations"** to OFF
+3. NPCs will still get drunk, but without the 3-second animation delays
+
+### Performance Logging
+Enable this only for debugging:
+1. Open MCM → "Configuration" page
+2. Toggle **"Enable Performance Logging"** to ON
+3. Check Papyrus logs for execution timing information
+4. **Disable when not debugging** - adds overhead to track timing
+
+### Max Drunk NPCs
+Adjust based on system performance:
+- **Lower-end systems**: Set to 8-16
+- **Mid-range systems**: Keep at default 32
+- **High-end systems**: Can increase up to 128
+
+---
+
+For additional troubleshooting and detailed feature documentation, see the [User Guide](02_userdoc.md) and [Reference](05_reference.md) pages.

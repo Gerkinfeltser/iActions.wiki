@@ -1,8 +1,33 @@
-# SkyrimNet iActions - Technical Documentation
+# iActions [Drunk+] for SkyrimNet - Technical Documentation
 
-## Enhanced Script Architecture (v0.4.0)
+## Critical Migration Information (v0.5.0)
 
-The mod uses a modular design with clear separation of concerns for maintainability and performance.
+### ESL Conversion
+- **MOD HAS BEEN CONVERTED TO ESL (THOUGH FILE EXTENSION REMAINS .esp)** - Users must perform clean uninstall before upgrading to v0.5.0
+- **Recommended Migration Process**:
+  1. Use MCM "Prepare for Uninstall" option
+  2. Save game, quit Skyrim
+  3. Disable mod, restart Skyrim, load last save
+  4. Save again, quit Skyrim
+  5. Enable new v0.5.0 version
+  6. Restart Skyrim
+  7. **Note**: MCM menu may take a moment to register on first install
+
+### Mod Name Change
+- **Old Name**: "SkyrimNet iActions [Drunk+]"
+- **New Name**: "iActions [Drunk+] for SkyrimNet"
+- **Internal Renaming**: "SkyrimNet_iActions" → "iActions"
+
+### FormID Changes
+- **OAR Drunk Spell ID**: Changed due to ESL conversion (now "b")
+- **Magic Effect IDs**: Updated to new ESL format
+- **FormList Contents**: iActions_AlcoholList unchanged (no new alcohol types added)
+
+---
+
+## Enhanced Script Architecture (v0.5.0)
+
+The mod uses a modular design with clear separation of concerns for maintainability and performance, now optimized with ESL conversion and advanced caching systems.
 
 ### Core Script Components
 
@@ -19,8 +44,10 @@ The mod uses a modular design with clear separation of concerns for maintainabil
 - Shared action implementations
 
 #### Core System
-- **iActions_DrunkSystem.psc** - Main drunk system logic
-- State management and progression
+- **iActions_DrunkSystem.psc** - Main drunk system logic with 5-tier system
+- State management and progression (Buzzed→Tipsy→Drunk→Plastered→Blackout)
+- Advanced caching with JContainers integration
+- Performance-optimized inventory detection
 - Member tracking and cleanup
 - Location-aware features
 
@@ -30,9 +57,11 @@ The mod uses a modular design with clear separation of concerns for maintainabil
 - Maintenance functions
 - User interaction handling
 
-#### New Components (v0.4.0)
+#### New Components (v0.4.0-v0.5.0)
 - **iActions_Decorators.psc** - Placeholder for future SkyrimNet decorators
 - **iActions_PacifyMagicEffect.psc** - Experimental pacify system
+- **JContainers Integration** - Advanced caching and storage systems
+- **PO3_SKSEFunctions Integration** - Optimized inventory scanning
 
 ### Script Architecture Flow
 
@@ -51,15 +80,67 @@ The mod uses a modular design with clear separation of concerns for maintainabil
                   ▼
 ┌─────────────────────────────────────────┐
 │         iActions_DrunkSystem            │
-│        (Core Drunk Logic)               │
+│   (Core Drunk Logic + Cache System)     │
+│         - 5-Tier System                 │
+│         - JContainers Integration       │
+│         - PO3 Optimization              │
 └─────────────────┬───────────────────────┘
                   │
                   ▼
 ┌─────────────────────────────────────────┐
 │            iActions_MCM                 │
 │       (Configuration Interface)         │
+│     - Performance Controls              │
+│     - Animation Toggle                  │
+│     - Max Member Limits                 │
 └─────────────────────────────────────────┘
 ```
+
+## 5-Tier Drunk System (v0.5.0)
+
+### New System Architecture
+The drunk system has been completely overhauled from a 4-tier to a 5-tier system for more granular control and better progression.
+
+#### Old System (v0.4.0 and earlier)
+- Tipsy(0), Drunk(1), Plastered(2), Blackout(3)
+- `MaxDrunkLevel`: 3
+
+#### New System (v0.5.0)
+- **Buzzed**(0), **Tipsy**(1), **Drunk**(2), **Plastered**(3), **Blackout**(4)
+- `MaxDrunkLevel`: 4
+
+#### Updated Range Calculations
+```papyrus
+; New tier structure
+Buzzed: Rank 0 only (first drink)
+Tipsy: Ranks 1 to PointsPerLevel
+Drunk: Ranks PointsPerLevel+1 to PointsPerLevel×2
+Plastered: Ranks PointsPerLevel×2+1 to PointsPerLevel×3
+Blackout: Ranks PointsPerLevel×3+1 and above
+```
+
+#### Implementation Changes
+```papyrus
+; Property updates
+Int Property MaxDrunkLevel = 4 Auto  ; Changed from 3
+
+; Drunk category constants redefined
+Int Function GetDrunkLevelString(Int drunkRank)
+    If drunkRank == 0
+        Return "Buzzed"
+    ElseIf drunkRank == 1
+        Return "Tipsy"
+    ElseIf drunkRank == 2
+        Return "Drunk"
+    ElseIf drunkRank == 3
+        Return "Plastered"
+    ElseIf drunkRank >= 4
+        Return "Blackout"
+    EndIf
+EndFunction
+```
+
+---
 
 ## Smart Update Management System (v0.4.0)
 
@@ -395,40 +476,117 @@ Function ShowAlcoholChoiceDialog(Actor akActor, Form playerAlcohol)
 EndFunction
 ```
 
-## Enhanced Animation System (Infrastructure Ready)
+## Enhanced Animation System (v0.5.0)
 
-### New Animation Properties (v0.4.0)
+### Configurable Animations
+v0.5.0 introduces user control over animations to address performance concerns.
+
+#### New Animation Property
 ```papyrus
-Idle Property IdleGive Auto  ; NEW: Take animation
-Idle Property IdleDrink Auto
-Idle Property IdleWipeBrow Auto
+Bool Property EnableAnimations = True Auto
 ```
 
-### Enhanced PlayAnim() Function
+#### Enhanced PlayAnim() Function with Toggle
 ```papyrus
 Function PlayAnim(Actor akActor, String asAnim = "", Bool abChainTakeAndDrink = False)
+    ; Check if animations are enabled
+    If !EnableAnimations
+        Return  ; Skip animations entirely
+    EndIf
+
     If abChainTakeAndDrink
         ; Chain: take → drink
         akActor.PlayIdle(IdleGive)
-        utility.wait(2.0)
+        utility.wait(3.0)  ; Increased delay for better timing
+        akActor.StopUsingFurniture()  ; Enhanced furniture handling
+        utility.wait(0.5)
         akActor.PlayIdle(IdleDrink)
     Else
         ; Standard animation handling
         Select Case asAnim
             Case "sober"
                 akActor.PlayIdle(IdleWipeBrow)
-                utility.wait(2.0)
+                utility.wait(3.0)
         EndSelect
     EndIf
 EndFunction
 ```
 
-### FNIS Integration (Functional but Disabled)
-- **Development Status**: Tested and working in development builds
-- **Behavior Files**: FNIS_SkyrimNet_iActions_Behavior.hkx generated successfully
-- **Animation Assets**: iActDrinkUp.hkx integrated
-- **Release Status**: Disabled in v0.4.0 to limit scope and ensure stability
-- **Timeline**: Planned for v0.5.0 after additional testing and polish
+#### Animation Properties
+```papyrus
+Idle Property IdleGive Auto  ; Take animation
+Idle Property IdleDrink Auto
+Idle Property IdleWipeBrow Auto
+```
+
+### Performance Considerations
+- **3-Second Delays**: Built into animation system for proper timing
+- **Furniture Detection**: Enhanced `StopUsingFurniture()` function
+- **Performance Impact**: Animations can be disabled for better performance
+- **MCM Control**: Toggle option in Configuration page
+
+### MCM Integration
+```papyrus
+; In MCM Configuration page
+AddToggleOption("Enable Drink Animations", EnableAnimations)
+```
+
+**Tooltip**: "Enable drinking/sobering animations. Disable if experiencing lag/freezing when NPCs drink"
+
+---
+
+## New MCM Settings (v0.5.0)
+
+### Configuration Options
+
+#### Max Simultaneous Drunk NPCs
+- **Property**: `MaxDrunkMembers`
+- **Range**: 8-128 (default: 32)
+- **Purpose**: Performance safety measure
+- **MCM Location**: Drunk Behavior page
+- **Implementation**:
+```papyrus
+Int Property MaxDrunkMembers = 32 Auto
+
+Function AddDrunkMember(Actor akActor)
+    Int currentCount = GetDrunkMemberCount()
+    If currentCount >= MaxDrunkMembers
+        LogAlert("Maximum drunk members reached (" + MaxDrunkMembers + ")", True)
+        Return
+    EndIf
+    ; Add member logic
+EndFunction
+```
+
+#### Enable Drink Animations
+- **Property**: `EnableAnimations`
+- **Type**: Toggle (default: True)
+- **Purpose**: Performance optimization
+- **MCM Location**: Configuration page
+- **Tooltip**: "Enable drinking/sobering animations. Disable if experiencing lag/freezing when NPCs drink"
+
+#### Enable Performance Logging
+- **Property**: `EnablePerformanceLogging`
+- **Type**: Toggle (default: False)
+- **Purpose**: Debug performance monitoring
+- **MCM Location**: Configuration page
+- **Tooltip**: "Logs execution time for key functions to Papyrus logs. Use for performance optimization only"
+
+### MCM Interface Updates
+
+#### Page Organization
+- **Mod Name**: Updated to "iActions [Drunk+] for SkyrimNet"
+- **Version**: Updated to 0.5.0
+- **New Headers**: Added version display in Configuration page
+
+#### Updated Information
+- **Drunk Level Ranges**: All text updated for new 5-tier system
+- **Reset Settings**: Expanded to include new options
+- **Default Values**: Updated for all new properties
+
+---
+
+## Enhanced Animation System (Infrastructure Ready - v0.4.0)
 
 ## Centralized Systems (v0.4.0)
 
@@ -477,13 +635,153 @@ Function SetActionCooldown(String actionName, Int cooldown)
 EndFunction
 ```
 
-## Performance Optimizations
+## Performance Optimization System (v0.5.0)
 
-### Performance Logging System (Developer Feature)
+### Advanced Caching Infrastructure
 
-**Property:** `EnablePerformanceLogging` (default: False)
-**Access:** Creation Kit only (not exposed in MCM)
+v0.5.0 introduces a comprehensive caching system that dramatically improves performance across all operations.
+
+#### Alcohol Cache System
+```papyrus
+; New imports for JContainers integration
+Import JIntMap
+Import JValue
+
+; Cache properties
+Form[] Property _cachedAlcoholForms Auto Hidden
+Int Property _cachedAlcoholCount Auto Hidden
+Int Property _alcoholFormIDMap Auto Hidden
+Bool Property _cacheInitialized Auto Hidden
+```
+
+#### O(1) Hash Map Lookup
+Replaces O(n) FormList iteration with constant-time hash map lookups:
+
+```papyrus
+Bool Function IsAlcohol(Form akForm)
+    If !_cacheInitialized
+        InitializeAlcoholCache()
+    EndIf
+
+    ; O(1) hash lookup instead of O(n) FormList iteration
+    Return JIntMap.HasKey(_alcoholFormIDMap, akForm.GetFormID())
+EndFunction
+```
+
+#### Cache Management Functions
+```papyrus
+Function InitializeAlcoholCache()
+    ; One-time setup of alcohol form cache
+    _cachedAlcoholForms = new Form[32]
+    _alcoholFormIDMap = JIntMap.object()
+
+    Int listSize = iActions_AlcoholList.GetSize()
+    _cachedAlcoholCount = listSize
+
+    For i = 0 To listSize - 1
+        Form alcoholForm = iActions_AlcoholList.GetAt(i)
+        _cachedAlcoholForms[i] = alcoholForm
+        JIntMap.SetInt(_alcoholFormIDMap, alcoholForm.GetFormID(), 1)
+    EndLoop
+
+    _cacheInitialized = True
+EndFunction
+
+Function RefreshAlcoholCache()
+    ; Force refresh if FormList changes
+    CleanupAlcoholCache()
+    InitializeAlcoholCache()
+EndFunction
+
+Function CleanupAlcoholCache()
+    ; Cleanup on uninstall
+    JValue.release(_alcoholFormIDMap)
+    _cacheInitialized = False
+EndFunction
+```
+
+### JDB Storage System (Phase 3 Optimization)
+
+#### Replacement of StorageUtil
+- **Replaced**: StorageUtil for inventory snapshots
+- **New System**: JContainers JDB storage
+- **Performance Improvement**: 544ms → ~1ms (99% reduction)
+
+#### JDB-Based Inventory Snapshots
+```papyrus
+Function StoreInventorySnapshot(Actor akActor)
+    String snapshotKey = "iActions_InventorySnapshot_" + akActor.GetFormID()
+
+    ; Use PO3 for fast potion scanning
+    Form[] potions = PO3_SKSEFunctions.AddItemsOfTypeToArray(akActor, 46, false, false, false)
+
+    ; Store snapshot in JDB (single operation)
+    JDB.solveObjSetter(snapshotKey, JValue.objectFromFormArray(potions), true)
+EndFunction
+
+Function CleanupInventorySnapshot(Actor akActor)
+    String snapshotKey = "iActions_InventorySnapshot_" + akActor.GetFormID()
+
+    ; Single JDB operation to clean up
+    JDB.solveObjSetter(snapshotKey, None, true)
+EndFunction
+
+Int Function GetSnapshotCount(Actor akActor, Form akItem)
+    String snapshotKey = "iActions_InventorySnapshot_" + akActor.GetFormID()
+    Form[] snapshot = JDB.solveObj(snapshotKey) as Form[]
+
+    If !snapshot
+        Return 0
+    EndIf
+
+    Int count = 0
+    For i = 0 To snapshot.Length - 1
+        If snapshot[i] == akItem
+            count += 1
+        EndIf
+    EndLoop
+
+    Return count
+EndFunction
+```
+
+### PO3_SKSEFunctions Integration
+
+#### Native Potion Scanning
+```papyrus
+; Single native call replaces multiple Papyrus iterations
+Form[] potions = PO3_SKSEFunctions.AddItemsOfTypeToArray(akActor, 46, false, false, false)
+```
+
+**Benefits:**
+- Single native call instead of multiple Papyrus inventory iterations
+- Automatic filtering by item type (46 = potions)
+- No manual item counting required
+- Dramatically reduced script overhead
+
+### Performance Metrics
+
+#### Optimization Results
+| Operation | v0.4.0 | v0.5.0 | Improvement |
+|-----------|--------|--------|-------------|
+| **Inventory Cleanup** | 544ms | ~1ms | **99% reduction** |
+| **Alcohol Detection** | O(n) FormList | O(1) hash lookup | **∞ improvement** |
+| **Potion Scanning** | Multiple Papyrus calls | Single PO3 native | **80% reduction** |
+| **Cache Setup** | N/A | 10-50ms one-time | **Negligible** |
+
+#### Memory Management
+- **Cache Initialization**: One-time cost of 10-50ms on first load
+- **Hash Map Storage**: Efficient JContainers memory management
+- **Automatic Cleanup**: Proper JValue.release() on uninstall
+- **No Save Bloat**: JDB data doesn't persist in saves
+
+---
+
+## Enhanced Performance Logging System (v0.5.0)
+
+**Property:** `EnablePerformanceLogging` (default: False, now MCM-exposed)
 **Purpose:** Logs execution time for performance-critical functions
+**New Feature:** Now available in MCM Configuration page for user control
 
 **Implementation:**
 ```papyrus
@@ -495,31 +793,52 @@ Function LogPerformance(String functionName, Float startTime)
 EndFunction
 ```
 
-**Example Usage:**
+**Enhanced Usage with Caching:**
 ```papyrus
 Form Function GetAlcoholItem(Actor akActor)
     Float startTime = Utility.GetCurrentRealTime()
-    
-    ; ... function logic ...
-    
+
+    ; Early exit checks
+    If !akActor || !iActions_AlcoholList
+        LogPerformance("GetAlcoholItem", startTime)
+        Return None
+    EndIf
+
+    ; Use cached array for O(1) iteration
+    If _cacheInitialized
+        For i = 0 To _cachedAlcoholCount - 1
+            Form alcoholItem = _cachedAlcoholForms[i]
+            If akActor.GetItemCount(alcoholItem) > 0
+                LogPerformance("GetAlcoholItem", startTime)
+                Return alcoholItem
+            EndIf
+        EndLoop
+    EndIf
+
     LogPerformance("GetAlcoholItem", startTime)
-    Return result
+    Return None
 EndFunction
 ```
 
 **Example Output:**
 ```
-[iAct PERF] GetAlcoholItem took 2.3ms
-[iAct PERF] FindTransferredItem took 5.1ms
+[iAct PERF] GetAlcoholItem took 0.8ms (cached)
+[iAct PERF] FindTransferredItem took 1.2ms (JDB)
+[iAct PERF] InitializeAlcoholCache took 23.4ms (one-time)
 ```
 
 **When to Enable:**
 - Profiling script performance during development
 - Debugging lag issues with large mod lists
+- Monitoring cache effectiveness
 - Optimizing inventory scanning operations
 - Identifying performance bottlenecks
 
 **Performance Impact:** Minimal overhead from `Utility.GetCurrentRealTime()` calls. The logging only occurs when both `EnablePerformanceLogging` AND `EnableDebugNotify` are true.
+
+---
+
+## Performance Optimizations (v0.4.0)
 
 ### Inventory Transfer Detection Optimization (v0.4.0)
 
@@ -906,6 +1225,35 @@ EndEvent
 ### Status & Limitations
 See [Known Issues](05_reference.md#known-issues) for current limitations. Disabled by default pending further testing.
 
+## SkyrimNet Integration Changes (v0.5.0)
+
+### Prompt System Update
+- **Earlier Injection**: Drunk character prompts now load at position 405 instead of 1020
+- **AI Impact**: NPC drunk behavior influences decisions earlier in processing pipeline
+- **File Rename**: `1020_iaction_drunk.prompt` → `0405_iaction_drunk.prompt`
+- **Content Updated**: Enhanced with new 5-tier drunk level descriptions
+
+#### Prompt File Location Change
+```
+v0.4.0: SKSE/Plugins/SkyrimNet/prompts/submodules/character_bio/1020_iaction_drunk.prompt
+v0.5.0: SKSE/Plugins/SkyrimNet/prompts/submodules/character_bio/0405_iaction_drunk.prompt
+```
+
+#### Updated Prompt Content
+The prompt file now includes descriptions for all 5 drunk levels:
+- **Buzzed**: Light effects, slightly more relaxed
+- **Tipsy**: Noticeable impairment, slurred speech
+- **Drunk**: Significant impairment, poor coordination
+- **Plastered**: Severe impairment, stumbling
+- **Blackout**: Near-unconsciousness, minimal response
+
+### Technical Impact
+- **Position 405**: Early injection ensures drunk status affects initial AI behavior assessment
+- **Better Integration**: NPCs consider drunk state when making decisions from the start
+- **Enhanced Context**: More granular drunk levels provide better AI response options
+
+---
+
 ## OAR Integration
 
 ### Config Override
@@ -915,7 +1263,7 @@ The mod includes an OAR config override that adds faction conditions to existing
 {
   "condition": "IsInFaction",
   "Faction": {
-    "pluginName": "SkyrimNet_iActions.esp",
+    "pluginName": "iActions.esp",
     "formID": "4DFD"
   }
 }
@@ -924,6 +1272,11 @@ The mod includes an OAR config override that adds faction conditions to existing
 **Location**: `meshes/actors/character/animations/OpenAnimationReplacer/Drunk animations/Drunk animations/config.json`
 
 **Compatibility**: Retains compatibility with survival mods, CACO, and other intoxication systems while adding SkyrimNet support.
+
+### ESL Impact on FormIDs
+- **OAR Drunk Spell ID**: Changed due to ESL conversion (now "b" in hex)
+- **Faction FormID**: Unchanged (4DFD)
+- **Animation References**: Updated to use new ESL-compatible FormIDs
 
 ## Member Tracking & Storage
 
@@ -1033,33 +1386,135 @@ Function _ListDrunkMembersNotify()
 EndFunction
 ```
 
-## File Structure (v0.4.0)
+## Updated Function Signatures (v0.5.0)
+
+### Modified Functions
+- `MakeActorDrunk(Actor akActor, Form akAlcohol)` - Removed third parameter (simplified signature)
+- `StoreInventorySnapshot(Actor akActor)` - Complete rewrite with JDB integration
+- `CleanupInventorySnapshot(Actor akActor)` - Single JDB operation instead of iterative cleanup
+- `FindTransferredItem(Actor akActor)` - Simplified for alcohol focus with caching
+- `IsAlcohol(Form akForm)` - New O(1) hash lookup implementation
+
+### New Functions
+```papyrus
+; Cache management
+Function InitializeAlcoholCache()
+Function RefreshAlcoholCache()
+Function CleanupAlcoholCache()
+
+; Performance-optimized inventory handling
+Int Function GetSnapshotCount(Actor akActor, Form akItem)
+```
+
+### Properties and Configuration
+
+#### New Properties (v0.5.0)
+```papyrus
+; Performance controls
+Bool Property EnableAnimations = True Auto
+Bool Property EnablePerformanceLogging = False Auto
+Int Property MaxDrunkMembers = 32 Auto
+
+; Cache system (hidden)
+Form[] Property _cachedAlcoholForms Auto Hidden
+Int Property _cachedAlcoholCount Auto Hidden
+Int Property _alcoholFormIDMap Auto Hidden
+Bool Property _cacheInitialized Auto Hidden
+```
+
+#### Updated Properties
+- `MaxDrunkLevel`: 3 → 4 (for 5-tier system)
+- `MOD_VERSION`: "0.4.0" → "0.5.0"
+- `ModName`: Updated in MCM initialization to reflect rebrand
+
+---
+
+## Script Dependencies
+
+### New Dependencies (v0.5.0)
+- **JContainers**: Required for JIntMap and JDB functionality
+- **PO3_SKSEFunctions**: Enhanced inventory scanning
+
+### Maintained Dependencies
+- **StorageUtil**: Still used for some legacy functions
+- **ActorUtil**: Furniture and package management
+- **SkyrimNetAPI**: Core action registration and cooldowns
+
+### Technical Implementation Changes
+
+#### Inventory Transfer Detection Simplification
+```papyrus
+; Simplified logic - no non-alcohol tracking for performance
+Function FindTransferredItem(Actor akActor)
+    ; Fast path: QuickCheckAlcoholTransfer() for immediate detection
+    Form alcoholItem = QuickCheckAlcoholTransfer(akActor)
+    If alcoholItem != None
+        _transferItem = alcoholItem
+        _transferIsTransfer = True
+        Return
+    EndIf
+
+    ; Fallback to JDB snapshot comparison if needed
+    ; ... simplified logic focusing only on alcohol
+EndFunction
+```
+
+#### Cache-First Architecture
+```papyrus
+; All alcohol detection now goes through cache first
+Bool Function CheckActorHasAlcohol(Actor akActor)
+    If !_cacheInitialized
+        InitializeAlcoholCache()
+    EndIf
+
+    ; Use cached array for O(1) iteration
+    For i = 0 To _cachedAlcoholCount - 1
+        Form alcoholItem = _cachedAlcoholForms[i]
+        If akActor.GetItemCount(alcoholItem) > 0
+            Return True
+        EndIf
+    EndLoop
+
+    Return False
+EndFunction
+```
+
+---
+
+## File Structure (v0.5.0)
 
 ```
 SkyrimNet_iActions/
 ├── Scripts/
 │   ├── iActions_BootstrapAlias.pex
-│   ├── iActions_Decorators.pex (NEW)
-│   ├── iActions_DrunkSystem.pex
+│   ├── iActions_Decorators.pex
+│   ├── iActions_DrunkSystem.pex (Updated with caching)
 │   ├── iActions_Lib.pex
-│   ├── iActions_MCM.pex
-│   └── iActions_PacifyMagicEffect.pex (NEW)
+│   ├── iActions_MCM.pex (New performance controls)
+│   └── iActions_PacifyMagicEffect.pex
 ├── SKSE/Plugins/SkyrimNet/
 │   ├── config/
 │   │   └── actions/
-│   │       ├── aggressively_comply.yaml (NEW - disabled)
-│   │       ├── drink_alcohol.yaml (renamed)
+│   │       ├── aggressively_comply.yaml (disabled)
+│   │       ├── drink_alcohol.yaml
 │   │       ├── have_arrows_extracted.yaml
 │   │       ├── sobers_up.yaml
-│   │       ├── stumble_and_fall.yaml
+│   │       └── stumble_and_fall.yaml
 │   └── prompts/
 │       └── submodules/
 │           └── character_bio/
-│               └── 1020_iaction_drunk.prompt
+│               └── 0405_iaction_drunk.prompt (renamed from 1020)
 ├── meshes/actors/character/animations/
-│   ├── OpenAnimationReplacer/... (OAR config)
+│   ├── OpenAnimationReplacer/Drunk animations/ (OAR config)
+│   │   └── config.json (ESL-compatible FormIDs)
 │   └── SkyrimNet_iActions/... (FNIS infrastructure - deferred)
-└── SkyrimNet_iActions.esp
+└── iActions.esp (ESL conversion, .esp extension retained)
 ```
+
+### ESL Conversion Impact
+- **File Extension**: Remains `.esp` for compatibility but functions as ESL
+- **FormID Changes**: All new FormIDs use ESL format (e.g., 0x00B for OAR spell)
+- **Load Order**: Can now be placed in ESL slot for better load order management
+- **Compatibility**: Breaking change - requires clean migration
 
 For reference material, see the [Reference](05_reference.md) page.

@@ -1,4 +1,4 @@
-# SkyrimNet iActions - Configuration Details
+# iActions - Configuration Details (v0.5.0)
 
 ## MCM Configuration
 
@@ -13,6 +13,7 @@ The MCM interface has been reorganized for better usability:
 - Alcohol requirements and location-based features
 - Auto-sobering and progression controls
 - Drunk level progression settings
+- **New in v0.5.0**: Max simultaneous drunk NPCs limit
 
 **Page 2: Configuration**
 - Keybinding configuration
@@ -20,6 +21,7 @@ The MCM interface has been reorganized for better usability:
 - Advanced settings and performance options
 - Cooldown configuration
 - System reset options
+- **New in v0.5.0**: Animation toggle, performance logging, cache refresh
 
 ## Drunk Behavior Page Settings
 
@@ -29,6 +31,7 @@ The MCM interface has been reorganized for better usability:
   - Effect: NPCs must have alcohol items to get drunk
   - When disabled: NPCs can get drunk without alcohol (v0.1.0 behavior)
   - Real-time toggle: Changes apply immediately to new drink attempts
+  - **v0.5.0**: Uses O(1) hash map cache for instant alcohol detection
 
 - **Disable Alcohol Requirement in Inns**
   - Default: **Disabled**
@@ -57,16 +60,18 @@ The MCM interface has been reorganized for better usability:
   - When disabled: Allows unlimited drunk rank progression
   - Note: This only affects the rank number - NPCs can continue drinking regardless of cap setting
 
-### Drunk System Parameters
+### Drunk System Parameters (v0.5.0 Updated)
 - **Points Per Level**
   - Default: **2** (Range: 1-10)
   - Effect: Points required for each drunk category
   - Impact: Higher values = slower progression between levels
+  - **v0.5.0 Note**: Now affects 5-tier system (Buzzed → Tipsy → Drunk → Plastered → Blackout)
 
 - **Points Per Drink**
   - Default: **2** (Range: 1-10)
   - Effect: Points added per drink (except first drink)
   - Impact: Higher values = faster intoxication
+  - **v0.5.0 Note**: First drink places NPC at rank 0 (Buzzed), second drink advances to rank 2 (Tipsy)
 
 - **Points Per Decay**
   - Default: **1** (Range: 1-10)
@@ -78,6 +83,18 @@ The MCM interface has been reorganized for better usability:
   - Effect: Seconds between drunk member list checks
   - Performance: Lower values = more frequent updates but more overhead
 
+### Max Drunk NPCs (v0.5.0 New Feature)
+- **Max Simultaneous Drunk NPCs**
+  - Default: **32** (Range: 8-128)
+  - Effect: Maximum number of NPCs that can be drunk at the same time
+  - Purpose: Performance safety measure to prevent too many drunk NPCs
+  - Behavior: When limit is reached, new drink attempts are prevented
+  - **Recommended Settings**:
+    - Lower-end systems: 8-16
+    - Mid-range systems: 32 (default)
+    - High-end systems: 64-128
+  - MCM Location: Drunk Behavior page
+
 ### Keybindings
 - **Force Push Key**
   - Default: **Unbound**
@@ -87,12 +104,31 @@ The MCM interface has been reorganized for better usability:
 
 ## Configuration Page Settings
 
+### Performance Options (v0.5.0 New Section)
+- **Enable Drink Animations**
+  - Default: **Enabled**
+  - Effect: When enabled, NPCs play drinking and sobering animations
+  - When disabled: NPCs still get drunk but skip 3-second animation delays
+  - Performance Impact: Disabling improves performance on lower-end systems
+  - Tooltip: "Enable drinking/sobering animations. Disable if experiencing lag/freezing when NPCs drink"
+  - **Use Case**: Lower-end systems or heavily modded setups experiencing lag
+
+- **Enable Performance Logging**
+  - Default: **Disabled**
+  - Effect: When enabled, logs execution time for key functions to Papyrus logs
+  - When disabled: No logging overhead
+  - Purpose: Performance optimization and debugging only
+  - Tooltip: "Logs execution time for key functions to Papyrus logs. Use for performance optimization only"
+  - **Recommendation**: Keep disabled during normal gameplay
+  - **For Developers**: Check Papyrus logs for timing information when enabled
+
 ### Debug Options
 - **Enable Debug Notifications**
   - Default: **Disabled**
   - Effect: Shows detailed system information during gameplay
   - Centralized system: Controls debug for all iActions features
   - Uses: Force push drunk levels, rank transitions, setting changes
+  - **v0.5.0**: Shows 5-tier drunk system information
 
 - **Respond Directly to Actions**
   - Default: **Enabled** (changed in v0.4.0)
@@ -124,6 +160,7 @@ All cooldowns increased to 20 seconds in v0.4.0:
   - Effect: Shows all currently drunk NPCs with their levels
   - Use: Debugging and system monitoring
   - Format: NPC name + rank + drunk category
+  - **v0.5.0**: Displays 5-tier system categories (Buzzed/Tipsy/Drunk/Plastered/Blackout)
 
 - **Clear All Drunk NPCs**
   - Effect: Emergency cleanup, removes ALL drunk NPCs immediately
@@ -135,15 +172,27 @@ All cooldowns increased to 20 seconds in v0.4.0:
   - Use: Repair save corruption issues
   - Automatic: Also runs on game startup
 
+- **Refresh Alcohol Cache** (v0.5.0 New Function)
+  - Effect: Rebuilds the alcohol FormID hash map cache
+  - Use: After adding new alcohol mods or modifying the FormList
+  - Performance: Takes 10-50ms to rebuild cache
+  - When to Use:
+    - Added new alcohol items to the FormList
+    - Installed new alcohol mods
+    - Alcohol detection stopped working
+  - MCM Location: Configuration page
+
 - **Prepare for Uninstall**
   - Effect: Sobers all NPCs and cleans up tracking data
   - Required: Must run before disabling mod
   - Confirmation: Detailed confirmation dialog with warnings
+  - **v0.5.0**: Also cleans up JDB storage and alcohol cache
 
 - **Reset Core Settings**
   - Effect: Restores all settings to default values
   - Confirmation: Detailed confirmation dialog showing what will be reset
   - Comprehensive: Resets all MCM options to defaults
+  - **v0.5.0**: Includes new v0.5.0 settings (animations, performance logging, max drunk NPCs)
 
 ## Real-time Configuration Features
 
@@ -152,12 +201,14 @@ All cooldowns increased to 20 seconds in v0.4.0:
 - **Dynamic Polling**: Auto-sobering toggle starts/stops polling instantly
 - **Cooldown Updates**: Changes apply to new action attempts immediately
 - **Property Validation**: Enhanced error handling prevents crashes from invalid values
+- **v0.5.0**: Animation toggle takes effect immediately on next drink attempt
 
 ### Backward Compatibility Notes
 - **Save Game Support**: New properties initialize cleanly for existing saves in most cases
 - **Property Migration**: Handles renamed properties gracefully where possible
 - **Version Detection**: MCM shows current mod version in footer
 - **Known Issue**: MCM menu issues have been observed when upgrading between versions - use "Prepare for Uninstall" on old version before upgrading, or use WebUI uninstall method if issues occur
+- **v0.5.0 Migration**: ESL conversion requires clean uninstall (see [Setup Guide](01_setup_050.md))
 
 ### Enhanced Error Handling
 - **Null Checks**: Comprehensive validation prevents crashes
@@ -168,10 +219,10 @@ All cooldowns increased to 20 seconds in v0.4.0:
 
 For mod developers or advanced users who need to modify settings via Creation Kit:
 
-### iActions_DrunkSystem Properties
+### iActions_DrunkSystem Properties (v0.5.0 Updated)
 - `Lib` - Reference to iActions_Lib quest for shared utilities
 - `DrunkFaction` - Tracks intoxication state and rank
-- `DrunkSpell` - Dummy spell used as OAR animation condition (applied at Drunk level and above)
+- `DrunkSpell` - Dummy spell used as OAR animation condition (applied at Tipsy level and above)
 - `iActions_AlcoholList` - FormList defining what items count as alcohol for drinking
 - `RequireAlcohol` - Whether NPCs must have alcohol in inventory to get drunk (default: True)
 - `EnableAutoSobering` - Whether automatic decay is enabled (default: True)
@@ -179,7 +230,7 @@ For mod developers or advanced users who need to modify settings via Creation Ki
 - `PointsPerLevel` - Points required for each drunk category (default: 2)
 - `PointsPerDrink` - Points added per drink except first (default: 2)
 - `PointsPerDecay` - Points reduced per polling cycle (default: 1)
-- `MaxDrunkLevel` - Maximum drunk category level (default: 3)
+- `MaxDrunkLevel` - Maximum drunk category level (default: **4**, increased from 3)
 - `EnableDrunkCap` - Whether to enforce maximum drunk level (default: True)
 - `EnableAutoTakeAlcohol` - Whether to automatically take alcohol from player (default: False)
 - `DisableAlcoholRequirementInInns` - Whether to disable alcohol requirement in inns (default: False)
@@ -187,6 +238,13 @@ For mod developers or advanced users who need to modify settings via Creation Ki
 - `PlayerIsInInn` - Dynamic property tracking player location
 - `EffectiveRequireAlcohol` - Computed property for prompts (location-aware)
 - `EnablePerformanceLogging` - Developer-only: Logs function execution times in milliseconds (default: False)
+- **v0.5.0 New Properties**:
+  - `EnableAnimations` - Whether to play drinking/sobering animations (default: True)
+  - `MaxDrunkMembers` - Maximum simultaneous drunk NPCs (default: 32)
+  - `_cachedAlcoholForms` - Pre-loaded array of alcohol forms for O(1) iteration
+  - `_cachedAlcoholCount` - Number of cached alcohol forms
+  - `_alcoholFormIDMap` - JIntMap handle for O(1) FormID lookups
+  - `_cacheInitialized` - Whether alcohol cache has been initialized
 
 ### iActions_Lib Properties
 - `RespondDirectlyToActions` - Whether actions trigger immediate responses (default: True)
@@ -202,7 +260,7 @@ For mod developers or advanced users who need to modify settings via Creation Ki
 - `IdleDrunkStop` - Animation for stopping drunk state
 - `IdleStop_Loose` - Relaxed idle animation
 - `IdleForceDefaultState` - Force default state animation
-- `IdleDrink` - Drinking animation
+- `IdleDrink` - Drinking animation (used when EnableAnimations = True)
 - `IdleWipeBrow` - Wipe brow animation (sobering)
 - `IdleGive` - Give/take animation
 
@@ -255,33 +313,109 @@ Defines which items count as alcoholic beverages:
 - Integrated prompt uses basic string matching for AI awareness
 - Excludes unique/quest items to prevent conflicts
 - Extensible: Add more items via Creation Kit if desired
+- **v0.5.0**: FormList contents cached on startup for O(1) lookups
+- **v0.5.0**: Use "Refresh Alcohol Cache" MCM function after modifying FormList
 
-## Prompt Injection Configuration
+**Performance (v0.5.0):**
+- **Cache System**: FormList loaded once on game start into hash map
+- **O(1) Lookups**: Instant alcohol detection (was O(n) linear search)
+- **Refresh Function**: Manual cache refresh available in MCM
+- **Initialization Cost**: 10-50ms one-time cost on game load
 
-### 1020_iaction_drunk.prompt
+## Prompt Injection Configuration (v0.5.0 Updated)
+
+### 0405_iaction_drunk.prompt
 Located at `SKSE/Plugins/SkyrimNet/prompts/submodules/character_bio/`
+
+**v0.5.0 Changes:**
+- **Renamed**: From `1020_iaction_drunk.prompt` to `0405_iaction_drunk.prompt`
+- **Earlier Injection**: Position 405 vs 1020 (injects drunk info much earlier in AI pipeline)
+- **Impact**: Drunk status affects NPC decisions earlier in processing
+- **Result**: More consistent drunk behavior in dialogue and actions
+- **Updated Descriptions**: All drunk levels updated for 5-tier system
 
 **Features:**
 - **Automatic Injection**: Adds drunk state information to NPC character bios
 - **Context-Aware**: Different descriptions based on render mode
 - **Alcohol Status**: Shows inventory status when RequireAlcohol is enabled
 - **Location Awareness**: Uses EffectiveRequireAlcohol for simplified logic
-- **Inja Templating**: Conditional logic for each rank level
+- **Inja Templating**: Conditional logic for each rank level (now 5 levels)
 
 **Template Variables:**
 - `{{ drunk_system.EffectiveRequireAlcohol }}` - Location-aware alcohol requirement
-- `{{ get_faction_rank(actor, "DrunkFaction") }}` - Current drunk rank
+- `{{ get_faction_rank(actor, "DrunkFaction") }}` - Current drunk rank (0-4 in v0.5.0)
 - `{{ render_mode }}` - Context for self-awareness vs observation
 
-## Performance Configuration
+**5-Tier System Prompt Descriptions:**
+| Rank | Level | Self-Awareness (thoughts/full) | Observation (dialogue_target) |
+|------|-------|-------------------------------|------------------------------|
+| 0 | Buzzed | "You are buzzed - just starting to feel the effects of alcohol." | "{name} is buzzed - just started drinking." |
+| 1-2 | Tipsy | "You are tipsy - slightly intoxicated with light sway." | "{name} is tipsy - slightly intoxicated with light sway." |
+| 3-4 | Drunk | "You are drunk - noticeably intoxicated with slurred speech and poor balance." | "{name} is drunk - noticeably intoxicated with slurred speech and poor balance." |
+| 5-6 | Plastered | "You are plastered - heavily drunk, very unsteady, and prone to poor decisions." | "{name} is plastered - heavily drunk, very unsteady, and prone to poor decisions." |
+| 7+ | Blackout | "You are blackout drunk - extremely intoxicated, barely able to stand, likely to stumble." | "{name} is blackout drunk - extremely intoxicated, barely able to stand, likely to stumble." |
 
-### Inventory Optimization
-- **Item Limits**: Alcohol checks only when NPC has ≤16 items
-- **Early Exits**: Comprehensive null checks prevent wasted processing
-- **Cached Lists**: FormList size cached to avoid repeated calls
-- **Forward Iteration**: Better CPU cache performance
+## Performance Configuration (v0.5.0)
+
+### Alcohol Cache System
+- **Hash Map Storage**: JIntMap for O(1) FormID lookups
+- **Pre-loaded Forms**: Array cached on startup for iteration
+- **Initialization**: Automatic on game load (10-50ms cost)
+- **Manual Refresh**: MCM function available for runtime updates
+- **Memory Footprint**: Minimal (proportional to FormList size)
+
+### Inventory Snapshot Optimization
+- **JDB Storage**: Replaces StorageUtil for snapshots
+- **Performance**: 99% faster cleanup (544ms → ~1ms)
+- **Single Operation**: One JDB call instead of iterative cleanup
+- **JContainers Required**: Dependency for JDB functionality
+
+### PO3 Integration
+- **Native Calls**: `AddItemsOfTypeToArray()` for potion scanning
+- **Performance**: Eliminates expensive Papyrus inventory loops
+- **Single Call**: Replaces multiple iterations
+- **PO3_SKSEFunctions Required**: Dependency for optimization
+
+### Animation System
+- **3-Second Delays**: Built into animation sequence
+- **Performance Impact**: Can cause lag on lower-end systems
+- **Toggle Available**: Disable via MCM if experiencing issues
+- **No Gameplay Impact**: NPCs still get drunk when animations disabled
+
+### Performance Logging
+- **Timing Metrics**: Logs execution time for key functions
+- **Papyrus Output**: Check logs with `[iAct]` prefix
+- **Overhead**: Minimal when disabled (default)
+- **Use Case**: Development and optimization only
 
 For detailed performance architecture, see [Technical Documentation](04_techdoc.md).
+
+## v0.5.0 Configuration Summary
+
+### New Settings
+1. **Enable Drink Animations** (Configuration page)
+   - Toggle for performance mode
+   - Disable to skip 3-second animation delays
+
+2. **Enable Performance Logging** (Configuration page)
+   - Debug timing information
+   - Off by default, minimal overhead
+
+3. **Max Simultaneous Drunk NPCs** (Drunk Behavior page)
+   - Range: 8-128, default 32
+   - Performance safety measure
+
+4. **Refresh Alcohol Cache** (Configuration page, function button)
+   - Rebuilds alcohol FormID cache
+   - Use after modifying FormList
+
+### Updated Settings
+1. **MaxDrunkLevel**: 3 → 4 (5-tier system)
+2. **Drunk Level Descriptions**: Updated for Buzzed/Tipsy/Drunk/Plastered/Blackout
+3. **Prompt File**: Renamed and repositioned (1020 → 0405)
+
+### Removed Settings
+- None (all previous settings maintained for compatibility)
 
 ## Known Issues
 
@@ -292,18 +426,33 @@ For detailed performance architecture, see [Technical Documentation](04_techdoc.
   - **Impact**: AOE pacification may not work in all combat scenarios
   - **Note**: Feature is disabled by default for this reason
 
+- **Animation Delays**: 3-second delays may cause lag on lower-end systems
+  - **Impact**: Brief freezes when NPCs drink or sober up
+  - **Solution**: Disable animations via MCM Configuration page
+
+- **Alcohol Cache**: Does not auto-refresh when FormList changes
+  - **Impact**: New alcohol items not detected until cache refresh
+  - **Solution**: Use MCM "Refresh Alcohol Cache" function
+
 ## Troubleshooting Configuration
 
 ### Debug Configuration
 - Enable debug notifications to see system operations
-- Use "List All Drunk NPCs" to verify tracking
+- Use "List All Drunk NPCs" to verify tracking (now shows 5-tier system)
 - Check Papyrus logs with `[iAct]` prefix for detailed information
 - Use WebUI for advanced debugging functions
+- Enable performance logging to diagnose timing issues
+
+### Performance Configuration
+- **Lower-end systems**: Disable animations, set max drunk NPCs to 8-16
+- **Mid-range systems**: Default settings should work well
+- **High-end systems**: Can increase max drunk NPCs to 64-128
 
 ### Reset Procedures
-- Use "Reset Core Settings" for MCM issues
-- Use "Prepare for Uninstall" for save problems
+- Use "Reset Core Settings" for MCM issues (includes v0.5.0 settings)
+- Use "Prepare for Uninstall" for save problems (cleans JDB and cache)
 - Use "Clear All Drunk NPCs" for emergency cleanup
 - Use "Scan & Fix Orphaned Drunks" for corruption issues
+- Use "Refresh Alcohol Cache" if alcohol detection stops working
 
 For technical details, see the [Technical Documentation](04_techdoc.md) page.

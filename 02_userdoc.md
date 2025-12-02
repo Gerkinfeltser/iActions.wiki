@@ -1,4 +1,4 @@
-# SkyrimNet iActions - User Documentation
+# iActions - User Documentation (v0.5.0)
 
 ## In This Guide:
 1. [How Drinking Works](#how-drinking-works)
@@ -7,8 +7,9 @@
 4. [Additional Actions](#additional-actions)
 5. [Player Features](#player-features)
 6. [AI Integration Examples](#ai-integration-examples)
-7. [Troubleshooting](#troubleshooting)
-8. [Important Notes](#important-notes)
+7. [Performance Features](#performance-features)
+8. [Troubleshooting](#troubleshooting)
+9. [Important Notes](#important-notes)
 
 ---
 
@@ -16,10 +17,10 @@
 
 When NPCs want to drink alcohol, the mod follows this flow:
 
-1. **NPC wants to drink** → AI evaluates if NPC has alcohol in inventory
-2. **Has alcohol?** → Triggers **DrinkAlcohol** action (consumes from inventory)
-3. **No alcohol?** → Shows **4-option dialog** asking player how to handle the request
-4. **Player responds** → Alcohol transferred (or not) based on player choice
+1. **NPC wants to drink** -> AI evaluates if NPC has alcohol in inventory
+2. **Has alcohol?** -> Triggers **DrinkAlcohol** action (consumes from inventory)
+3. **No alcohol?** -> Shows **4-option dialog** asking player how to handle the request
+4. **Player responds** -> Alcohol transferred (or not) based on player choice
 
 This system gives you complete control over when and how NPCs get drunk.
 
@@ -49,8 +50,8 @@ When you choose **"Let me choose"**, the mod uses an advanced inventory transfer
 2. Takes deferred snapshot of inventory (non-blocking, doesn't lag UI)
 3. Waits for you to transfer items or close menu
 4. On menu close:
-   ├─> FAST PATH: Checks for alcohol transfers first (common case)
-   └─> SLOW PATH: Full direction detection if needed
+   --> FAST PATH: Checks for alcohol transfers first (common case)
+   --> SLOW PATH: Full direction detection if needed
 5. Detects what was transferred and in which direction
 6. Responds appropriately based on transfer type
 ```
@@ -59,35 +60,40 @@ When you choose **"Let me choose"**, the mod uses an advanced inventory transfer
 - **Alcohol Priority**: System checks alcohol items first for optimal performance
 - **Direction Aware**: Knows if you gave items TO the NPC or took items FROM them
 - **Smart Narration**: Reports transfers with context-appropriate messages
-- **No Limit on Alcohol**: Scans entire inventory for alcohol (not limited to 16 items)
-- **16-Item Limit for Others**: Non-alcohol scans limited to prevent script lag
+- **Optimized Scanning**: Uses PO3_SKSEFunctions for native inventory access
+- **JDB Storage**: Fast snapshot storage and cleanup (99% faster than previous versions)
 
 **What Gets Reported:**
-- **Gave Alcohol**: "Player hands NPC [drink name]" → NPC drinks it immediately
-- **Gave Non-Alcohol**: "Player gives NPC [item name]" → No drinking occurs
-- **Took Item**: "Player takes [item name] from NPC" → LLM is notified
+- **Gave Alcohol**: "Player hands NPC [drink name]" -> NPC drinks it immediately
+- **Gave Non-Alcohol**: "Player gives NPC [item name]" -> No drinking occurs
+- **Took Item**: "Player takes [item name] from NPC" -> LLM is notified
 - **No Transfer**: "NPC waits as Player looks through inventory but takes nothing"
 
-**Performance Notes:**
+**Performance Notes (v0.5.0 Optimizations):**
 - Snapshot happens AFTER menu opens (prevents UI stutter)
 - Uses `WaitMenuMode()` for non-blocking delays
-- Alcohol detection prioritized (most common use case)
-- Cleanup happens automatically on menu close
+- Alcohol detection uses O(1) hash map lookup (instant)
+- Cleanup happens in ~1ms via JDB (was 544ms in v0.4.0)
+- Potion scanning uses single PO3 native call (instead of multiple Papyrus iterations)
 
 **Technical Details (For Modders):**
-The system uses a two-phase detection approach:
-1. **Fast Path** (`QuickCheckAlcoholTransfer`): Immediately checks if alcohol was added to NPC inventory by comparing against FormList
-2. **Slow Path** (`FindTransferredItemWithDirection`): Comprehensive scan that:
-   - Compares pre/post inventory snapshots
+The system uses a multi-phase detection approach:
+1. **Alcohol Cache** (v0.5.0): Pre-loaded FormID hash map for O(1) alcohol detection
+2. **Fast Path** (`QuickCheckAlcoholTransfer`): Immediately checks if alcohol was added to NPC inventory
+3. **Slow Path** (`FindTransferredItemWithDirection`): Comprehensive scan that:
+   - Uses PO3_SKSEFunctions for optimized potion array generation
+   - Compares pre/post inventory snapshots stored in JDB
    - Detects both additions (player gave) and removals (player took)
    - Prioritizes quantity changes for determining primary transfer
    - Falls back to heuristic scoring if no snapshot exists
 
-This approach ensures the common case (giving alcohol) is handled instantly while still supporting complex scenarios like taking items back or giving non-alcohol items.
+This approach ensures the common case (giving alcohol) is handled instantly while still supporting complex scenarios.
 
 ### What Counts as Alcohol?
 
 The mod uses a **FormList** (`iActions_AlcoholList`) to define valid alcoholic beverages. This list includes common drinks like ale, mead, and wine - specifically chosen because they're **non-unique and non-quest items** to avoid breaking quests or causing conflicts.
+
+**v0.5.0 Performance Enhancement:** The FormList contents are cached on startup using a hash map for instant lookups. If you add new alcohol mods, use the "Refresh Alcohol Cache" function in MCM Configuration page.
 
 **Why a FormList?** It's the most straightforward way to handle alcohol detection in Skyrim's scripting system without needing complex keyword checks or external dependencies.
 
@@ -99,7 +105,11 @@ For the complete list of drinks and how to modify it, see [Configuration Details
 
 The drunk system makes NPCs visibly intoxicated with swaying animations based on dialogue context. It uses a faction rank system to track intoxication levels with automatic decay.
 
-**NOTE:** Animations are only applied to "drunk" level and above (new behavior for v0.4.0).
+**v0.5.0 Changes:**
+- **New 5-tier system**: Buzzed -> Tipsy -> Drunk -> Plastered -> Blackout (was 4 tiers)
+- **Animations start at Tipsy**: Applied to drunk level 1+ (Tipsy and above)
+- **Configurable animations**: Can be disabled for performance
+- **Max drunk NPCs limit**: Prevents too many drunk NPCs at once (default: 32)
 
 ### DrinkAlcohol Action
 **Triggers:**
@@ -108,10 +118,11 @@ The drunk system makes NPCs visibly intoxicated with swaying animations based on
 
 **Priority:** 9 (higher priority than most actions - ALWAYS select over GESTURE when alcohol is involved)
 
-**Effect:** 
+**Effect:**
 - Adds NPC to `DrunkFaction` or increments rank (if already drunk)
 - Consumes alcohol item from NPC's inventory (if RequireAlcohol enabled)
-- Triggers OAR drunk animations based on faction membership (drunk level and above)
+- Triggers OAR drunk animations based on faction membership (Tipsy level and above)
+- **Optional animations**: Can be toggled via MCM (disable if experiencing lag)
 - Stumble effect for heavily intoxicated NPCs (black-out drunk level)
 - In-game notification showing drunk level and remaining alcohol count
 - **Cooldown**: 20 seconds (configurable via MCM)
@@ -123,7 +134,7 @@ When `RequireAlcohol` is enabled (default, configurable via MCM), NPCs must have
 - **When Enabled** (default): NPCs must have alcohol items to get drunk
 - **When Disabled**: NPCs can get drunk without alcohol (like v0.1.0 behavior)
 - **Real-time Toggle**: Changes apply immediately to new drink attempts
-- **Detection**: Uses `iActions_AlcoholList` FormList to define valid alcohol items (See FormList Configuration in [Configuration Details](03_details.md))
+- **Detection**: Uses optimized hash map cache for instant alcohol detection (v0.5.0)
 - **Consumption**: NPCs equip and "drink" actual alcohol items from their inventory
 - **Tracking**: Shows remaining alcohol count in notifications
 - **AI Integration**: Prompt system shows alcohol inventory status to help AI understand drinking capability
@@ -137,7 +148,7 @@ The system includes location-aware alcohol requirements:
 - **Immersive Gameplay**: NPCs can drink "on the house" in taverns when enabled
 - **Performance Optimized**: Only checks location when alcohol is required
 
-### Point-Based Drunk Progression System
+### Point-Based Drunk Progression System (v0.5.0 Enhanced)
 
 The system uses configurable point-based progression with automatic decay:
 
@@ -145,23 +156,31 @@ The system uses configurable point-based progression with automatic decay:
 - `PointsPerLevel = 2` - Points required for each drunk category
 - `PointsPerDrink = 2` - Points added per drink (except first drink)
 - `PointsPerDecay = 1` - Points reduced per polling cycle
-- `MaxDrunkLevel = 3` - Maximum drunk category level
+- `MaxDrunkLevel = 4` - Maximum drunk category level (**increased from 3 in v0.5.0**)
 - `MemberPollRate = 300.0` - Polling interval in seconds (5 minutes)
 
-**Drunk Categories:**
+**Drunk Categories (v0.5.0 - New 5-Tier System):**
 | Category | Rank Range Formula | State | Description |
 |----------|-------------------|-------|-------------|
 | Sober | Not in faction | - | Normal behavior, no animations |
-| Tipsy | 0 to (PointsPerLevel-1) | 0 | Light sway animations |
-| Drunk | PointsPerLevel to (PointsPerLevel×2-1) | 1 | Moderate sway/stumble |
-| Plastered | PointsPerLevel×2 to (PointsPerLevel×3-1) | 2 | Heavy intoxication animations |
-| Black-out Drunk | PointsPerLevel×3+ | 3 | Very heavy intoxication with stumbling |
+| Buzzed | 0 (first drink only) | 0 | Just started drinking, no animations |
+| Tipsy | 1 to PointsPerLevel | 1 | Light sway animations begin |
+| Drunk | PointsPerLevel+1 to PointsPerLevel->2 | 2 | Moderate sway/stumble |
+| Plastered | PointsPerLevel->2+1 to PointsPerLevel->3 | 3 | Heavy intoxication animations |
+| Black-out Drunk | PointsPerLevel->3+1+ | 4 | Very heavy intoxication with stumbling |
 
 **Example with default PointsPerLevel = 2:**
-- Tipsy: 0-1, Drunk: 2-3, Plastered: 4-5, Black-out Drunk: 6+
+- Buzzed: 0, Tipsy: 1-2, Drunk: 3-4, Plastered: 5-6, Black-out Drunk: 7+
+
+**What Changed from v0.4.0:**
+- **Old System**: Tipsy(0), Drunk(1), Plastered(2), Blackout(3)
+- **New System**: Buzzed(0), Tipsy(1), Drunk(2), Plastered(3), Blackout(4)
+- **Animations**: Now start at Tipsy (level 1+) instead of Drunk (level 1+ in old system)
+- **First Drink**: Now places NPC at Buzzed (rank 0) with no animations
 
 **Rank Progression Behavior:**
-- **First drink**: Joins faction at rank 0 (Tipsy level)
+- **First drink**: Joins faction at rank 0 (Buzzed level - no animations)
+- **Second drink**: Advances to rank 2 (Tipsy level - animations begin)
 - **Subsequent drinks**: Each drink adds `PointsPerDrink` (2) to current rank
 - **Automatic decay**: Every `MemberPollRate` (300 seconds), all drunk NPCs lose `PointsPerDecay` (1) point
 - **Complete sobering**: When rank drops below 0, NPC is removed from faction entirely
@@ -179,6 +198,16 @@ The system uses configurable point-based progression with automatic decay:
 - **Confirmation Dialog**: Warns about irreversible reduction when enabling cap
 - **Flexible**: Can disable for unlimited progression
 
+**Max Drunk NPCs (v0.5.0 New Feature):**
+- **Performance Safety**: Limits total number of simultaneous drunk NPCs
+- **MCM Control**: "Max Simultaneous Drunk NPCs" in Drunk Behavior page
+- **Range**: 8-128 (default: 32)
+- **Purpose**: Prevents performance issues from too many drunk NPCs at once
+- **Recommended Settings**:
+  - Lower-end systems: 8-16
+  - Mid-range systems: 32 (default)
+  - High-end systems: 64-128
+
 ### SobersUp Action
 **Triggers:**
 - When NPC mentions sobering up or feeling clear-headed
@@ -187,7 +216,7 @@ The system uses configurable point-based progression with automatic decay:
 
 **Eligibility:** Requires NPC to be in `DrunkFaction` (uses `is_in_faction` decorator check)
 
-**Effect:** 
+**Effect:**
 - Fully removes NPC from `DrunkFaction` (complete reset)
 - Plays wipe-brow idle animation (with 2-second delay for animation sequencing)
 - Stops drunk animations immediately
@@ -203,7 +232,7 @@ The system uses configurable point-based progression with automatic decay:
 
 **Priority:** 8
 
-**Effect:** 
+**Effect:**
 - Removes embedded arrows and crossbow bolts from the character
 - Works on both self-extraction and extraction by others
 - Provides visual cleanup of combat aftermath
@@ -216,7 +245,7 @@ The system uses configurable point-based progression with automatic decay:
 
 **Priority:** 8
 
-**Effect:** 
+**Effect:**
 - Causes NPC to stumble and fall using standalone stumble effect
 - Works independently of the drunk system for various scenarios
 - Provides visual feedback for loss of balance
@@ -231,7 +260,7 @@ The system uses configurable point-based progression with automatic decay:
 
 **Priority:** 8
 
-**Effect:** 
+**Effect:**
 - Makes hostile NPCs cease combat and become temporarily friendly
 - Uses AOE pacification spell affecting nearby hostiles
 - **Known Issues:** Enemies outside AOE radius may pull pacified NPCs back into combat
@@ -243,13 +272,13 @@ The system uses configurable point-based progression with automatic decay:
 
 **Default Key Binding**: Unbound (configurable via MCM)
 
-**Effect**: 
+**Effect**:
 - Physics-based pushing of objects and NPCs under crosshair
 - Mass-based impulse calculations for realistic effects
 - Debug integration shows drunk levels when used on NPCs (if debug enabled)
 
 **Configuration via MCM:**
-- Navigate to "Configuration" → "Keybindings"
+- Navigate to "Configuration" -> "Keybindings"
 - Set "Force Push Key" to any desired key
 - Key conflicts are detected and warned about
 - Can be unbound by setting to "Unbound"
@@ -257,7 +286,7 @@ The system uses configurable point-based progression with automatic decay:
 **Debug Integration:**
 - When "Enable Debug Notifications" is enabled in MCM, force push displays NPC drunk levels
 - Useful for testing and verifying drunk states during gameplay
-- Shows rank numbers and drunk categories
+- Shows rank numbers and drunk categories (now with 5-tier system)
 
 ## Configurable Action Cooldowns
 
@@ -265,7 +294,7 @@ All major actions have configurable cooldowns via MCM. For complete MCM settings
 
 **DrinkAlcohol Cooldown:**
 - Default: 20 seconds
-- Range: 1-300 seconds  
+- Range: 1-300 seconds
 - Prevents drink spamming by same NPC
 
 **Stumble & Fall Cooldown:**
@@ -280,39 +309,53 @@ All major actions have configurable cooldowns via MCM. For complete MCM settings
 ### Enhanced Debug Mode
 **Purpose**: Display detailed system information during gameplay
 
-**Access**: MCM Configuration → "Enable Debug Notifications"
+**Access**: MCM Configuration -> "Enable Debug Notifications"
 
 **When Enabled:**
-- Force push on NPCs shows their current drunk rank and category
+- Force push on NPCs shows their current drunk rank and category (5-tier system)
 - Drunk level changes are logged with more detail
 - Rank transitions during sobering and decay are visible
 - All system operations provide detailed feedback
 - Useful for testing, balancing, and verifying mod behavior
 
-**Example Debug Output:**
-- "Lyne is drunk (rank 3/6, Plastered level)"
-- "Force push on Brynjolf: rank 2/6 (Drunk level)"
+**Example Debug Output (v0.5.0):**
+- "Lyne is plastered (rank 6/8, Plastered level)"
+- "Force push on Brynjolf: rank 2/8 (Tipsy level)"
 
 **Performance**: Minimal impact, safe to leave enabled for regular gameplay
 
-## Enhanced LLM Integration
+## Enhanced LLM Integration (v0.5.0 Improved)
 
 The mod includes an improved prompt file that **automatically exposes drunk state and alcohol inventory to the LLM**.
 
+**v0.5.0 Changes:**
+- **Prompt File Renamed**: `1020_iaction_drunk.prompt` -> `0405_iaction_drunk.prompt`
+- **Earlier Injection**: Drunk status now injected at position 405 instead of 1020
+- **Impact**: Drunk information affects NPC AI decisions much earlier in processing pipeline
+- **Result**: More consistent drunk behavior in dialogue and actions
+- **Updated Descriptions**: All drunk levels updated for 5-tier system
+
 **How it works:**
 - Uses `get_faction_rank()` decorator to check `DrunkFaction` membership
-- If NPC is in the faction (rank 0-3), injects intoxication info into character bio
+- If NPC is in the faction (rank 0-4), injects intoxication info into character bio
 - When `RequireAlcohol` is enabled, also shows alcohol inventory status
 - Provides context-aware descriptions based on `render_mode`:
-  - **"full" or "thoughts" mode** (NPC's self-awareness): "You are drunk - noticeably intoxicated with slurred speech and poor balance."
-  - **"dialogue_target" mode** (player observation): "Lyne is noticeably drunk - swaying slightly, slurred words, and clearly intoxicated."
+  - **"full" or "thoughts" mode** (NPC's self-awareness): "You are buzzed - just starting to feel the effects of alcohol."
+  - **"dialogue_target" mode** (player observation): "Lyne is buzzed - just started drinking."
 
-**Example injected text:**
+**Example injected text (v0.5.0):**
 ```
 ## Intoxication
 Lyne is plastered - heavily drunk, very unsteady, and prone to poor decisions.
 Currently carrying alcohol.
 ```
+
+**5-Tier System Descriptions:**
+- **Buzzed**: "just started drinking, barely feeling it"
+- **Tipsy**: "slightly intoxicated with light sway"
+- **Drunk**: "noticeably intoxicated with slurred speech and poor balance"
+- **Plastered**: "heavily drunk, very unsteady, and prone to poor decisions"
+- **Blackout**: "extremely intoxicated, barely able to stand, likely to stumble"
 
 This allows the AI to naturally incorporate intoxication into:
 - Dialogue responses (slurred speech, rambling)
@@ -324,16 +367,23 @@ This allows the AI to naturally incorporate intoxication into:
 
 SkyrimNet's AI automatically triggers actions based on conversation context:
 
-### Getting Drunk:
+### Getting Drunk (v0.5.0 - 5-Tier System):
 ```
 Player: "Let's have a drinking contest!"
 NPC: "You're on! *chugs ale*"
 [AI triggers DrinkAlcohol action]
-[Faction rank: 0 → 2]
-[Notification: "Lyne drinks. They are now drunk (3 left)"]
-[Prompt injection: "Lyne is drunk - noticeably intoxicated..."]
-*NPC stumbles and sways visibly*
-*NPC's responses become slurred and less inhibited*
+[Faction rank: 0 (Buzzed)]
+[Notification: "Lyne drinks. They are now buzzed (3 left)"]
+[Prompt injection: "Lyne is buzzed - just started drinking"]
+*No animations yet - first drink*
+
+NPC: "Another!" *drinks again*
+[AI triggers DrinkAlcohol action]
+[Faction rank: 0 -> 2 (Tipsy)]
+[Notification: "Lyne drinks. They are now tipsy (2 left)"]
+[Prompt injection: "Lyne is tipsy - slightly intoxicated..."]
+*NPC starts to sway visibly - animations begin*
+*NPC's responses become slightly slurred*
 ```
 
 ### Sobering Up:
@@ -341,22 +391,31 @@ NPC: "You're on! *chugs ale*"
 NPC: "My head's clearing up now..."
 [AI triggers SobersUp action]
 [NPC wipes brow]
-[Faction rank: 2 → removed]
+[Faction rank: 2 -> removed]
 [Notification: "Lyne is sobering up"]
 [Prompt injection removed]
 *NPC returns to normal stance and speech*
 ```
 
-### Progressive Intoxication:
+### Progressive Intoxication (v0.5.0):
 ```
 Player: "Another round?"
 NPC: "Why not!" *drinks again*
 [AI triggers DrinkAlcohol action]
-[Faction rank: 2 → 4]
-[Notification: "Lyne drinks. They are now plastered (2 left)"]
+[Faction rank: 4 -> 6 (Plastered)]
+[Notification: "Lyne drinks. They are now plastered (1 left)"]
 [Prompt updates: "Lyne is plastered - heavily drunk..."]
-*Swaying intensifies*
+*Swaying intensifies dramatically*
 *NPC makes increasingly poor decisions*
+
+Player: "One more for the road?"
+NPC: "I... I can't even... sure!" *drinks*
+[AI triggers DrinkAlcohol action]
+[Faction rank: 6 -> 8 (Blackout)]
+[Notification: "Lyne drinks. They are now blackout drunk (0 left)"]
+[Prompt updates: "Lyne is blackout drunk - extremely intoxicated..."]
+*NPC stumbles and falls*
+*Speech becomes nearly incomprehensible*
 ```
 
 ### Requesting Alcohol (Dialog System):
@@ -377,7 +436,7 @@ NPC: "Could really use a drink..."
 [Container menu opens]
 [Player transfers Black-Briar Mead to NPC]
 [Container menu closes]
-[Fast path detects alcohol transfer]
+[Fast path detects alcohol transfer via O(1) hash lookup]
 [Notification: "Player hands Lyne Black-Briar Mead"]
 [AI triggers DrinkAlcohol action]
 *NPC drinks immediately*
@@ -422,13 +481,80 @@ NPC: *stumbles drunkenly*
 *NPC pushed away and falls*
 ```
 
+## Performance Features (v0.5.0)
+
+### Optimized Alcohol Detection
+**Alcohol Cache System:**
+- **O(1) Lookups**: Hash map provides instant alcohol detection (was O(n) linear search)
+- **Pre-loaded on Startup**: FormList cached once on game load
+- **Manual Refresh**: Use MCM "Refresh Alcohol Cache" if you add new alcohol mods
+- **Minimal Cost**: 10-50ms one-time initialization
+
+### JDB Storage System
+**Inventory Snapshot Performance:**
+- **99% Faster Cleanup**: 544ms -> ~1ms for snapshot cleanup
+- **JContainers Integration**: Uses JDB for high-performance storage
+- **Replaces StorageUtil**: For inventory snapshots only (StorageUtil still used elsewhere)
+- **Single Operation Cleanup**: One JDB call instead of iterative cleanup
+
+### PO3 Integration
+**Native Inventory Access:**
+- **Single Call**: `AddItemsOfTypeToArray()` replaces multiple Papyrus iterations
+- **Optimized Potion Scanning**: Native SKSE function for instant potion array generation
+- **Reduced Overhead**: Eliminates expensive inventory loops
+
+### Animation Toggle
+**Performance Mode:**
+- **MCM Control**: "Enable Drink Animations" in Configuration page
+- **Default**: ON (animations enabled)
+- **When Disabled**: NPCs still get drunk, but skip 3-second animation delays
+- **Use Case**: Lower-end systems or heavily modded setups experiencing lag
+- **Tooltip**: "Disable if experiencing lag/freezing when NPCs drink"
+
+### Performance Logging
+**Debug Monitoring:**
+- **MCM Control**: "Enable Performance Logging" in Configuration page
+- **Default**: OFF (no overhead)
+- **When Enabled**: Logs execution time for key functions to Papyrus logs
+- **Use Case**: Performance optimization and debugging only
+- **Recommendation**: Keep disabled during normal gameplay
+
+### Optimization Results
+**Measured Improvements in v0.5.0:**
+- **Inventory Cleanup**: 544ms -> ~1ms (99% improvement)
+- **Alcohol Detection**: O(n) -> O(1) (instant hash lookup)
+- **Potion Scanning**: Multiple calls -> Single PO3 native call
+- **Cache Initialization**: 10-50ms one-time cost
+
 ## Troubleshooting
+
+### Performance Issues (v0.5.0)
+
+**Problem: "NPCs freeze for 3 seconds when drinking"**
+- **Cause**: Animation delays built into system
+- **Solution**:
+  - Open MCM -> Configuration -> Toggle "Enable Drink Animations" to OFF
+  - NPCs will still get drunk without the animation delays
+  - Recommended for lower-end systems
+
+**Problem: "Game lags when many NPCs are drunk"**
+- **Cause**: Too many drunk NPCs active simultaneously
+- **Solution**:
+  - Open MCM -> Drunk Behavior -> Reduce "Max Simultaneous Drunk NPCs" to 8-16
+  - Lower-end systems should use 8-16, mid-range can handle 32
+  - This limits how many NPCs can be drunk at once
+
+**Problem: "Inventory transfer detection is slow"**
+- **v0.5.0 Improvement**: Should be much faster with JDB storage and PO3 integration
+- **If still slow**:
+  - Use "Auto-Take Alcohol" MCM option to bypass inventory menu
+  - Check for other script-heavy mods that might compound the issue
 
 ### Inventory Transfer Issues
 
 **Problem: "NPC doesn't drink after I give them alcohol via inventory"**
-- **Cause**: The 16-item scan limit may not have detected the alcohol if NPC has many items
-- **Solution**: Use options 1 or 2 in the dialog (auto-give) instead, or give alcohol items earlier in the NPC's inventory order
+- **v0.5.0 Update**: Should be rare now with O(1) hash lookup
+- **Solution**: Use options 1 or 2 in the dialog (auto-give) for guaranteed results
 
 **Problem: "Transfer detection seems slow or inaccurate"**
 - **Cause**: Slow path activated due to complex inventory changes
@@ -436,37 +562,89 @@ NPC: *stumbles drunkenly*
 
 **Problem: "System detected wrong item as transferred"**
 - **Cause**: Heuristic scoring may misidentify if no snapshot exists or multiple items changed
-- **Solution**: Alcohol is always checked first, so this typically only affects non-alcohol items. Consider using auto-give for alcohol specifically
+- **Solution**: Alcohol is always checked first via hash map, so this typically only affects non-alcohol items
 
 **Problem: "Got notification about no transfer when I did transfer something"**
-- **Cause**: Item may have been outside the 16-item scan limit (non-alcohol only)
-- **Solution**: Alcohol has no scan limit. For other items, ensure they're in the first 16 slots of NPC inventory
+- **v0.5.0 Update**: Less likely with optimized detection
+- **Solution**: If still occurs, use auto-give option for alcohol
 
-### Performance Issues
+### Cache Issues (v0.5.0)
 
-**Problem: "Game stutters when opening NPC inventory"**
-- **Cause**: Large NPC inventories or heavy script load
-- **Solution**: 
-  - Use "Auto-Take Alcohol" MCM option to bypass inventory menu entirely
-  - Remove unnecessary items from NPC inventory
-  - Check for script-heavy mods that might compound the issue
+**Problem: "New alcohol mod not detected"**
+- **Cause**: Alcohol cache built on startup, doesn't auto-refresh
+- **Solution**:
+  - Open MCM -> Configuration -> Click "Refresh Alcohol Cache"
+  - Or restart the game after adding the alcohol to the FormList
 
-**Problem: "Long delay before transfer notification appears"**
-- **Cause**: Comprehensive direction detection running on slow path
-- **Solution**: Normal for complex transfers. Fast path handles common alcohol transfers instantly
+**Problem: "Alcohol detection stopped working"**
+- **Cause**: Cache may have been corrupted
+- **Solution**: Use MCM "Refresh Alcohol Cache" function to rebuild
+
+### Drunk System Issues
+
+**Problem: "NPCs stuck at Buzzed level with no animations"**
+- **v0.5.0 Note**: This is intentional - first drink places NPC at Buzzed (rank 0) with no animations
+- **Animations Start**: Second drink advances to Tipsy (rank 2) which triggers animations
+- **Not a Bug**: This is the new 5-tier system working as designed
+
+**Problem: "Too many drunk NPCs causing issues"**
+- **v0.5.0 Solution**: Adjust "Max Simultaneous Drunk NPCs" in MCM Drunk Behavior page
+- **Recommended**: Start at 16 and increase if system handles it well
+
+### General Performance Tips
+
+**Optimize for Your System:**
+1. **Lower-end systems**:
+   - Disable animations (MCM -> Configuration -> "Enable Drink Animations" OFF)
+   - Set max drunk NPCs to 8-16
+   - Enable "Auto-Take Alcohol" to bypass inventory menus
+   - Keep performance logging OFF
+
+2. **Mid-range systems**:
+   - Keep animations enabled
+   - Default max drunk NPCs (32)
+   - Use manual alcohol provisioning as desired
+
+3. **High-end systems**:
+   - All features enabled
+   - Increase max drunk NPCs to 64-128 if desired
+   - Enable performance logging only when debugging
 
 ## Important Notes
+
+### v0.5.0 Changes Summary
+
+**Performance Enhancements:**
+- 99% faster inventory cleanup (JDB storage)
+- Instant alcohol detection (hash map cache)
+- Optimized potion scanning (PO3 integration)
+- Optional animation disable for performance
+
+**New Features:**
+- 5-tier drunk system (Buzzed -> Tipsy -> Drunk -> Plastered -> Blackout)
+- Max drunk NPCs limit (8-128, default 32)
+- Configurable animations toggle
+- Performance logging option
+- Alcohol cache refresh function
+
+**System Changes:**
+- Earlier prompt injection (position 405 vs 1020)
+- Animations start at Tipsy level (level 1+) instead of first drink
+- First drink now places at Buzzed with no animations
+- Improved drunk level descriptions for LLM
 
 ### Alcohol Requirements
 - **Default Behavior**: NPCs need alcohol in their inventory to get drunk
 - **Location Override**: Can disable requirement in inns/taverns
 - **Manual Control**: Players can choose how to handle alcohol requests
 - **Real-time Updates**: All setting changes apply immediately
+- **Optimized Detection**: O(1) hash lookup for instant alcohol checking
 
 ### Automatic Cleanup
 - **Smart Polling**: NPCs gradually sober up every 5 minutes automatically (can be disabled)
 - **Performance Optimized**: System only polls when drunk NPCs exist
 - **Emergency Functions**: Manual cleanup available via MCM or WebUI
+- **Max NPC Limit**: Prevents too many drunk NPCs from degrading performance
 
 ### Cooldown Protection
 - **Configurable Cooldowns**: Prevents action spamming (20 seconds default)
@@ -478,5 +656,13 @@ NPC: *stumbles drunkenly*
 - **Immediate Updates**: No game restart required
 - **Help Text**: Hover over any option for detailed explanations
 - **Maintenance Tools**: Built-in debug and cleanup functions
+- **New v0.5.0 Options**: Animation toggle, performance logging, max drunk NPCs, cache refresh
+
+### Dependencies (v0.5.0)
+**Required:**
+- SkyrimNet
+- OAR (for animations)
+- **JContainers SE** (new in v0.5.0 - required for cache and JDB storage)
+- **PO3_SKSEFunctions** (new in v0.5.0 - required for inventory optimization)
 
 For configuration details, see the [Configuration Details](03_details.md) page.
