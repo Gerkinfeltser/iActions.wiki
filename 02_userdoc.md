@@ -73,7 +73,7 @@ When you choose **"Let me choose"**, the mod uses an advanced inventory transfer
 
 **What Gets Reported:**
 - **Gave Alcohol**: "Player hands NPC [drink name]" -> NPC drinks it immediately (fast path detection)
-- **No Transfer**: "NPC waits as Player looks through inventory but takes nothing" -> Default when no alcohol detected
+- **No Transfer**: "NPC  did not receive any alcohol from  Player" -> Default when no alcohol detected
 - **Note**: Non-alcohol transfers and item taking are no longer detected in v0.5.0 for performance reasons. (Hoping to add this feature back in future releases if I can find a more performat way to handle inventory snapshotting!)
 
 **Performance Notes (v0.5.0 Optimizations):**
@@ -465,7 +465,7 @@ NPC: "Here, hold onto this for me."
 [Player takes lockpick from NPC]
 [Container menu closes]
 [v0.5.0: No longer detected for performance - only alcohol transfers are tracked]
-[Notification: "Lyne waits as Player looks through their inventory but takes nothing"]
+[Notification: "Lyne did not receive any alcohol from Player"]
 [Note: Item taking detection removed in v0.5.0 for performance optimization]
 ```
 
@@ -475,7 +475,7 @@ NPC: "Need anything from my pack?"
 [Player opens inventory]
 [Player browses but doesn't transfer anything]
 [Container menu closes]
-[Notification: "Lyne waits as Player looks through their inventory but takes nothing"]
+[Notification: "Lyne did not receive any alcohol from Player"]
 [LLM receives context about the inspection]
 ```
 
