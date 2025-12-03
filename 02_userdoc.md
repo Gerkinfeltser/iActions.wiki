@@ -100,11 +100,24 @@ This approach ensures the common case (giving alcohol) is handled instantly whil
 
 The mod uses a **FormList** (`iActions_AlcoholList`) to define valid alcoholic beverages. This list includes common drinks like ale, mead, and wine - specifically chosen because they're **non-unique and non-quest items** to avoid breaking quests or causing conflicts.
 
+**Current Items:**
+- Ale
+- Alto Wine (2 entries)
+- Black-Briar Mead
+- Black-Briar Reserve
+- Dragon's Breath Mead
+- Honningbrew Mead
+- Nord Mead
+- Spiced Wine
+- Wine (2 entries)
+- Flin
+- Sujamma
+- Shein
+- Matze (Dragonborn DLC)
+
 **v0.5.0 Performance Enhancement:** The FormList contents are cached on startup using a hash map for instant lookups. If you add new alcohol mods, use the "Refresh Alcohol Cache" function in MCM Configuration page.
 
 **Why a FormList?** It's the most straightforward way to handle alcohol detection in Skyrim's scripting system without needing complex keyword checks or external dependencies.
-
-For the complete list of drinks and how to modify it, see [Configuration Details](03_details.md#formlist-configuration).
 
 ---
 
@@ -159,12 +172,13 @@ The system includes location-aware alcohol requirements:
 
 The system uses configurable point-based progression with automatic decay:
 
-**Configuration Properties (Default Values):**
-- `PointsPerLevel = 2` - Points required for each drunk category
-- `PointsPerDrink = 2` - Points added per drink (except first drink)
-- `PointsPerDecay = 1` - Points reduced per polling cycle
-- `MaxDrunkLevel = 4` - Maximum drunk category level (**increased from 3 in v0.5.0**)
-- `MemberPollRate = 300.0` - Polling interval in seconds (5 minutes)
+**Configuration Properties:**
+The drunk system uses point-based progression. For detailed parameter explanations, see [Configuration: Drunk System Parameters](03_details.md#drunk-system-parameters-v050-updated).
+
+**Default Settings (v0.5.0):**
+- `PointsPerLevel = 2` - Points per drunk category
+- `PointsPerDrink = 2` - Points added per drink (after first)
+- `PointsPerDecay = 1` - Points lost per polling cycle
 
 **Drunk Categories (v0.5.0 - New 5-Tier System):**
 | Category | Rank Range Formula | State | Description |
@@ -207,14 +221,8 @@ The system uses configurable point-based progression with automatic decay:
 - **Flexible**: Can disable for unlimited progression
 
 **Max Drunk NPCs (v0.5.0 New Feature):**
-- **Performance Safety**: Limits total number of simultaneous drunk NPCs
-- **MCM Control**: "Max Simultaneous Drunk NPCs" in Drunk Behavior page
-- **Range**: 8-128 (default: 32)
-- **Purpose**: Prevents performance issues from too many drunk NPCs at once
-- **Recommended Settings**:
-  - Lower-end systems: 8-16
-  - Mid-range systems: 32 (default)
-  - High-end systems: 64-128
+- Limits total drunk NPCs for performance (8-128, default: 32)
+- See [Configuration Details](03_details.md#max-drunk-npcs-v050-new-feature) for system-specific recommendations
 
 ### SobersUp Action
 **Triggers:**
@@ -491,11 +499,13 @@ NPC: *stumbles drunkenly*
 ## Performance Features (v0.5.0)
 
 ### Optimized Alcohol Detection
-**Alcohol Cache System:**
-- **O(1) Lookups**: Hash map provides instant alcohol detection (was O(n) linear search)
-- **Pre-loaded on Startup**: FormList cached once on game load
-- **Manual Refresh**: Use MCM "Refresh Alcohol Cache" if you add new alcohol mods
-- **Minimal Cost**: 10-50ms one-time initialization
+
+**v0.5.0 introduces advanced caching:**
+- **Instant Lookups** - O(1) hash map replaces slow FormList scans
+- **Pre-loaded on Startup** - One-time 10-50ms initialization
+- **Manual Refresh** - Use MCM "Refresh Alcohol Cache" when adding alcohol mods
+
+Technical details: [Advanced Caching Infrastructure](04_techdoc.md#advanced-caching-infrastructure)
 
 ### JDB Storage System
 **Inventory Snapshot Performance:**
@@ -527,11 +537,7 @@ NPC: *stumbles drunkenly*
 - **Recommendation**: Keep disabled during normal gameplay
 
 ### Optimization Results
-**Measured Improvements in v0.5.0:**
-- **Inventory Cleanup**: 544ms -> ~1ms (99% improvement)
-- **Alcohol Detection**: O(n) -> O(1) (instant hash lookup)
-- **Potion Scanning**: Multiple calls -> Single PO3 native call
-- **Cache Initialization**: 10-50ms one-time cost
+See [Performance Benchmarks](05_reference.md#v050-performance-revolution) for detailed metrics.
 
 ## Troubleshooting
 

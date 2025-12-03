@@ -7,7 +7,7 @@
 
 #### Critical Changes
 - **ADDED**: ESL conversion (requires clean migration - .esp extension retained)
-- **CHANGED**: Mod name from "SkyrimNet iActions" to "iActions" to clarify non-official status
+- **CHANGED**: Mod name from "SkyrimNet iActions" to "iActions" to clarify non-official status **([migration required](01_setup.md#upgrading-from-v040-or-earlier))**
 - **CHANGED**: Prompt file location from `1020_iaction_drunk.prompt` to `0405_iaction_drunk.prompt` (earlier injection)
 - **CHANGED**: Repository name from `SkyrimNet_iActions` to `iActions`
 
@@ -44,7 +44,7 @@
 - **NEW DEPENDENCIES**: JContainers and PO3_SKSEFunctions required
 
 #### Breaking Changes
-- **ESL Conversion**: Requires complete clean uninstall before upgrading
+- **ESL Conversion**: [Requires clean uninstall](01_setup.md#upgrading-from-v040-or-earlier) before upgrading to v0.5.0
 - **FormID Changes**: All new FormIDs use ESL format
 - **Save Game**: Clean migration process recommended
 - **Dependencies**: JContainers and PO3_SKSEFunctions now required
@@ -420,8 +420,7 @@ iActions_v0.5.0/
 - **Other AI Mods**: Generally compatible, but may affect action selection
 
 ### Save Game Compatibility
-- **Upgrades v0.4.0 → v0.5.0**: **NOT compatible** - requires clean migration due to ESL conversion
-- **Upgrades v0.3.0 and earlier**: Must upgrade to v0.4.0 first, then clean migrate to v0.5.0
+- **Upgrades v0.4.0 (or earlier) → v0.5.0**: **NOT compatible** - [requires clean migration](01_setup.md#upgrading-from-v040-or-earlier) due to ESL conversion
 - **Downgrades**: Not recommended
 - **Clean Saves**: Supported but not required for fresh v0.5.0 installations
 - **New Games**: Full functionality

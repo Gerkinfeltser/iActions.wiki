@@ -115,7 +115,7 @@ This mod includes a **custom SkyrimNet prompt file** that automatically integrat
 - **How it works**: The LLM sees descriptions like "Lyne is plastered - heavily drunk, very unsteady" and "Lyne has no alcoholic beverages on hand" to naturally incorporate drinking behavior into dialogue
 - **Context-aware**: Only shows alcohol inventory status when it matters (when RequireAlcohol is enabled)
 
-For technical details about the prompt system and how it affects AI behavior, see the [User Guide](02_userdoc.md#enhanced-llm-integration).
+For technical details about the prompt system and how it affects AI behavior, see the [User Guide](02_userdoc.md#enhanced-llm-integration-v050-improved).
 
 ---
 
@@ -151,10 +151,7 @@ The following settings are new in v0.5.0:
 
 #### Drunk Behavior Page
 
-- **Max Simultaneous Drunk NPCs** (default: 32)
-  - Range: 8-128
-  - Performance safety measure to prevent too many drunk NPCs at once
-  - Adjust based on your system performance
+- **Max Simultaneous Drunk NPCs** - Performance safety limit ([details](03_details.md#max-drunk-npcs-v050-new-feature))
 
 ---
 
@@ -173,10 +170,12 @@ The following settings are new in v0.5.0:
 1. Open MCM menu in-game
 2. Navigate to "iActions [Drunk+] for SkyrimNet" → "Configuration" page
 3. Click "Prepare for Uninstall" → Confirm with "Yes"
-4. Wait for confirmation: "Uninstall complete. Save your game, exit Skyrim completely, then disable the mod ESL in MO2."
+4. Wait for confirmation and follow the prompts
 5. **Save your game**
 6. **Exit Skyrim completely** (to desktop)
 7. Disable `iActions.esp` in your mod manager
+
+See [What Gets Cleaned Up](01_setup.md#what-gets-cleaned-up-both-methods) below for complete cleanup details.
 
 ---
 
@@ -201,6 +200,8 @@ The following settings are new in v0.5.0:
 9. Disable `iActions.esp` in your mod manager
 
 **DO NOT use the old WebUI method** (calling `PrepareForUninstall()` directly on DrunkSystem script). That method is incomplete and deprecated.
+
+See [What Gets Cleaned Up](01_setup.md#what-gets-cleaned-up-both-methods) below for complete cleanup details.
 
 ---
 

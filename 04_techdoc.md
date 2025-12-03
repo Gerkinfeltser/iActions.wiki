@@ -517,10 +517,9 @@ AddToggleOption("Enable Drink Animations", EnableAnimations)
 ### Configuration Options
 
 #### Max Simultaneous Drunk NPCs
+See [Configuration Details](03_details.md#max-drunk-npcs-v050-new-feature) for user-facing documentation.
+
 - **Property**: `MaxDrunkMembers`
-- **Range**: 8-128 (default: 32)
-- **Purpose**: Performance safety measure
-- **MCM Location**: Drunk Behavior page
 - **Implementation**:
 ```papyrus
 Int Property MaxDrunkMembers = 32 Auto
@@ -619,6 +618,8 @@ EndFunction
 v0.5.0 introduces a comprehensive caching system that dramatically improves performance across all operations.
 
 #### Alcohol Cache System
+User-facing details: [FormList Configuration](02_userdoc.md#what-counts-as-alcohol)
+
 ```papyrus
 ; New imports for JContainers integration
 Import JIntMap
@@ -629,12 +630,7 @@ Form[] Property _cachedAlcoholForms Auto Hidden
 Int Property _cachedAlcoholCount Auto Hidden
 Int Property _alcoholFormIDMap Auto Hidden
 Bool Property _cacheInitialized Auto Hidden
-```
 
-#### O(1) Hash Map Lookup
-Replaces O(n) FormList iteration with constant-time hash map lookups:
-
-```papyrus
 Bool Function IsAlcohol(Form akForm)
     If !_cacheInitialized
         InitializeAlcoholCache()
@@ -643,10 +639,7 @@ Bool Function IsAlcohol(Form akForm)
     ; O(1) hash lookup instead of O(n) FormList iteration
     Return JIntMap.HasKey(_alcoholFormIDMap, akForm.GetFormID())
 EndFunction
-```
 
-#### Cache Management Functions
-```papyrus
 Function InitializeAlcoholCache()
     ; One-time setup of alcohol form cache
     _cachedAlcoholForms = new Form[32]
@@ -682,7 +675,7 @@ EndFunction
 #### Replacement of StorageUtil
 - **Replaced**: StorageUtil for inventory snapshots
 - **New System**: JContainers JDB storage
-- **Performance Improvement**: 544ms → ~1ms (99% reduction)
+Performance metrics available in [Reference](05_reference.md#v050-performance-revolution).
 
 #### JDB-Based Inventory Snapshots
 ```papyrus
@@ -738,13 +731,7 @@ Form[] potions = PO3_SKSEFunctions.AddItemsOfTypeToArray(akActor, 46, false, fal
 
 ### Performance Metrics
 
-#### Optimization Results
-| Operation | v0.4.0 | v0.5.0 | Improvement |
-|-----------|--------|--------|-------------|
-| **Inventory Cleanup** | 544ms | ~1ms | **99% reduction** |
-| **Alcohol Detection** | O(n) FormList | O(1) hash lookup | **∞ improvement** |
-| **Potion Scanning** | Multiple Papyrus calls | Single PO3 native | **80% reduction** |
-| **Cache Setup** | N/A | 10-50ms one-time | **Negligible** |
+Performance metrics available in [Reference](05_reference.md#v050-performance-revolution).
 
 #### Memory Management
 - **Cache Initialization**: One-time cost of 10-50ms on first load
@@ -940,12 +927,7 @@ EndFunction
 ### Individual Cleanup Functions
 
 #### DrunkSystem.PrepareForUninstall()
-**Responsibilities:**
-- Clean up inventory transfer snapshots (NEW in v0.4.0)
-- Sober all drunk NPCs
-- Clear all StorageUtil tracking data
-- Stop polling system
-- Reset internal state flags
+**Responsibilities:** See [Setup: What Gets Cleaned Up](01_setup.md#what-gets-cleaned-up-both-methods)
 
 ```papyrus
 Function PrepareForUninstall()
@@ -1491,6 +1473,6 @@ iActions/
 - **File Extension**: Remains `.esp` for compatibility but functions as ESL
 - **FormID Changes**: All new FormIDs use ESL format (e.g., 0x00B for OAR spell)
 - **Load Order**: Can now be placed in ESL slot for better load order management
-- **Compatibility**: Breaking change - requires clean migration
+- **Compatibility**: Breaking change - [requires clean migration](01_setup.md#upgrading-from-v040-or-earlier)
 
 For reference material, see the [Reference](05_reference.md) page.

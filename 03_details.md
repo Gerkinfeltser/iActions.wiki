@@ -23,6 +23,24 @@ The MCM interface has been reorganized for better usability:
 - System reset options
 - **New in v0.5.0**: Animation toggle, performance logging, cache refresh
 
+---
+
+## MCM Settings Quick Reference
+
+| Setting | Default | MCM Page | When Enabled | When Disabled |
+|---------|---------|----------|--------------|---------------|
+| Require Alcohol in Inventory | ON | Drunk Behavior | NPCs need alcohol items | NPCs can drink without alcohol |
+| Disable Alcohol Requirement in Inns | OFF | Drunk Behavior | Waives alcohol requirement in taverns | Always requires alcohol |
+| Auto-Take Alcohol | OFF | Drunk Behavior | Auto-gives drinks | Shows 4-option dialog |
+| Enable Auto-Sobering | ON | Drunk Behavior | Gradual sobering | Drunk until manual sober |
+| Enable Drunk Level Cap | ON | Drunk Behavior | Caps at max level | Unlimited progression |
+| Enable Drink Animations | ON | Configuration | Plays animations | Skips 3s delays |
+| Enable Performance Logging | OFF | Configuration | Logs timing to Papyrus | No overhead |
+| Enable Debug Notifications | OFF | Configuration | Shows detailed info | Normal notifications |
+| Respond Directly to Actions | ON | Configuration | Direct narration | Events only |
+
+---
+
 ## Drunk Behavior Page Settings
 
 ### Alcohol Requirements
@@ -208,7 +226,7 @@ All cooldowns increased to 20 seconds in v0.4.0:
 - **Property Migration**: Handles renamed properties gracefully where possible
 - **Version Detection**: MCM shows current mod version in footer
 - **Known Issue**: MCM menu issues have been observed when upgrading between versions - use "Prepare for Uninstall" on old version before upgrading, or use WebUI uninstall method if issues occur
-- **v0.5.0 Migration**: ESL conversion requires clean uninstall (see [Setup Guide](01_setup.md))
+- **v0.5.0 Migration**: ESL conversion requires [clean uninstall process](01_setup.md#upgrading-from-v040-or-earlier)
 
 ### Enhanced Error Handling
 - **Null Checks**: Comprehensive validation prevents crashes
@@ -291,36 +309,12 @@ For more details about SkyrimNet's action system and file format, see the [Skyri
 ## FormList Configuration
 
 ### iActions_AlcoholList
-Defines which items count as alcoholic beverages:
+See [User Guide: What Counts as Alcohol](02_userdoc.md#what-counts-as-alcohol) for the complete list and modification instructions.
 
-**Current Items:**
-- Ale
-- Alto Wine (2 entries)
-- Black-Briar Mead
-- Black-Briar Reserve
-- Dragon's Breath Mead
-- Honningbrew Mead
-- Nord Mead
-- Spiced Wine
-- Wine (2 entries)
-- Flin
-- Sujamma
-- Shein
-- Matze (Dragonborn DLC)
-
-**FormList Features:**
-- Supports potions, food items, or any ingestible with alcohol theme
-- Integrated prompt uses basic string matching for AI awareness
-- Excludes unique/quest items to prevent conflicts
-- Extensible: Add more items via Creation Kit if desired
-- **v0.5.0**: FormList contents cached on startup for O(1) lookups
-- **v0.5.0**: Use "Refresh Alcohol Cache" MCM function after modifying FormList
-
-**Performance (v0.5.0):**
-- **Cache System**: FormList loaded once on game start into hash map
-- **O(1) Lookups**: Instant alcohol detection (was O(n) linear search)
-- **Refresh Function**: Manual cache refresh available in MCM
-- **Initialization Cost**: 10-50ms one-time cost on game load
+**v0.5.0 Performance Features:**
+- FormList cached on startup for O(1) lookups
+- Use "Refresh Alcohol Cache" MCM function after modifying
+- Initialization: 10-50ms one-time cost
 
 ## Prompt Injection Configuration (v0.5.0 Updated)
 
@@ -347,13 +341,15 @@ Located at `SKSE/Plugins/SkyrimNet/prompts/submodules/character_bio/`
 - `{{ render_mode }}` - Context for self-awareness vs observation
 
 **5-Tier System Prompt Descriptions:**
-| Rank | Level | Self-Awareness (thoughts/full) | Observation (dialogue_target) |
-|------|-------|-------------------------------|------------------------------|
-| 0 | Buzzed | "You are buzzed - just starting to feel the effects of alcohol." | "{name} is buzzed - just started drinking." |
-| 1-2 | Tipsy | "You are tipsy - slightly intoxicated with light sway." | "{name} is tipsy - slightly intoxicated with light sway." |
-| 3-4 | Drunk | "You are drunk - noticeably intoxicated with slurred speech and poor balance." | "{name} is drunk - noticeably intoxicated with slurred speech and poor balance." |
-| 5-6 | Plastered | "You are plastered - heavily drunk, very unsteady, and prone to poor decisions." | "{name} is plastered - heavily drunk, very unsteady, and prone to poor decisions." |
-| 7+ | Blackout | "You are blackout drunk - extremely intoxicated, barely able to stand, likely to stumble." | "{name} is blackout drunk - extremely intoxicated, barely able to stand, likely to stumble." |
+See [User Guide: Drunk Categories](02_userdoc.md#point-based-drunk-progression-system-v050-enhanced) for the complete tier table.
+
+| Rank | Level | Self-Awareness | Observation |
+|------|-------|---------------|-------------|
+| 0 | Buzzed | "You are buzzed..." | "{name} is buzzed..." |
+| 1-2 | Tipsy | "You are tipsy..." | "{name} is tipsy..." |
+| 3-4 | Drunk | "You are drunk..." | "{name} is drunk..." |
+| 5-6 | Plastered | "You are plastered..." | "{name} is plastered..." |
+| 7+ | Blackout | "You are blackout drunk..." | "{name} is blackout drunk..." |
 
 ## Performance Configuration (v0.5.0)
 
@@ -366,7 +362,7 @@ Located at `SKSE/Plugins/SkyrimNet/prompts/submodules/character_bio/`
 
 ### Inventory Snapshot Optimization
 - **JDB Storage**: Replaces StorageUtil for snapshots
-- **Performance**: 99% faster cleanup (544ms → ~1ms)
+- **JDB Storage**: Replaces StorageUtil for snapshots ([99% faster](05_reference.md#v050-performance-revolution))
 - **Single Operation**: One JDB call instead of iterative cleanup
 - **JContainers Required**: Dependency for JDB functionality
 

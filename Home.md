@@ -3,7 +3,7 @@
 
 A SkyrimNet extension that adds dynamic NPC drunk states with OAR-driven animations, automatic sobering, and location-aware alcohol mechanics.
 
-> **📢 Important v0.5.0 Update:** This mod has been renamed from "SkyrimNet iActions" to "iActions" to clarify it's **not officially developed by the SkyrimNet team**. This version requires clean migration due to ESL conversion - see [Installation & Setup](01_setup.md) for details.
+> **📢 v0.5.0 Rebrand & ESL Update:** Renamed to "iActions" to clarify non-official status. **[Clean migration required](01_setup.md#upgrading-from-v040-or-earlier)** due to ESL conversion.
 
 ## Quick Navigation
 
@@ -20,7 +20,6 @@ A SkyrimNet extension that adds dynamic NPC drunk states with OAR-driven animati
 ### 🎯 **What Changed in v0.5.0**
 - **ESL Conversion** - Mod is now ESL-flagged for cleaner load order management
 - **Rebranding** - Renamed to clarify non-official SkyrimNet status
-- **Clean Migration Required** - Cannot upgrade directly from v0.4.x (see setup guide)
 
 ### 🍺 **Enhanced Drunk System**
 - **5-Tier Intoxication** - New system: Buzzed → Tipsy → Drunk → Plastered → Blackout Drunk
@@ -28,13 +27,13 @@ A SkyrimNet extension that adds dynamic NPC drunk states with OAR-driven animati
 - **Prompt Structure Update** - Drunk status placement adjusted in AI prompts
 
 ### ⚡ **Major Performance Optimizations**
-- **99% Inventory Cleanup Improvement** - 544ms → ~1ms operation time
+- **99% Faster Inventory Operations** - JDB integration (see [Performance Benchmarks](05_reference.md#performance-benchmarks))
 - **Cached Alcohol Detection** - O(1) hash lookup replaces O(n) FormList iteration
 - **JDB for Inventory Snapshots** - Faster inventory transfer tracking uses JDB storage (requires JContainers)
 - **PO3 Integration** - Native potion scanning reduces script overhead
 
 ### ⚙️ **New MCM Settings**
-- **Max Simultaneous Drunk NPCs** - Limit 8-128 (default: 32) for performance safety
+- **Max Simultaneous Drunk NPCs** - Configurable limit (see [Configuration](03_details.md#max-drunk-npcs-v050-new-feature))
 - **Enable Drink Animations** - Toggle drinking/sobering animations on/off based on user preference (default: on)
 - **Enable Performance Logging** - Debug timing for optimization monitoring (default: off)
 
