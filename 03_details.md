@@ -208,7 +208,7 @@ All cooldowns increased to 20 seconds in v0.4.0:
 - **Property Migration**: Handles renamed properties gracefully where possible
 - **Version Detection**: MCM shows current mod version in footer
 - **Known Issue**: MCM menu issues have been observed when upgrading between versions - use "Prepare for Uninstall" on old version before upgrading, or use WebUI uninstall method if issues occur
-- **v0.5.0 Migration**: ESL conversion requires clean uninstall (see [Setup Guide](01_setup_050.md))
+- **v0.5.0 Migration**: ESL conversion requires clean uninstall (see [Setup Guide](01_setup.md))
 
 ### Enhanced Error Handling
 - **Null Checks**: Comprehensive validation prevents crashes
@@ -222,7 +222,7 @@ For mod developers or advanced users who need to modify settings via Creation Ki
 ### iActions_DrunkSystem Properties (v0.5.0 Updated)
 - `Lib` - Reference to iActions_Lib quest for shared utilities
 - `DrunkFaction` - Tracks intoxication state and rank
-- `DrunkSpell` - Dummy spell used as OAR animation condition (applied at Tipsy level and above)
+- `DrunkSpell` - Dummy spell used as OAR animation condition (applied at Drunk level and above)
 - `iActions_AlcoholList` - FormList defining what items count as alcohol for drinking
 - `RequireAlcohol` - Whether NPCs must have alcohol in inventory to get drunk (default: True)
 - `EnableAutoSobering` - Whether automatic decay is enabled (default: True)
@@ -329,7 +329,7 @@ Located at `SKSE/Plugins/SkyrimNet/prompts/submodules/character_bio/`
 
 **v0.5.0 Changes:**
 - **Renamed**: From `1020_iaction_drunk.prompt` to `0405_iaction_drunk.prompt`
-- **Earlier Injection**: Position 405 vs 1020 (injects drunk info much earlier in AI pipeline)
+- **Earlier Injection**: Position 0405 vs 1020 (injects drunk info much earlier in AI pipeline)
 - **Impact**: Drunk status affects NPC decisions earlier in processing
 - **Result**: More consistent drunk behavior in dialogue and actions
 - **Updated Descriptions**: All drunk levels updated for 5-tier system

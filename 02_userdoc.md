@@ -28,17 +28,25 @@ This system gives you complete control over when and how NPCs get drunk.
 
 ## Alcohol Provisioning
 
-When an NPC wants to drink but doesn't have alcohol, a simple message box appears asking how you want to handle it:
+When an NPC wants to drink but doesn't have alcohol, the behavior depends on your MCM settings:
+
+### Default Behavior (Manual Mode)
+
+A message box appears asking how you want to handle the request:
 
 **Message:** "Someone is asking you for a drink. How would you like to handle this request?"
 
 **Your Options:**
 1. **"Yes, give them a drink"** - Gives them a random drink from your inventory (one time only)
-2. **"Yes (Always do this)"** - Gives them a drink AND enables auto-give for all future requests (skip the dialog)
+2. **"Yes (Always do this)"** - Gives them a drink AND enables auto-take for all future requests (skip the dialog)
 3. **"Let me choose"** - Opens trading menu so you can pick which drink to give
 4. **"No, sorry"** - Don't give them anything
 
-**MCM Option:** Toggle "Auto-Take Alcohol" in Configuration page to skip this dialog and always auto-give drinks.
+### Auto-Take Mode
+
+**MCM Option:** Toggle "Auto-Take Alcohol" in Configuration page to skip the dialog entirely and always auto-give drinks (default: OFF).
+
+When enabled, the mod automatically transfers a random alcohol item from your inventory to the requesting NPC without showing any dialog.
 
 ### Inventory Transfer System
 
@@ -57,17 +65,16 @@ When you choose **"Let me choose"**, the mod uses an advanced inventory transfer
 ```
 
 **Transfer Detection:**
-- **Alcohol Priority**: System checks alcohol items first for optimal performance
-- **Direction Aware**: Knows if you gave items TO the NPC or took items FROM them
+- **Alcohol Priority**: System checks alcohol items first for optimal performance (fast path)
+- **Fast Path Only**: v0.5.0 optimization skips expensive direction detection for better performance
 - **Smart Narration**: Reports transfers with context-appropriate messages
 - **Optimized Scanning**: Uses PO3_SKSEFunctions for native inventory access
 - **JDB Storage**: Fast snapshot storage and cleanup (99% faster than previous versions)
 
 **What Gets Reported:**
-- **Gave Alcohol**: "Player hands NPC [drink name]" -> NPC drinks it immediately
-- **Gave Non-Alcohol**: "Player gives NPC [item name]" -> No drinking occurs
-- **Took Item**: "Player takes [item name] from NPC" -> LLM is notified
-- **No Transfer**: "NPC waits as Player looks through inventory but takes nothing"
+- **Gave Alcohol**: "Player hands NPC [drink name]" -> NPC drinks it immediately (fast path detection)
+- **No Transfer**: "NPC waits as Player looks through inventory but takes nothing" -> Default when no alcohol detected
+- **Note**: Non-alcohol transfers and item taking are no longer detected in v0.5.0 for performance reasons. (Hoping to add this feature back in future releases if I can find a more performat way to handle inventory snapshotting!)
 
 **Performance Notes (v0.5.0 Optimizations):**
 - Snapshot happens AFTER menu opens (prevents UI stutter)
@@ -107,8 +114,8 @@ The drunk system makes NPCs visibly intoxicated with swaying animations based on
 
 **v0.5.0 Changes:**
 - **New 5-tier system**: Buzzed -> Tipsy -> Drunk -> Plastered -> Blackout (was 4 tiers)
-- **Animations start at Tipsy**: Applied to drunk level 1+ (Tipsy and above)
-- **Configurable animations**: Can be disabled for performance
+- **Animations start at Drunk**: Applied to drunk level 2+ (Drunk and above)
+- **Configurable animations**: Can be toggled based on user preference
 - **Max drunk NPCs limit**: Prevents too many drunk NPCs at once (default: 32)
 
 ### DrinkAlcohol Action
@@ -121,8 +128,8 @@ The drunk system makes NPCs visibly intoxicated with swaying animations based on
 **Effect:**
 - Adds NPC to `DrunkFaction` or increments rank (if already drunk)
 - Consumes alcohol item from NPC's inventory (if RequireAlcohol enabled)
-- Triggers OAR drunk animations based on faction membership (Tipsy level and above)
-- **Optional animations**: Can be toggled via MCM (disable if experiencing lag)
+- Triggers OAR drunk animations based on faction membership (Drunk level and above)
+- **Optional animations**: Can be toggled via MCM based on user preference
 - Stumble effect for heavily intoxicated NPCs (black-out drunk level)
 - In-game notification showing drunk level and remaining alcohol count
 - **Cooldown**: 20 seconds (configurable via MCM)
@@ -164,10 +171,10 @@ The system uses configurable point-based progression with automatic decay:
 |----------|-------------------|-------|-------------|
 | Sober | Not in faction | - | Normal behavior, no animations |
 | Buzzed | 0 (first drink only) | 0 | Just started drinking, no animations |
-| Tipsy | 1 to PointsPerLevel | 1 | Light sway animations begin |
-| Drunk | PointsPerLevel+1 to PointsPerLevel->2 | 2 | Moderate sway/stumble |
-| Plastered | PointsPerLevel->2+1 to PointsPerLevel->3 | 3 | Heavy intoxication animations |
-| Black-out Drunk | PointsPerLevel->3+1+ | 4 | Very heavy intoxication with stumbling |
+| Tipsy | 1 to PointsPerLevel | 1 | Slight intoxication (no animations) |
+| Drunk | PointsPerLevel+1 to PointsPerLevel->2 | 2 | Sway |
+| Plastered | PointsPerLevel->2+1 to PointsPerLevel->3 | 3 | Sway/stumble |
+| Black-out Drunk | PointsPerLevel->3+1+ | 4 | Sway/moar stumbling |
 
 **Example with default PointsPerLevel = 2:**
 - Buzzed: 0, Tipsy: 1-2, Drunk: 3-4, Plastered: 5-6, Black-out Drunk: 7+
@@ -180,7 +187,8 @@ The system uses configurable point-based progression with automatic decay:
 
 **Rank Progression Behavior:**
 - **First drink**: Joins faction at rank 0 (Buzzed level - no animations)
-- **Second drink**: Advances to rank 2 (Tipsy level - animations begin)
+- **Second drink**: Advances to rank 2 (Tipsy level - no animations)
+- **Third drink**: Advances to rank 4 (Drunk level - animations begin)
 - **Subsequent drinks**: Each drink adds `PointsPerDrink` (2) to current rank
 - **Automatic decay**: Every `MemberPollRate` (300 seconds), all drunk NPCs lose `PointsPerDecay` (1) point
 - **Complete sobering**: When rank drops below 0, NPC is removed from faction entirely
@@ -330,7 +338,7 @@ The mod includes an improved prompt file that **automatically exposes drunk stat
 
 **v0.5.0 Changes:**
 - **Prompt File Renamed**: `1020_iaction_drunk.prompt` -> `0405_iaction_drunk.prompt`
-- **Earlier Injection**: Drunk status now injected at position 405 instead of 1020
+- **Earlier Injection**: Drunk status now injected at position 0405 instead of 1020
 - **Impact**: Drunk information affects NPC AI decisions much earlier in processing pipeline
 - **Result**: More consistent drunk behavior in dialogue and actions
 - **Updated Descriptions**: All drunk levels updated for 5-tier system
@@ -448,10 +456,9 @@ NPC: "Here, hold onto this for me."
 [Player opens inventory via "Let me choose"]
 [Player takes lockpick from NPC]
 [Container menu closes]
-[Direction detection activates]
-[Notification: "Player takes Lockpick from Lyne"]
-[LLM is notified of the take action]
-*No drinking occurs*
+[v0.5.0: No longer detected for performance - only alcohol transfers are tracked]
+[Notification: "Lyne waits as Player looks through their inventory but takes nothing"]
+[Note: Item taking detection removed in v0.5.0 for performance optimization]
 ```
 
 ### No Transfer:
@@ -584,7 +591,7 @@ NPC: *stumbles drunkenly*
 
 **Problem: "NPCs stuck at Buzzed level with no animations"**
 - **v0.5.0 Note**: This is intentional - first drink places NPC at Buzzed (rank 0) with no animations
-- **Animations Start**: Second drink advances to Tipsy (rank 2) which triggers animations
+- **Animations Start**: Third drink advances to Drunk (rank 4) which triggers animations
 - **Not a Bug**: This is the new 5-tier system working as designed
 
 **Problem: "Too many drunk NPCs causing issues"**
@@ -628,8 +635,7 @@ NPC: *stumbles drunkenly*
 - Alcohol cache refresh function
 
 **System Changes:**
-- Earlier prompt injection (position 405 vs 1020)
-- Animations start at Tipsy level (level 1+) instead of first drink
+- Earlier prompt injection (position 0405 vs 1020)
 - First drink now places at Buzzed with no animations
 - Improved drunk level descriptions for LLM
 

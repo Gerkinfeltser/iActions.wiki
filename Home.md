@@ -17,7 +17,7 @@ A SkyrimNet extension that adds dynamic NPC drunk states with OAR-driven animati
 
 ## What's New in v0.5.0
 
-### 🎯 **Critical Changes**
+### 🎯 **What Changed in v0.5.0**
 - **ESL Conversion** - Mod is now ESL-flagged for cleaner load order management
 - **Rebranding** - Renamed to clarify non-official SkyrimNet status
 - **Clean Migration Required** - Cannot upgrade directly from v0.4.x (see setup guide)
@@ -35,7 +35,7 @@ A SkyrimNet extension that adds dynamic NPC drunk states with OAR-driven animati
 
 ### ⚙️ **New MCM Settings**
 - **Max Simultaneous Drunk NPCs** - Limit 8-128 (default: 32) for performance safety
-- **Enable Drink Animations** - Toggle to disable if you prefer no animations (default: on)
+- **Enable Drink Animations** - Toggle drinking/sobering animations on/off based on user preference (default: on)
 - **Enable Performance Logging** - Debug timing for optimization monitoring (default: off)
 
 ---

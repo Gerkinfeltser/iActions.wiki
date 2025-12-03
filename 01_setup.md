@@ -140,9 +140,9 @@ The following settings are new in v0.5.0:
 #### Configuration Page
 
 - **Enable Drink Animations** (default: ON)
-  - Toggle drinking/sobering animations
-  - **Disable if you prefer no animations** (can still be janky/unreliable)
-  - User preference setting
+  - Toggle drinking/sobering animations on/off
+  - User preference for those who prefer immediate drunk state changes without animation delays
+  - NPCs will still get drunk when disabled, just without the 3-second animation sequences
 
 - **Enable Performance Logging** (default: OFF)
   - Logs execution time for key functions to Papyrus logs
@@ -356,54 +356,6 @@ Access via MCM → "iActions [Drunk+] for SkyrimNet" → "Configuration" page �
   - **Debug Function**: When "Enable Debug Notifications" is ON, also shows drunk levels of NPCs you target
   - Useful for quickly testing drunk NPC interactions or checking NPC drunk status in real-time
   - **Dev note**: The mod author uses Middle Mouse Button (MMB) for this, but bind it to whatever works for you
-
----
-
-## v0.5.0 Migration Notes
-
-### Critical Changes
-
-**ESL Conversion:**
-- Mod converted from ESP to ESL format
-- **Requires clean uninstall** - cannot upgrade directly
-- FormIDs have changed (OAR Drunk Spell ID now uses ESL format)
-
-**Mod Name Change:**
-- **Old**: "SkyrimNet iActions [Drunk+]"
-- **New**: "iActions [Drunk+] for SkyrimNet"
-- Clarifies that this mod is **not officially developed by the SkyrimNet team**
-
-**5-Tier Drunk System:**
-- **Old System** (4 tiers): Tipsy(0), Drunk(1), Plastered(2), Blackout(3)
-- **New System** (5 tiers): Buzzed(0), Tipsy(1), Drunk(2), Plastered(3), Blackout(4)
-- Drunk spell now applies at Tipsy level and above (level > 0) instead of Drunk and above
-
-**SkyrimNet Integration:**
-- Prompt file renamed: `1020_iaction_drunk.prompt` → `0405_iaction_drunk.prompt`
-- **Impact**: Drunk status now injected much earlier in AI processing pipeline
-- Results in more consistent drunk behavior in NPC dialogue
-
-### New Dependencies
-
-**Required (NEW in v0.5.0):**
-- **JContainers SE** - Required for optimized alcohol cache and JDB storage
-- **powerofthree's Papyrus Extender** - Required for inventory optimization
-
-### Performance Improvements
-
-- **Inventory Cleanup**: 544ms → ~1ms (99% improvement via JDB storage)
-- **Alcohol Detection**: O(n) → O(1) via hash map cache
-- **Potion Scanning**: Multiple calls → Single PO3 native call
-- **Cache System**: One-time cost of 10-50ms for FormList setup
-
-### MCM Menu Changes
-- **v0.4.0**: Drunk Behavior, Configuration
-- **v0.5.0**: Same pages, updated with new settings and 5-tier drunk system info
-
-### Default Setting Changes
-- **Auto-Take Alcohol**: Still defaults to **OFF**
-- **Cooldowns**: Remain at 20 seconds for all major actions
-- **New Defaults**: Max Drunk Members (32), Enable Animations (ON), Performance Logging (OFF)
 
 ---
 

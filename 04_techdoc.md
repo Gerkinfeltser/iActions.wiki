@@ -1,28 +1,5 @@
 # iActions [Drunk+] for SkyrimNet - Technical Documentation
 
-## Critical Migration Information (v0.5.0)
-
-### ESL Conversion
-- **MOD HAS BEEN CONVERTED TO ESL (THOUGH FILE EXTENSION REMAINS .esp)** - Users must perform clean uninstall before upgrading to v0.5.0
-- **Recommended Migration Process**:
-  1. Use MCM "Prepare for Uninstall" option
-  2. Save game, quit Skyrim
-  3. Disable mod, restart Skyrim, load last save
-  4. Save again, quit Skyrim
-  5. Enable new v0.5.0 version
-  6. Restart Skyrim
-  7. **Note**: MCM menu may take a moment to register on first install
-
-### Mod Name Change
-- **Old Name**: "SkyrimNet iActions [Drunk+]"
-- **New Name**: "iActions [Drunk+] for SkyrimNet"
-- **Internal Renaming**: "SkyrimNet_iActions" → "iActions"
-
-### FormID Changes
-- **OAR Drunk Spell ID**: Changed due to ESL conversion (now "b")
-- **Magic Effect IDs**: Updated to new ESL format
-- **FormList Contents**: iActions_AlcoholList unchanged (no new alcohol types added)
-
 ---
 
 ## Enhanced Script Architecture (v0.5.0)
@@ -1228,7 +1205,7 @@ See [Known Issues](05_reference.md#known-issues) for current limitations. Disabl
 ## SkyrimNet Integration Changes (v0.5.0)
 
 ### Prompt System Update
-- **Earlier Injection**: Drunk character prompts now load at position 405 instead of 1020
+- **Earlier Injection**: Drunk character prompts now load at position 0405 instead of 1020
 - **AI Impact**: NPC drunk behavior influences decisions earlier in processing pipeline
 - **File Rename**: `1020_iaction_drunk.prompt` → `0405_iaction_drunk.prompt`
 - **Content Updated**: Enhanced with new 5-tier drunk level descriptions
@@ -1248,7 +1225,7 @@ The prompt file now includes descriptions for all 5 drunk levels:
 - **Blackout**: Near-unconsciousness, minimal response
 
 ### Technical Impact
-- **Position 405**: Early injection ensures drunk status affects initial AI behavior assessment
+- **Position 0405**: Sensible injection ensures drunk status affects AI behavior assessment
 - **Better Integration**: NPCs consider drunk state when making decisions from the start
 - **Enhanced Context**: More granular drunk levels provide better AI response options
 
@@ -1484,7 +1461,7 @@ EndFunction
 ## File Structure (v0.5.0)
 
 ```
-SkyrimNet_iActions/
+iActions/
 ├── Scripts/
 │   ├── iActions_BootstrapAlias.pex
 │   ├── iActions_Decorators.pex
@@ -1495,7 +1472,7 @@ SkyrimNet_iActions/
 ├── SKSE/Plugins/SkyrimNet/
 │   ├── config/
 │   │   └── actions/
-│   │       ├── aggressively_comply.yaml (disabled)
+│   │       ├── aggressively_comply.yaml (still disabled by default)
 │   │       ├── drink_alcohol.yaml
 │   │       ├── have_arrows_extracted.yaml
 │   │       ├── sobers_up.yaml
@@ -1505,9 +1482,8 @@ SkyrimNet_iActions/
 │           └── character_bio/
 │               └── 0405_iaction_drunk.prompt (renamed from 1020)
 ├── meshes/actors/character/animations/
-│   ├── OpenAnimationReplacer/Drunk animations/ (OAR config)
-│   │   └── config.json (ESL-compatible FormIDs)
-│   └── SkyrimNet_iActions/... (FNIS infrastructure - deferred)
+│   └── OpenAnimationReplacer/Drunk animations/ (OAR config)
+│       └── config.json (ESL-compatible FormIDs)
 └── iActions.esp (ESL conversion, .esp extension retained)
 ```
 

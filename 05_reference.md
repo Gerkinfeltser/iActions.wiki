@@ -9,6 +9,7 @@
 - **ADDED**: ESL conversion (requires clean migration - .esp extension retained)
 - **CHANGED**: Mod name from "SkyrimNet iActions" to "iActions" to clarify non-official status
 - **CHANGED**: Prompt file location from `1020_iaction_drunk.prompt` to `0405_iaction_drunk.prompt` (earlier injection)
+- **CHANGED**: Repository name from `SkyrimNet_iActions` to `iActions`
 
 #### Performance Revolution
 - **ADDED**: Advanced caching system with JContainers integration (O(1) alcohol lookups)
@@ -361,7 +362,7 @@ Do whatever, just credit if you redistribute.
 
 ### Release Package Structure (v0.5.0)
 ```
-SkyrimNet_iActions_v0.5.0/
+iActions_v0.5.0/
 ├── Scripts/
 │   ├── iActions_BootstrapAlias.pex
 │   ├── iActions_Decorators.pex
@@ -374,7 +375,7 @@ SkyrimNet_iActions_v0.5.0/
 │       └── SkyrimNet/
 │           ├── config/
 │           │   └── actions/
-│           │       ├── aggressively_comply.yaml (disabled)
+│           │       ├── aggressively_comply.yaml (still disabled)
 │           │       ├── drink_alcohol.yaml
 │           │       ├── have_arrows_extracted.yaml
 │           │       ├── sobers_up.yaml
