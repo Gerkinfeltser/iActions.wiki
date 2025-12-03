@@ -468,26 +468,6 @@ The combination of v0.4.0 and v0.5.0 optimizations provides:
 - **Zero polling** when no drunk NPCs are present
 - **Scalable performance** with large mod lists and NPC populations
 
-### Recommended Settings for Performance (v0.5.0)
-
-#### For High-End Systems
-- **Max Drunk Members**: 64-128 (for large populations)
-- **Animations**: Enabled (full experience)
-- **Performance Logging**: Disabled (unless debugging)
-- **Member Poll Rate**: 180-300 seconds
-
-#### For Standard Systems
-- **Max Drunk Members**: 32 (default)
-- **Animations**: Enabled
-- **Performance Logging**: Disabled
-- **Member Poll Rate**: 300+ seconds
-
-#### For Low-End Systems
-- **Max Drunk Members**: 8-16
-- **Animations**: Disabled (if experiencing lag)
-- **Performance Logging**: Disabled
-- **Member Poll Rate**: 600+ seconds
-
 ### Performance Monitoring
 New v0.5.0 features for performance optimization:
 - **Performance Logging**: MCM-exposed for debugging
