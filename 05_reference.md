@@ -2,6 +2,30 @@
 
 ## Changelog
 
+## What's New in v0.5.5
+
+**Documentation & Maintenance Release**
+
+v0.5.5 is a documentation-focused release that brings wiki content up to date with v0.5.1 features and includes minor internal improvements.
+
+### Documentation Updates
+- **Wiki Refresh**: All documentation updated to reflect v0.5.5
+- **Exchange Items**: Complete documentation for the item exchange system introduced in v0.5.1
+- **Technical Docs**: Added documentation for new scripts (PlayerInventoryTracker, PlayAnimEffect)
+
+### Internal Changes
+- **Code Comments**: Added FIXME notes for legacy JIntMap cleanup in DrunkSystem
+- **Simplified Cleanup**: Streamlined Cleanup() function in Lib
+- **Better Null Checking**: Enhanced validation in exchange processing
+
+### No Breaking Changes
+- No new MCM settings
+- No new dependencies
+- No clean install required from v0.5.1
+- Save game compatible with v0.5.1
+
+**Note:** If upgrading from v0.5.0 or earlier, see [v0.5.1 upgrade requirements](#whats-new-in-v051).
+
 ## What's New in v0.5.1
 
 ### New Exchange Items Action

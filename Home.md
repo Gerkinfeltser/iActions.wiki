@@ -3,7 +3,7 @@
 
 A SkyrimNet extension that adds dynamic NPC drunk states with OAR-driven animations, automatic sobering, and location-aware alcohol mechanics.
 
-> **📢 v0.5.1 Update:** New Exchange Items action for NPC item trading! See [Reference](05_reference#whats-new-in-v051) for details.
+> **📢 v0.5.5:** Documentation refresh and internal improvements. See [Reference](05_reference#whats-new-in-v055) for details.
 > 
 > **v0.5.0+ Rebrand & ESL:** Renamed to "iActions" to clarify non-official status. **[Clean migration required](01_setup#upgrading)** from v0.4.x or earlier.
 
@@ -11,21 +11,24 @@ A SkyrimNet extension that adds dynamic NPC drunk states with OAR-driven animati
 
 - **[Installation & Setup](01_setup)** - Get started with requirements and ESL migration
 - **[User Guide](02_userdoc)** - How to use features and understand the new 5-tier drunk system
-- **[Configuration](03_details)** - Complete MCM settings reference with new v0.5.1 options
+- **[Configuration](03_details)** - Complete MCM settings reference with v0.5.5 options
 - **[Technical Docs](04_techdoc)** - Architecture, performance optimizations, and implementation details
 - **[Reference](05_reference)** - Changelog, known issues, and compatibility information
 
 ---
 
-## What's New in v0.5.1
+## What's New in v0.5.5
 
-### 🎯 **New Exchange Items Action**
-- **Item Trading**: NPCs can now request to trade items with you! (experimental)
-- **Direct Menu**: Opens NPC inventory (no multi-choice dialog like alcohol requests)
-- **Integration**: Works with "Respond Directly to Actions" for LLM narration
-- **Settings**: New MCM options for max item types tracked and cooldown
+v0.5.5 brings documentation updates and internal improvements. If you're already on v0.5.1, no changes are required.
 
-**📝 No uninstall/reinstall needed from v0.5.0!**
+**Key updates:**
+- Complete wiki refresh with v0.5.5 documentation
+- Technical documentation for Exchange Items system internals
+- Minor internal code improvements
+
+> **Upgrading?** v0.5.5 is save-compatible with v0.5.1. If upgrading from v0.5.0 or earlier, see [Upgrading](01_setup#upgrading) for clean install requirements.
+
+See [Reference](05_reference#whats-new-in-v055) for full changelog.
 
 ---
 
@@ -51,25 +54,7 @@ A SkyrimNet extension that adds dynamic NPC drunk states with OAR-driven animati
 - **Enable Drink Animations** - Toggle drinking/sobering animations on/off based on user preference (default: on)
 - **Enable Performance Logging** - Debug timing for optimization monitoring (default: off)
 
----
-
-## What's New in v0.4.0 (Previous Release)
-
-### 🍺 Enhanced Alcohol Features
-- **Location-aware drinking** - NPCs can drink "on the house" in inns/taverns
-- **4-option dialog system** - Granular control when NPCs request alcohol
-- **Auto-take alcohol** now defaults to OFF for better user control
-
-### ⚙️ Features
-- **Drunk level cap** - Optional maximum intoxication enforcement
-- **Experimental pacify action** - Combat de-escalation (disabled by default)
-- **Centralized debug system** - Single toggle for all features
-- **Performance optimizations** - Smart polling system with dynamic updates
-
-### 🔧 Improvements
-- **Terminology standardized** - "Booze" → "Alcohol" throughout
-- **Longer cooldowns** - 20 seconds (up from 15) for better pacing
-- **Enhanced MCM** - Reorganized 2-page interface
+See [Reference](05_reference) for full changelog history including v0.5.0 and earlier releases.
 
 ---
 
