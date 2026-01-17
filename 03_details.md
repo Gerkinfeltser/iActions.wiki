@@ -1,4 +1,4 @@
-# iActions - Configuration Details (v0.5.1)
+# iActions - Configuration Details (v0.5.5)
 
 ## MCM Configuration
 

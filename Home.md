@@ -1,5 +1,5 @@
 # iActions [Drunk+] for SkyrimNet
-**Version 0.5.1**
+**Version 0.5.5**
 
 A SkyrimNet extension that adds dynamic NPC drunk states with OAR-driven animations, automatic sobering, and location-aware alcohol mechanics.
 
