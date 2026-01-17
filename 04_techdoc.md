@@ -410,6 +410,57 @@ EndEvent
 4. **Multiple items transferred** → Reports first detected change
 5. **Menu closed with no transfer** → Graceful handling with notification
 
+## Exchange Items System Integration (v0.5.1)
+
+### Technical Flow
+
+```
+1. AI triggers exchange_items action
+         ↓
+   SkyrimNet calls ExchangeItems_Execute(akActor)
+         ↓
+2. Lib starts tracking
+   StartInventoryExchange(akNPC, PlayerInventoryAlias)
+         ↓
+   PlayerInventoryTracker.StartTracking(akNPC)
+   - Initialize net accounting arrays (128-item capacity)
+   - Register for ContainerMenu close event
+   - Open NPC inventory via akNPC.OpenInventory(True)
+         ↓
+3. Player transfers items (container menu open)
+   - OnItemAdded: Player receives item → AddItemNet(item, count, False)
+   - OnItemRemoved: Player gives item → AddItemNet(item, count, True)
+   - Net accounting automatically handles takebacks (give+receive=0)
+         ↓
+4. ContainerMenu closes
+   PlayerInventoryTracker.FinishTracking()
+   - Remove all inventory event filters
+   - Build exchange summary from net arrays
+         ↓
+5. Process results
+   Lib.ProcessInventoryExchangeResults(akNPC, summary, isAlcoholExchange)
+   - If isAlcoholExchange: Scan for alcohol in NetTrackedItems
+   - If alcohol found: Call DrunkSystem.ProcessAlcoholTransfer()
+         ↓
+6. Narration
+   BuildExchangeSummary() creates formatted text
+   SkyrimNetAPI.DirectNarration(summary, akNPC, player)
+```
+
+### Integration with Drunk System
+
+When `IsAlcoholExchange=True` is set before calling `StartTracking()`:
+- `ProcessInventoryExchangeResults()` scans `NetTrackedItems` for alcohol FormList matches
+- If player **gave** alcohol to NPC (positive netCount), triggers `DrunkSystem.ProcessAlcoholTransfer()`
+- Enhanced narration includes alcohol item names for AI context
+- Other items in same exchange are also narrated but don't trigger drunk effects
+
+### Performance Protections
+
+- **MaxTransfersToTrack**: Configurable limit (default: 20) prevents stack dumping from rapid transfers
+- **Net accounting**: 50% memory reduction vs dual-array system; automatic takeback cancellation
+- **Array bounds**: 128-item hard cap with graceful overflow handling
+
 ## Unified Alcohol Interaction System (v0.4.0)
 
 ### Complete Refactoring
@@ -1404,6 +1455,41 @@ Function CleanupAlcoholCache()
 
 ; Performance-optimized inventory handling
 Int Function GetSnapshotCount(Actor akActor, Form akItem)
+```
+
+### Exchange System Functions (v0.5.1)
+
+**iActions_Lib.psc:**
+```papyrus
+; Main entry point for exchange action
+Function ExchangeItems_Execute(Actor akActor)
+
+; Start tracking with player alias
+Function StartInventoryExchange(Actor akNPC, ReferenceAlias playerAlias, Bool isAlcoholExchange = False)
+
+; Handle post-exchange processing (called by tracker)
+Function ProcessInventoryExchangeResults(Actor akNPC, String exchangeSummary, Bool isAlcoholExchange = False)
+```
+
+**iActions_PlayerInventoryTracker.psc:**
+```papyrus
+; Begin inventory monitoring, opens container menu
+Function StartTracking(Actor akNPC)
+
+; End monitoring and calculate changes
+Function FinishTracking()
+
+; Generate exchange narration from net arrays
+String Function BuildExchangeSummary()
+
+; Internal: Add item to net accounting (+ gave, - received)
+Function AddItemNet(Form akItem, Int aiCount, Bool bPlayerGaveItem)
+```
+
+**iActions_DrunkSystem.psc:**
+```papyrus
+; Handle alcohol received in exchange
+Function ProcessAlcoholTransfer(Actor akNPC, Form alcoholItem)
 ```
 
 ### Properties and Configuration
