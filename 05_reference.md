@@ -10,7 +10,7 @@
 - **Integration**: Works with "Respond Directly to Actions" for LLM narration
 - **Settings**: New MCM options for max item types tracked and cooldown
 
-**No uninstall/reinstall needed from v0.5.0!**
+**⚠️ Clean install required** - PlayerInventoryAlias changes require fresh install on existing saves. See [Upgrading](01_setup#upgrading).
 
 ### v0.5.0
 **Major Performance & ESL Conversion Release**
