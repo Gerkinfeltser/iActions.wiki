@@ -1,4 +1,4 @@
-# iActions - Configuration Details (v0.5.0)
+# iActions - Configuration Details (v0.5.1)
 
 ## MCM Configuration
 
@@ -154,6 +154,7 @@ The MCM interface has been reorganized for better usability:
   - When disabled: Only regular in-game notifications are shown
   - Use case: Direct narration provides more consistent AI responses compared to event triggers
   - Note: If character responses feel spammy, disable this setting to reduce feedback
+  - **v0.5.1**: Now also affects Exchange Items action - provides narration of what was transferred
 
 ### Action Cooldowns
 All cooldowns increased to 20 seconds in v0.4.0:
@@ -172,6 +173,21 @@ All cooldowns increased to 20 seconds in v0.4.0:
   - Default: **20 seconds** (Range: 1-300)
   - Effect: Cooldown for experimental AggressivelyComply action
   - Note: Action is disabled by default
+
+### Exchange Items Settings (v0.5.1)
+
+**Max Exchange Item Types Tracked**
+- Slider: 10-200 (default: 20)
+- Controls how many different item types are tracked during exchanges
+- Conservative default for performance - can be increased but more items = longer processing
+- Tested up to 50, higher values untested
+- Purpose: Prevents performance issues with very large inventory transfers
+
+**Exchange Items Cooldown**
+- Slider: 1-300 seconds (default: 20)
+- Cooldown period between exchange requests
+- Purpose: Prevents NPC spam of exchange requests
+- Updates: Applies immediately to new action attempts
 
 ### Maintenance Functions
 - **List All Drunk NPCs**
@@ -226,7 +242,7 @@ All cooldowns increased to 20 seconds in v0.4.0:
 - **Property Migration**: Handles renamed properties gracefully where possible
 - **Version Detection**: MCM shows current mod version in footer
 - **Known Issue**: MCM menu issues have been observed when upgrading between versions - use "Prepare for Uninstall" on old version before upgrading, or use WebUI uninstall method if issues occur
-- **v0.5.0 Migration**: ESL conversion requires [clean uninstall process](01_setup.md#upgrading-from-v040-or-earlier)
+- **v0.5.0 Migration**: ESL conversion requires [clean uninstall process](01_setup#upgrading)
 
 ### Enhanced Error Handling
 - **Null Checks**: Comprehensive validation prevents crashes
@@ -309,7 +325,7 @@ For more details about SkyrimNet's action system and file format, see the [Skyri
 ## FormList Configuration
 
 ### iActions_AlcoholList
-See [User Guide: What Counts as Alcohol](02_userdoc.md#what-counts-as-alcohol) for the complete list and modification instructions.
+See [User Guide: What Counts as Alcohol](02_userdoc#what-counts-as-alcohol) for the complete list and modification instructions.
 
 **v0.5.0 Performance Features:**
 - FormList cached on startup for O(1) lookups
@@ -341,7 +357,7 @@ Located at `SKSE/Plugins/SkyrimNet/prompts/submodules/character_bio/`
 - `{{ render_mode }}` - Context for self-awareness vs observation
 
 **5-Tier System Prompt Descriptions:**
-See [User Guide: Drunk Categories](02_userdoc.md#point-based-drunk-progression-system-v050-enhanced) for the complete tier table.
+See [User Guide: Drunk Categories](02_userdoc#point-based-drunk-progression-system-v050-enhanced) for the complete tier table.
 
 | Rank | Level | Self-Awareness | Observation |
 |------|-------|---------------|-------------|
@@ -361,8 +377,7 @@ See [User Guide: Drunk Categories](02_userdoc.md#point-based-drunk-progression-s
 - **Memory Footprint**: Minimal (proportional to FormList size)
 
 ### Inventory Snapshot Optimization
-- **JDB Storage**: Replaces StorageUtil for snapshots
-- **JDB Storage**: Replaces StorageUtil for snapshots ([99% faster](05_reference.md#v050-performance-revolution))
+- **JDB Storage**: Replaces StorageUtil for snapshots ([99% faster](05_reference#v050-performance-revolution))
 - **Single Operation**: One JDB call instead of iterative cleanup
 - **JContainers Required**: Dependency for JDB functionality
 

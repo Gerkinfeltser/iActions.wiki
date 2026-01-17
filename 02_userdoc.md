@@ -1,4 +1,4 @@
-# iActions - User Documentation (v0.5.0)
+# iActions - User Documentation (v0.5.1)
 
 ## In This Guide:
 1. [How Drinking Works](#how-drinking-works)
@@ -173,7 +173,7 @@ The system includes location-aware alcohol requirements:
 The system uses configurable point-based progression with automatic decay:
 
 **Configuration Properties:**
-The drunk system uses point-based progression. For detailed parameter explanations, see [Configuration: Drunk System Parameters](03_details.md#drunk-system-parameters-v050-updated).
+The drunk system uses point-based progression. For detailed parameter explanations, see [Configuration: Drunk System Parameters](03_details#drunk-system-parameters-v050-updated).
 
 **Default Settings (v0.5.0):**
 - `PointsPerLevel = 2` - Points per drunk category
@@ -222,7 +222,7 @@ The drunk system uses point-based progression. For detailed parameter explanatio
 
 **Max Drunk NPCs (v0.5.0 New Feature):**
 - Limits total drunk NPCs for performance (8-128, default: 32)
-- See [Configuration Details](03_details.md#max-drunk-npcs-v050-new-feature) for system-specific recommendations
+- See [Configuration Details](03_details#max-drunk-npcs-v050-new-feature) for system-specific recommendations
 
 ### SobersUp Action
 **Triggers:**
@@ -238,6 +238,23 @@ The drunk system uses point-based progression. For detailed parameter explanatio
 - Stops drunk animations immediately
 - In-game notification: "is sobering up"
 - `EvaluatePackage()` call to refresh AI behavior
+
+### Exchange Items (v0.5.1)
+*Experimental feature allowing NPCs to trade items with the player.*
+
+**How it works:**
+- NPCs may initiate an item exchange request
+- Similar to the "Let me choose" alcohol dialog but with some differences:
+  - No auto-take option
+  - Direct menu opens for item selection
+  - No multi-choice dialog prompts
+- Opens the NPC's inventory for you to choose items to give/take
+- Works with the "Respond Directly to Actions" MCM option for LLM narration
+
+**Notes:**
+- Still experimental - simple implementation for now
+- No money exchange (yet!)
+- May be expanded in future versions
 
 ## Additional Actions
 
@@ -505,7 +522,7 @@ NPC: *stumbles drunkenly*
 - **Pre-loaded on Startup** - One-time 10-50ms initialization
 - **Manual Refresh** - Use MCM "Refresh Alcohol Cache" when adding alcohol mods
 
-Technical details: [Advanced Caching Infrastructure](04_techdoc.md#advanced-caching-infrastructure)
+Technical details: [Advanced Caching Infrastructure](04_techdoc#advanced-caching-infrastructure)
 
 ### JDB Storage System
 **Inventory Snapshot Performance:**
@@ -537,7 +554,7 @@ Technical details: [Advanced Caching Infrastructure](04_techdoc.md#advanced-cach
 - **Recommendation**: Keep disabled during normal gameplay
 
 ### Optimization Results
-See [Performance Benchmarks](05_reference.md#v050-performance-revolution) for detailed metrics.
+See [Performance Benchmarks](05_reference#v050-performance-revolution) for detailed metrics.
 
 ## Troubleshooting
 

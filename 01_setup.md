@@ -1,4 +1,4 @@
-# iActions - Setup & Installation (v0.5.0)
+# iActions - Setup & Installation (v0.5.1)
 
 ## Requirements
 
@@ -35,70 +35,20 @@ The mod uses a dummy spell (`iActions_DrunkSpell`) as a condition for OAR drunk 
    - In MO2, drag iActions below "Drunk or drugged animations OAR" in the left pane
 4. Enable `iActions.esp`
 
-### Upgrading from v0.4.0 or Earlier
+### Upgrading
 
-> ## ⚠️ **CRITICAL: Clean Migration Required**
-> v0.5.0 converts the mod from ESP to ESL format. This requires a **complete clean uninstall** of the old version before installing v0.5.0. Direct upgrades are **not supported** and will cause issues.
+> ## ⚠️ **Clean Install Required for v0.5.0+**
+> ESL conversion (v0.5.0) and PlayerInventoryAlias (v0.5.1) require fresh install on existing saves.
 
-**Migration Process:**
+**Universal upgrade steps (v0.4.0+):**
+1. MCM "Prepare for Uninstall" → Save → Quit → Disable mod → Load save → Save
+2. Install new version → Enable → Load save
+3. Use `setstage SKI_ConfigManagerInstance 1` if MCM doesn't appear
 
-1. **Prepare Old Version for Removal**
-   - Open MCM menu → "SkyrimNet iActions [Drunk+]" → "Configuration" page
-   - Click "Prepare for Uninstall" → Confirm with "Yes"
-   - Wait for confirmation: "Uninstall complete. Save your game, exit Skyrim completely, then disable the mod ESP in MO2."
-
-2. **Remove Old Version**
-   - **Save your game**
-   - **Exit Skyrim completely** (to desktop)
-   - Disable the old `SkyrimNet_iActions.esp` in your mod manager
-   - (Optional) Uninstall the old mod completely
-
-3. **Clean the Save**
-   - Start Skyrim, load your most recent save
-   - You will see warnings about missing scripts - **this is normal and expected** (see Post-Uninstall section)
-   - Save your game again
-   - Exit Skyrim completely
-
-4. **Install v0.5.0**
-   - Install the new iActions v0.5.0 with your mod manager
-   - Enable `iActions.esp`
-   - Ensure load order: Place AFTER OAR drunk animations mod
-
-5. **Initialize New Version**
-   - Start Skyrim, load your save
-   - **Note**: MCM menu may take a moment to register on first install
-   - **If MCM doesn't appear**: Open console (`~` key) and run:
-     ```
-     setstage SKI_ConfigManagerInstance 1
-     ```
-   - Configure settings as desired in the new MCM menu
-
-### Upgrading from v0.3.0 with Broken MCM
-
-**Symptom:** After upgrading to 0.4.0, MCM entry appears but pages are blank (or show old 0.3.0 labels).
-
-**Recommended Solution: Use 0.4.0's WebUI Uninstall First**
-
-1. **With 0.4.0 enabled**, access SkyrimNet's WebUI Game Data Explorer
-2. Click the **📜 Quests** button
-3. Find **"iActions MCM"** and click the **🔍 View Scripts** button
-4. Click the **"iActions_MCM"** entry to expand it
-5. Find **"WebUI_PrepareForUninstall"** and click the green **"Execute Function"** button
-6. Wait for notification: **"[iAct] Uninstall complete. Save your game, exit Skyrim, then disable the mod."**
-7. **Save your game** → **Exit Skyrim completely** → **Disable mod**
-8. **Start Skyrim**, load your last save
-9. (Optional) Open console (`~`) and run: `setstage SKI_ConfigManagerInstance 1`
-10. **Save your game** → **Exit Skyrim completely**
-11. Follow the v0.5.0 installation steps above
-
-**Alternative: Revert to 0.3.0 (Fallback Method)**
-
-If you prefer not to use WebUI:
-1. Disable 0.4.0 and re-enable 0.3.0
-2. Use MCM uninstall in 0.3.0
-3. Save, exit Skyrim, disable mod
-4. Load save, save again, exit Skyrim
-5. Follow the v0.5.0 installation steps above
+**Upgrading from v0.3.0?** (No MCM uninstall)
+1. Use SkyrimNet WebUI: Run `WebUI_PrepareForUninstall()` on `iActions_MCM` script
+2. Save → Quit → Disable mod → Load save → Save
+3. Install new version → Enable → Load save
 
 ---
 
@@ -115,7 +65,7 @@ This mod includes a **custom SkyrimNet prompt file** that automatically integrat
 - **How it works**: The LLM sees descriptions like "Lyne is plastered - heavily drunk, very unsteady" and "Lyne has no alcoholic beverages on hand" to naturally incorporate drinking behavior into dialogue
 - **Context-aware**: Only shows alcohol inventory status when it matters (when RequireAlcohol is enabled)
 
-For technical details about the prompt system and how it affects AI behavior, see the [User Guide](02_userdoc.md#enhanced-llm-integration-v050-improved).
+For technical details about the prompt system and how it affects AI behavior, see the [User Guide](02_userdoc#enhanced-llm-integration-v050-improved).
 
 ---
 
@@ -133,9 +83,19 @@ After installation, access the MCM menu:
 3. Review settings in both "Drunk Behavior" and "Configuration" pages
 4. Adjust settings to your preference (all changes apply immediately)
 
-### New Settings in v0.5.0
+### New Settings
 
-The following settings are new in v0.5.0:
+**v0.5.1:**
+- **Exchange Items Cooldown** (default: 20 seconds)
+  - Cooldown between NPC item exchange requests
+  - Prevents spamming of trade/gift requests
+
+- **Max Exchange Item Types Tracked** (default: 20, tested up to 50)
+  - Maximum unique item types to track during a single exchange session
+  - Conservative default for performance - can be increased but more items = longer processing
+  - Purpose: Prevents performance issues with very large inventory transfers
+
+**v0.5.0:**
 
 #### Configuration Page
 
@@ -151,7 +111,7 @@ The following settings are new in v0.5.0:
 
 #### Drunk Behavior Page
 
-- **Max Simultaneous Drunk NPCs** - Performance safety limit ([details](03_details.md#max-drunk-npcs-v050-new-feature))
+- **Max Simultaneous Drunk NPCs** - Performance safety limit ([details](03_details#max-drunk-npcs-v050-new-feature))
 
 ---
 
@@ -175,7 +135,7 @@ The following settings are new in v0.5.0:
 6. **Exit Skyrim completely** (to desktop)
 7. Disable `iActions.esp` in your mod manager
 
-See [What Gets Cleaned Up](01_setup.md#what-gets-cleaned-up-both-methods) below for complete cleanup details.
+See [What Gets Cleaned Up](01_setup#what-gets-cleaned-up-both-methods) below for complete cleanup details.
 
 ---
 
@@ -201,7 +161,7 @@ See [What Gets Cleaned Up](01_setup.md#what-gets-cleaned-up-both-methods) below 
 
 **DO NOT use the old WebUI method** (calling `PrepareForUninstall()` directly on DrunkSystem script). That method is incomplete and deprecated.
 
-See [What Gets Cleaned Up](01_setup.md#what-gets-cleaned-up-both-methods) below for complete cleanup details.
+See [What Gets Cleaned Up](01_setup#what-gets-cleaned-up-both-methods) below for complete cleanup details.
 
 ---
 
