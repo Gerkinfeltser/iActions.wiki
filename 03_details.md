@@ -320,6 +320,9 @@ For mod developers or advanced users who need to modify settings via Creation Ki
 ### Experimental SkyrimNet Actions
 - `aggressively_comply.yaml` - Pacify action (DISABLED by default)
 
+### Exchange SkyrimNet Actions (v0.5.1)
+- `exchange_items.yaml` - Item exchange/trading action
+
 For more details about SkyrimNet's action system and file format, see the [SkyrimNet documentation](https://goncalo22.github.io/SkyrimNet-GamePlugin/).
 
 ## FormList Configuration

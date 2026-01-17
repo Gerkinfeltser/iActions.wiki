@@ -1440,7 +1440,7 @@ EndFunction
 
 ---
 
-## File Structure (v0.5.0)
+## File Structure (v0.5.5)
 
 ```
 iActions/
@@ -1450,12 +1450,15 @@ iActions/
 │   ├── iActions_DrunkSystem.pex (Updated with caching)
 │   ├── iActions_Lib.pex
 │   ├── iActions_MCM.pex (New performance controls)
-│   └── iActions_PacifyMagicEffect.pex
+│   ├── iActions_PacifyMagicEffect.pex
+│   ├── iActions_PlayerInventoryTracker.pex (v0.5.1 - Exchange tracking)
+│   └── iActions_PlayAnimEffect.pex (v0.5.1 - Animation effects)
 ├── SKSE/Plugins/SkyrimNet/
 │   ├── config/
 │   │   └── actions/
 │   │       ├── aggressively_comply.yaml (still disabled by default)
 │   │       ├── drink_alcohol.yaml
+│   │       ├── exchange_items.yaml (v0.5.1 - Item trading)
 │   │       ├── have_arrows_extracted.yaml
 │   │       ├── sobers_up.yaml
 │   │       └── stumble_and_fall.yaml
