@@ -40,6 +40,47 @@ The mod uses a modular design with clear separation of concerns for maintainabil
 - **JContainers Integration** - Advanced caching and storage systems
 - **PO3_SKSEFunctions Integration** - Optimized inventory scanning
 
+### iActions_PlayerInventoryTracker.psc (v0.5.1)
+
+**Purpose:** Real-time inventory tracking via ReferenceAlias attached to PlayerRef for item exchange detection.
+
+**Key Features:**
+- Net accounting system tracks items added/removed during exchange window using signed integers (+gave, -received)
+- `OnItemAdded`/`OnItemRemoved` event handlers for bidirectional transfer tracking
+- 128-item array capacity with automatic takeback cancellation handling
+- Performance protection: configurable `MaxTransfersToTrack` limit prevents stack dumping
+
+**Public Functions:**
+- `StartTracking(Actor akNPC)` - Begin inventory monitoring, opens NPC container menu
+- `FinishTracking()` - End monitoring, process tracked transfers, cleanup filters
+- `BuildExchangeSummary() -> String` - Generate human-readable exchange summary for narration
+
+**Internal Functions:**
+- `AddItemNet(Form, Int, Bool)` - Unified net accounting (replaces dual-array system)
+- `GetLib() -> iActions_Lib` - Helper to get Lib script reference
+
+**Integration:** Called by `StartInventoryExchange()` in iActions_Lib.psc, which is invoked by `ExchangeItems_Execute()`.
+
+### iActions_PlayAnimEffect.psc (v0.5.1)
+
+**Purpose:** Generic ActiveMagicEffect script for playing drinking animations on NPCs.
+
+**Key Features:**
+- Furniture-aware animation selection (seated vs standing NPCs)
+- Combat/swimming/death guards prevent inappropriate animation playback
+- Uses `Debug.SendAnimationEvent()` for animation triggering
+
+**Animation Selection Logic:**
+- If NPC is seated: Uses `ChairDrinkingStart` animation (doesn't interrupt furniture use)
+- If NPC is standing: Interrupts with `IdleForceDefaultState`, then plays `IdleDrink`
+- Guards: Skips if NPC is in combat, swimming, or dead
+
+**Events:**
+- `OnEffectStart(Actor, Actor)` - Triggers appropriate drinking animation
+- `OnEffectFinish(Actor, Actor)` - Cleanup logging when effect ends
+
+**Usage:** Applied via drinking magic effect spell triggered by drink_alcohol action.
+
 ### Script Architecture Flow
 
 ```
