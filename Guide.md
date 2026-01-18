@@ -1,0 +1,173 @@
+# User Guide
+
+## Features Overview
+
+### Drunk System
+
+NPCs progress through 5 intoxication tiers:
+
+| Level | Description | Animations |
+|-------|-------------|------------|
+| **Buzzed** | Just started drinking | None |
+| **Tipsy** | Slight intoxication | None |
+| **Drunk** | Slurred speech, poor balance | OAR sway |
+| **Plastered** | Very unsteady | OAR stumble |
+| **Blackout** | Barely standing | OAR stumble + falls |
+
+**How it works:**
+- First drink → Buzzed (rank 0)
+- Each additional drink → +2 points
+- Every 5 minutes → -1 point (auto-sobering)
+- When points drop below 0 → NPC sobers completely
+
+### Alcohol Provisioning
+
+When an NPC wants to drink but has no alcohol:
+
+1. **"Yes, give them a drink"** — Give one drink from your inventory
+2. **"Yes (Always)"** — Give drink + enable auto-give for future requests
+3. **"Let me choose"** — Open container menu to select which drink
+4. **"No, sorry"** — Decline
+
+**What counts as alcohol:** Ale, wines, meads, Black-Briar varieties, Flin, Sujamma, Shein, Matze
+
+### Exchange Items
+
+NPCs can request to trade items with you:
+- Opens NPC inventory directly
+- System tracks what you give/take
+- Works with "Respond Directly to Actions" for AI narration
+
+### Additional Actions
+
+- **StumbleAndFall** — NPCs trip and fall (especially when drunk)
+- **HaveArrowsExtracted** — Remove embedded arrows/bolts from characters
+- **SobersUp** — NPC clears their head and returns to normal
+
+---
+
+## MCM Settings
+
+### Drunk Behavior Page
+
+| Setting | Default | Effect |
+|---------|---------|--------|
+| Require Alcohol in Inventory | ON | NPCs need alcohol items to drink |
+| Disable Requirement in Inns | OFF | Waive alcohol requirement in taverns |
+| Auto-Take Alcohol | OFF | Skip dialog, auto-give drinks |
+| Enable Auto-Sobering | ON | Gradual point decay over time |
+| Enable Drunk Level Cap | ON | Cap progression at Blackout |
+| Max Drunk NPCs | 32 | Performance limit (8-128) |
+| Points Per Level | 2 | Points per drunk tier |
+| Points Per Drink | 2 | Points gained per drink |
+| Points Per Decay | 1 | Points lost per poll cycle |
+| Poll Rate | 300s | Time between decay checks |
+
+### Configuration Page
+
+| Setting | Default | Effect |
+|---------|---------|--------|
+| Enable Drink Animations | ON | Play drinking/sobering animations |
+| Enable Debug Notifications | OFF | Show detailed system info |
+| Respond Directly to Actions | ON | AI narration for actions |
+| Enable Performance Logging | OFF | Log timing to Papyrus |
+| Drink Cooldown | 20s | Time between drinks per NPC |
+| Stumble Cooldown | 20s | Time between stumbles per NPC |
+| Exchange Cooldown | 20s | Time between exchange requests |
+| Max Exchange Items | 20 | Item types tracked per exchange |
+
+### Maintenance Functions
+
+- **List All Drunk NPCs** — Show currently drunk NPCs
+- **Clear All Drunk NPCs** — Emergency cleanup
+- **Scan & Fix Orphaned Drunks** — Fix stuck NPCs
+- **Refresh Alcohol Cache** — Rebuild after adding alcohol mods
+- **Prepare for Uninstall** — Safe cleanup before disabling
+- **Reset Core Settings** — Restore defaults
+
+---
+
+## Troubleshooting
+
+### Performance Issues
+
+**NPCs freeze for 3 seconds when drinking**
+- MCM → Configuration → Toggle "Enable Drink Animations" OFF
+- NPCs still get drunk, just without animation delays
+
+**Game lags with many drunk NPCs**
+- MCM → Drunk Behavior → Reduce "Max Drunk NPCs" to 8-16
+
+### Drunk System Issues
+
+**NPCs stuck at Buzzed with no animations**
+- This is intentional — animations start at Drunk level (3rd drink)
+- First drink = Buzzed, second = Tipsy, third = Drunk (animations begin)
+
+**New alcohol mod not detected**
+- MCM → Configuration → "Refresh Alcohol Cache"
+- Or restart game after modifying FormList
+
+### General Tips
+
+**Lower-end systems:**
+- Disable animations
+- Set max drunk NPCs to 8-16
+- Enable Auto-Take Alcohol to bypass menus
+
+**High-end systems:**
+- All features enabled
+- Can increase max drunk NPCs to 64-128
+
+---
+
+## Changelog
+
+### v0.5.5
+- Documentation refresh for v0.5.1 features
+- Technical docs for new scripts
+- Minor internal improvements
+- Save-compatible with v0.5.1
+
+### v0.5.1
+- **Exchange Items** — NPCs can trade items
+- New MCM settings for exchange limits/cooldown
+- Clean install required from v0.5.0
+
+### v0.5.0
+- **5-Tier Drunk System** — Buzzed → Tipsy → Drunk → Plastered → Blackout
+- **ESL Conversion** — Better load order management
+- **99% Faster** — JDB storage, O(1) alcohol lookups, PO3 integration
+- **New MCM Controls** — Max drunk NPCs, animation toggle, performance logging
+- **Rebranded** — Clarified non-official SkyrimNet status
+- Clean install required from v0.4.x
+
+### v0.4.0
+- Smart polling (zero overhead when no drunk NPCs)
+- Location-based alcohol (waive requirement in inns)
+- 4-option alcohol dialog
+- Drunk cap system
+- Increased cooldowns to 20s
+- MCM reorganized to 2 pages
+
+### v0.3.0
+- MCM integration
+- Force push keybind
+- Auto-sobering toggle
+- Debug system
+
+### v0.2.0
+- Require alcohol system
+- Automatic decay
+- Arrow extraction action
+- Stumble action
+
+### v0.1.0
+- Initial release
+- Basic drunk/sober actions
+- OAR integration
+- Prompt injection
+
+---
+
+For installation help, see **[Setup](Setup)**.
