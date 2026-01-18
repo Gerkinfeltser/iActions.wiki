@@ -1,0 +1,112 @@
+# Setup & Installation
+
+## Requirements
+
+### Core
+- **Skyrim SE/AE** (1.6.1170+ tested)
+- **[SkyrimNet](https://www.nexusmods.com/skyrimspecialedition/mods/112587)** and its requirements
+- **[JContainers SE](https://www.nexusmods.com/skyrimspecialedition/mods/16495)** — Required for caching and storage
+- **[PO3 Papyrus Extender](https://www.nexusmods.com/skyrimspecialedition/mods/22854)** — Required for inventory optimization
+
+### Animations
+- **[Open Animation Replacer (OAR)](https://www.nexusmods.com/skyrimspecialedition/mods/92109)**
+- **[Drunk Animations OAR](https://www.nexusmods.com/skyrimspecialedition/mods/62191)** — Main file required, "classic movement" optional
+
+> Without OAR and drunk animations, NPCs will enter drunk states but won't display animations.
+
+---
+
+## Installation
+
+### Fresh Install
+
+1. Install all requirements listed above
+2. Install iActions with your mod manager
+3. **Load Order**: Place `iActions.esp` **AFTER** the OAR drunk animation mod
+   - In MO2: drag iActions below "Drunk or drugged animations OAR" in left pane
+4. Enable `iActions.esp`
+5. Launch game, configure in MCM
+
+### First Launch
+
+The MCM menu may take a few seconds to appear. If it doesn't show:
+```
+setstage SKI_ConfigManagerInstance 1
+```
+
+---
+
+## Upgrading
+
+> **v0.5.0+ requires clean install** due to ESL conversion and PlayerInventoryAlias changes.
+
+### From v0.4.0 or later
+
+1. Open MCM → Configuration → "Prepare for Uninstall" → Confirm
+2. Save game, exit to desktop
+3. Disable old mod in mod manager
+4. Load save, save again, exit
+5. Install new version, enable mod
+6. Load save — MCM should register automatically
+
+### From v0.3.0 (No MCM uninstall)
+
+1. Use SkyrimNet WebUI: Run `WebUI_PrepareForUninstall()` on `iActions_MCM` script
+2. Save, exit, disable mod, load, save
+3. Install new version, enable, load
+
+---
+
+## Uninstalling
+
+> **Always run cleanup before disabling** — NPCs may get stuck in drunk animations otherwise.
+
+### MCM Method (Recommended)
+
+1. MCM → Configuration → "Prepare for Uninstall" → Confirm
+2. Wait for notification, save game
+3. Exit Skyrim completely
+4. Disable `iActions.esp` in mod manager
+
+### WebUI Method (Alternative)
+
+Use if MCM is broken or inaccessible:
+
+1. SkyrimNet WebUI → Game Data Explorer → Quests
+2. Find "iActions MCM" → View Scripts → "iActions_MCM"
+3. Execute `WebUI_PrepareForUninstall`
+4. Save, exit, disable mod
+
+### What Gets Cleaned Up
+
+- All drunk NPCs sobered
+- All inventory snapshots cleared
+- All StorageUtil tracking removed
+- All hotkeys unregistered
+- All quests stopped
+
+---
+
+## Post-Uninstall Warnings
+
+After uninstalling, you'll see warnings like:
+```
+Cannot open store for class "iActions_DrunkSystem", missing file?
+```
+
+**These are normal and harmless.** They appear with every script-based mod after uninstall. The warnings:
+- Don't cause crashes or save corruption
+- Will appear on every load (permanent in save file)
+- Indicate the uninstall worked correctly
+
+---
+
+## Load Order
+
+**Simple rule:** Load iActions **after** any OAR drunk animation mods.
+
+This ensures the included OAR config override applies correctly to enable faction-based animation conditions.
+
+---
+
+For features and settings, see the **[Guide](Guide)**.
