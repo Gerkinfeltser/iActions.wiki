@@ -1,20 +1,22 @@
 # User Guide
 
+![Greybeards, red cups](images/greybeards.jpg)
+
 ## Features Overview
 
 ### Drunk System
 
 NPCs progress through 5 intoxication tiers:
 
-| Level | Description | Animations |
-|-------|-------------|------------|
-| **Buzzed** | Just started drinking | None |
-| **Tipsy** | Slight intoxication | None |
-| **Drunk** | Slurred speech, poor balance | OAR sway |
-| **Plastered** | Very unsteady | OAR stumble |
-| **Blackout** | Barely standing | OAR stumble + falls |
+| Level | Description | Behavior |
+|-------|-------------|----------|
+| **Buzzed** | Just started drinking | Normal animations |
+| **Tipsy** | Slight intoxication | Normal animations |
+| **Drunk** | Slurred speech, poor balance | Drunk animations (OAR) |
+| **Plastered** | Very unsteady | Drunk animations + may stumble |
+| **Blackout** | Barely standing | Drunk animations + frequent stumbles |
 
-**How it works:**
+**How it works** (defaults, configurable in MCM):
 - First drink → Buzzed (rank 0)
 - Each additional drink → +2 points
 - Every 5 minutes → -1 point (auto-sobering)
@@ -29,7 +31,14 @@ When an NPC wants to drink but has no alcohol:
 3. **"Let me choose"** — Open container menu to select which drink
 4. **"No, sorry"** — Decline
 
-**What counts as alcohol:** Ale, wines, meads, Black-Briar varieties, Flin, Sujamma, Shein, Matze
+**What counts as alcohol:**
+
+The FormList `iActions_AlcoholList` defines recognized drinks:
+
+| Source | Items |
+|--------|-------|
+| Skyrim.esm | Ale, Alto Wine, Wine, Nord Mead, Black-Briar Mead, Black-Briar Reserve, Honningbrew Mead, Dragon's Breath Mead, Spiced Wine |
+| Dragonborn.esm | Flin, Sujamma, Shein, Matze |
 
 ### Exchange Items
 
@@ -81,7 +90,6 @@ NPCs can request to trade items with you:
 - **List All Drunk NPCs** — Show currently drunk NPCs
 - **Clear All Drunk NPCs** — Emergency cleanup
 - **Scan & Fix Orphaned Drunks** — Fix stuck NPCs
-- **Refresh Alcohol Cache** — Rebuild after adding alcohol mods
 - **Prepare for Uninstall** — Safe cleanup before disabling
 - **Reset Core Settings** — Restore defaults
 
@@ -91,10 +99,6 @@ NPCs can request to trade items with you:
 
 ### Performance Issues
 
-**NPCs freeze for 3 seconds when drinking**
-- MCM → Configuration → Toggle "Enable Drink Animations" OFF
-- NPCs still get drunk, just without animation delays
-
 **Game lags with many drunk NPCs**
 - MCM → Drunk Behavior → Reduce "Max Drunk NPCs" to 8-16
 
@@ -103,10 +107,6 @@ NPCs can request to trade items with you:
 **NPCs stuck at Buzzed with no animations**
 - This is intentional — animations start at Drunk level (3rd drink)
 - First drink = Buzzed, second = Tipsy, third = Drunk (animations begin)
-
-**New alcohol mod not detected**
-- MCM → Configuration → "Refresh Alcohol Cache"
-- Or restart game after modifying FormList
 
 ### General Tips
 
@@ -118,6 +118,8 @@ NPCs can request to trade items with you:
 **High-end systems:**
 - All features enabled
 - Can increase max drunk NPCs to 64-128
+
+**Found a bug?** [Report issues on GitHub](https://github.com/Gerkinfeltser/SkyrimNet_iActions_dev/issues)
 
 ---
 
