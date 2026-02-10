@@ -47,6 +47,18 @@ NPCs can request to trade items with you:
 - System tracks what you give/take
 - Works with "Respond Directly to Actions" for AI narration
 
+### Sleep Sobering (v0.5.7)
+
+Drunk NPCs gradually sober up while you sleep:
+
+- **How it works**: When you sleep in a bed, all drunk NPCs lose points based on hours slept
+- **PointsPerSleepHour MCM Setting**: Controls the sobering rate (0-100, default: 4)
+  - Example: 8 hours sleep × 4 points/hour = 32 points lost (~4 drunk tiers)
+  - Set to 0 to disable sleep sobering entirely
+- **Save-compatible**: Works with existing drunk NPCs from v0.5.5 saves
+
+**Use case**: After a night of heavy drinking at the Bannered Mare, sleep for 8 hours and wake up to find everyone has sobered up significantly.
+
 ### Additional Actions
 
 - **StumbleAndFall** — NPCs trip and fall (especially when drunk)
@@ -71,6 +83,7 @@ NPCs can request to trade items with you:
 | Points Per Drink | 2 | Points gained per drink |
 | Points Per Decay | 1 | Points lost per poll cycle |
 | Poll Rate | 300s | Time between decay checks |
+| **PointsPerSleepHour** | **4** | **Points lost per hour of sleep (0-100, 0=disabled)** |
 
 ### Configuration Page
 
@@ -124,6 +137,11 @@ NPCs can request to trade items with you:
 ---
 
 ## Changelog
+
+### v0.5.7
+- **Sleep Sobering** — Drunk NPCs sober up while you sleep
+- **PointsPerSleepHour MCM Setting** — Configure sleep sobering rate (0-100, default: 4)
+- Save-compatible with v0.5.5
 
 ### v0.5.5
 - Documentation refresh for v0.5.1 features

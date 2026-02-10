@@ -109,4 +109,12 @@ This ensures the included OAR config override applies correctly to enable factio
 
 ---
 
-For features and settings, see the **[Guide](Guide)**.
+## MCM Settings Reference
+
+### v0.5.7 New Setting
+
+| Setting | Range | Default | Description |
+|---------|-------|---------|-------------|
+| **PointsPerSleepHour** | 0-100 | 4 | Controls how many drunk points NPCs lose per hour of sleep. Set to 0 to disable sleep sobering. Example: 8 hours sleep × 4 points/hour = 32 points lost. |
+
+For all other MCM settings, see the **[Guide](Guide)**.
