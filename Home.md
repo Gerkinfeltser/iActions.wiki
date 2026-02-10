@@ -1,12 +1,19 @@
 # iActions [Drunk+] for SkyrimNet
 
-**Version 0.5.5** — NPCs drink, get drunk, sober up, and trade items via SkyrimNet
+**Version 0.5.7** — NPCs drink, get drunk, sober up, and trade items via SkyrimNet
+
+## What's New in v0.5.7
+
+- **Sleep Sobering** — Drunk NPCs now gradually sober up while you sleep
+- **PointsPerSleepHour MCM Setting** — Configure how many drunk points NPCs lose per hour of sleep (0-100, default: 4)
+- Save-compatible with v0.5.5
 
 ## Features
 
 - **5-Tier Drunk System** — Buzzed → Tipsy → Drunk → Plastered → Blackout
 - **AI-Driven Drinking** — NPCs request alcohol, consume it, exhibit drunk behavior
 - **Automatic Sobering** — Gradual decay over time, fully configurable
+- **Sleep Sobering** — NPCs sober up while you sleep (configurable rate)
 - **Item Exchange** — NPCs can request to trade items with you
 - **OAR Animations** — Drunk sway, stumbling, drinking idles
 - **Performance Optimized** — 99% faster than legacy versions
