@@ -7,6 +7,7 @@
 - **[SkyrimNet](https://www.nexusmods.com/skyrimspecialedition/mods/112587)** and its requirements
 - **[JContainers SE](https://www.nexusmods.com/skyrimspecialedition/mods/16495)** — Required for caching and storage
 - **[PO3 Papyrus Extender](https://www.nexusmods.com/skyrimspecialedition/mods/22854)** — Required for inventory optimization
+- **[Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578)** — Required for dynamic NPC-name dialogs
 
 ### Animations
 - **[Open Animation Replacer (OAR)](https://www.nexusmods.com/skyrimspecialedition/mods/92109)**
@@ -54,6 +55,11 @@ setstage SKI_ConfigManagerInstance 1
 1. Use SkyrimNet WebUI: Run `WebUI_PrepareForUninstall()` on `iActions_MCM` script
 2. Save, exit, disable mod, load, save
 3. Install new version, enable, load
+
+### From v0.5.7 to v0.6.x (Safe update)
+
+1. Install [Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578) if not already installed
+2. Update iActions normally — save compatible, no migration needed
 
 ---
 
@@ -110,6 +116,15 @@ This ensures the included OAR config override applies correctly to enable factio
 ---
 
 ## MCM Settings Reference
+
+### v0.6.0 New Settings
+
+| Setting | Range | Default | Description |
+|---------|-------|---------|-------------|
+| **Auto-Give Food** | On/Off | Off | Automatically give food without dialog |
+| **Auto-Give Max Food Items** | 1-20 | 5 | Max items per food transfer |
+| **Food Preference Order** | 4 options | Large > Medium > Small | Which food tier to give first |
+| **Receive Food Cooldown** | 1-300s | 20s | Seconds between food requests |
 
 ### v0.5.7 New Setting
 

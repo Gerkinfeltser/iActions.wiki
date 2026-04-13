@@ -24,12 +24,16 @@ NPCs progress through 5 intoxication tiers:
 
 ### Alcohol Provisioning
 
-When an NPC wants to drink but has no alcohol:
+When an NPC wants to drink but has no alcohol, a dynamic dialog appears showing the NPC's name:
 
-1. **"Yes, give them a drink"** — Give one drink from your inventory
-2. **"Yes (Always)"** — Give drink + enable auto-give for future requests
-3. **"Let me choose"** — Open container menu to select which drink
-4. **"No, sorry"** — Decline
+> **"Lydia is asking for a drink..."**
+
+1. **"Auto Give"** — Give one drink from your inventory
+2. **"Always Auto Give"** — Give drink + enable auto-give for future requests
+3. **"Give (Choose)"** — Open container menu to select which drink
+4. **"Nope"** — Decline
+
+Dialog uses `SkyMessage.Show()` (Papyrus MessageBox) to display the actual NPC name dynamically.
 
 **What counts as alcohol:**
 
@@ -58,6 +62,31 @@ Drunk NPCs gradually sober up while you sleep:
 - **Save-compatible**: Works with existing drunk NPCs from v0.5.5 saves
 
 **Use case**: After a night of heavy drinking at the Bannered Mare, sleep for 8 hours and wake up to find everyone has sobered up significantly.
+
+### Receive Food (v0.6.0)
+
+Followers can request food from the player via dynamic dialog. Designed for survival mode playthroughs where followers otherwise ignore hunger entirely. Restricted to followers only (via action eligibility rules).
+
+> **Note:** Currently tuned for CC Survival Mode. Support for other survival mods may come if there's demand.
+
+**How it works** (enable/disable in MCM or set `enabled` in `receive_food.yaml`):
+
+When a follower asks for food:
+
+1. **"Auto Give"** — Give the best available food item automatically
+2. **"Always Auto Give"** — Give food + enable auto-give for future requests
+3. **"Give (Choose)"** — Open container menu to pick which food
+4. **"Nope"** — Decline
+
+**Food detection** uses `Update.esm` hunger restoration magic effects — the game's own data perfectly separates food from alcohol:
+
+| Effect | What it matches |
+|--------|----------------|
+| `Survival_FoodRestoreHungerSmall` | Small food (apple, sweetroll, raw meat) |
+| `Survival_FoodRestoreHungerMedium` | Medium food (stews, soups) |
+| `Survival_FoodRestoreHungerLarge` | Large food (cooked beef, cooked venison) |
+
+This works without CC Survival Mode installed — `Update.esm` ships with all Skyrim SE/AE.
 
 ### Additional Actions
 
@@ -97,6 +126,10 @@ Drunk NPCs gradually sober up while you sleep:
 | Stumble Cooldown | 20s | Time between stumbles per NPC |
 | Exchange Cooldown | 20s | Time between exchange requests |
 | Max Exchange Items | 20 | Item types tracked per exchange |
+| **Auto-Give Food** | **Off** | **Automatically give food without dialog** |
+| **Auto-Give Max Food Items** | **5** | **Max items per food transfer (1-20)** |
+| **Food Preference Order** | **L > M > S** | **Which food tier to give first** |
+| **Receive Food Cooldown** | **20s** | **Seconds between food requests (1-300s)** |
 
 ### Maintenance Functions
 
@@ -137,6 +170,14 @@ Drunk NPCs gradually sober up while you sleep:
 ---
 
 ## Changelog
+
+### v0.6.0
+- **Receive Food Action** — Followers request food via dynamic dialog
+- **Food Tier Priority** — Configurable Large/Medium/Small preference ordering
+- **Papyrus MessageBox** — New dependency for dynamic NPC-name dialogs
+- **Drink Dialog Migration** — Alcohol dialog now uses SkyMessage.Show() with NPC names
+- New MCM settings: Auto-Give Food, Max Food Items, Food Preference Order, Receive Food Cooldown
+- Save-compatible with v0.5.7
 
 ### v0.5.7
 - **Sleep Sobering** — Drunk NPCs sober up while you sleep
