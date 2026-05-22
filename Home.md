@@ -1,14 +1,14 @@
 # iActions [Drunk+] for SkyrimNet
 
-**Version 0.6.0** — NPCs drink, get drunk, sober up, request food, and trade items via SkyrimNet
+**Version 0.6.5** — NPCs drink, get drunk, sober up, request food, and trade items via SkyrimNet
 
-## What's New in v0.6.0
+## What's New in v0.6.5
 
-- **Receive Food Action** — Followers request food via dynamic dialog with auto-give support
-- **Food Tier Priority** — Configurable preference for Large/Medium/Small food items (uses `Update.esm` hunger effects)
-- **Papyrus MessageBox** — Dynamic NPC-name dialogs (new dependency)
-- **Drink Dialog Migration** — Alcohol choice dialog now shows actual NPC names
-- Save-compatible with v0.5.7
+- **Expanded Alcohol Detection** — 26 vanilla drinks recognized (was 15), including potion-class drinks like Cyrodilic Brandy and Argonian Ale
+- **Custom Drinks Config** — Add mod-added alcohol via JSON config without ESP edits
+- **Improved Accuracy** — FormID-based detection replaces fragile string-matching
+- **Exchange Cleanup** — No more pointless narration when nothing is exchanged
+- Save-compatible with v0.6.0
 
 ## Features
 

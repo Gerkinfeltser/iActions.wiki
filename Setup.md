@@ -61,6 +61,11 @@ setstage SKI_ConfigManagerInstance 1
 1. Install [Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578) if not already installed
 2. Update iActions normally — save compatible, no migration needed
 
+### From v0.6.0 to v0.6.5 (Safe update)
+
+1. Update iActions normally — save compatible, no migration needed
+2. Optional: edit `SKSE/Plugins/iActions/extra_alcohol.json` to add mod-specific drinks
+
 ---
 
 ## Uninstalling

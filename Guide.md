@@ -41,8 +41,50 @@ The FormList `iActions_AlcoholList` defines recognized drinks:
 
 | Source | Items |
 |--------|-------|
-| Skyrim.esm | Ale, Alto Wine, Wine, Nord Mead, Black-Briar Mead, Black-Briar Reserve, Honningbrew Mead, Dragon's Breath Mead, Spiced Wine |
-| Dragonborn.esm | Flin, Sujamma, Shein, Matze |
+| Skyrim.esm | Ale, Alto Wine, Wine, Nord Mead, Black-Briar Mead, Black-Briar Reserve, Honningbrew Mead, Dragon's Breath Mead, Spiced Wine, Argonian Ale, Balmora Blue, Cliff Racer, Cyrodilic Brandy, Stros M'Kai Rum, Velvet LeChance, White-Gold Tower, Colovian Brandy |
+| HearthFires.esm | Argonian Bloodwine, Surilie Brothers Wine |
+| Dragonborn.esm | Flin, Sujamma, Shein, Mazte, Ashfire Mead |
+
+**Adding custom drinks** — see [Custom Drinks](#custom-drinks) below.
+
+### Custom Drinks
+
+You can add mod-added alcoholic beverages (CC content, mod-added drinks) without editing the ESP. Create or edit:
+
+**File**: `SKSE/Plugins/iActions/extra_alcohol.json`
+
+```json
+{
+  "extra_alcohol": [
+    { "plugin": "ccKRTSSE001_AgedFlin.esl", "formID": "0x000C2D", "name": "Aged Flin" },
+    { "plugin": "Skyrim.esm", "formID": "0x57A7A", "name": "Double-Distilled Skooma" }
+  ]
+}
+```
+
+#### Field Reference
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| `plugin` | Yes | Plugin filename (e.g. `Skyrim.esm`, `ccBGSSSE025-Beer.esm`) |
+| `formID` | Yes | Hex FormID with `0x` prefix, without load order index |
+| `name` | No | Display name for debug logs only |
+
+#### How to Find FormIDs
+
+1. Open **SSEEdit** (or xEdit)
+2. Load your load order
+3. Find the drink item under its plugin
+4. Copy the FormID (the hex value before the item name)
+5. **Remove the first two digits** (load order index) — keep only the last 6 hex characters
+6. Add `0x` prefix — e.g. `xx000C2D` becomes `0x000C2D`
+
+#### Notes
+
+- The 26 vanilla drinks are already included — no need to add those
+- Changes require a **game restart** to take effect
+- If a plugin isn't installed, the entry is safely ignored
+- Skooma is **not** included by default (it's a drug, not a casual drink) — add it yourself if you want NPCs to drink it
 
 ### Exchange Items
 
@@ -170,6 +212,14 @@ This works without CC Survival Mode installed — `Update.esm` ships with all Sk
 ---
 
 ## Changelog
+
+### v0.6.5
+- **Expanded Alcohol Detection** — 26 vanilla drinks now recognized (was 15), including Argonian Ale, Balmora Blue, Cliff Racer, Cyrodilic Brandy, and more
+- **Custom Drinks Config** — Add mod-added alcohol via `SKSE/Plugins/iActions/extra_alcohol.json` without ESP edits
+- **SKSE Decorator** — New `iActions.dll` provides accurate FormID-based alcohol detection in prompts
+- **Improved Prompt Accuracy** — Replaced fragile string-matching with proper FormID lookup (fixes "Matze" typo, missed drinks)
+- **Exchange Cleanup** — Empty exchanges no longer trigger pointless AI narration
+- Save-compatible with v0.6.0
 
 ### v0.6.0
 - **Receive Food Action** — Followers request food via dynamic dialog
