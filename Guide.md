@@ -86,6 +86,25 @@ You can add mod-added alcoholic beverages (CC content, mod-added drinks) without
 - If a plugin isn't installed, the entry is safely ignored
 - Skooma is **not** included by default (it's a drug, not a casual drink) — add it yourself if you want NPCs to drink it
 
+### Specific Drink Selection
+
+You can tell an NPC to drink a specific alcohol by name. For example:
+
+> *"Have a Nord Mead"*
+> *"Drink the Alto Wine"*
+> *"Try some Sujamma"*
+
+The system searches the player's inventory first, then the NPC's inventory, for a drink matching that name (case-insensitive substring match). If found, that specific drink is used. If not found, the NPC falls back to normal alcohol flow.
+
+**How it works:**
+1. LLM passes the drink name as a `drinkName` parameter in the action
+2. System searches player inventory for a matching alcohol item
+3. If found in player inventory: follows the normal dialog flow (auto-give or dialog choice)
+4. If not found in player inventory: checks NPC inventory
+5. If not found anywhere: falls back to generic alcohol flow
+
+No MCM setting needed — works automatically when the LLM specifies a drink name.
+
 ### Exchange Items
 
 NPCs can request to trade items with you:
@@ -219,6 +238,7 @@ This works without CC Survival Mode installed — `Update.esm` ships with all Sk
 - **SKSE Decorator** — New `iActions.dll` provides accurate FormID-based alcohol detection in prompts
 - **Improved Prompt Accuracy** — Replaced fragile string-matching with proper FormID lookup (fixes "Matze" typo, missed drinks)
 - **Exchange Cleanup** — Empty exchanges no longer trigger pointless AI narration
+- **Specific Drink Selection** — NPCs can request specific drinks by name (e.g. "Have a Nord Mead")
 - Save-compatible with v0.6.0
 
 ### v0.6.0

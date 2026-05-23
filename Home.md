@@ -7,13 +7,14 @@
 - **Expanded Alcohol Detection** — 26 vanilla drinks recognized (was 15), including potion-class drinks like Cyrodilic Brandy and Argonian Ale
 - **Custom Drinks Config** — Add mod-added alcohol via JSON config without ESP edits
 - **Improved Accuracy** — FormID-based detection replaces fragile string-matching
+- **Specific Drink Selection** — Tell NPCs "Have a Nord Mead" and they'll look for that exact drink
 - **Exchange Cleanup** — No more pointless narration when nothing is exchanged
 - Save-compatible with v0.6.0
 
 ## Features
 
 - **5-Tier Drunk System** — Buzzed → Tipsy → Drunk → Plastered → Blackout
-- **AI-Driven Drinking** — NPCs request alcohol, consume it, exhibit drunk behavior
+- **AI-Driven Drinking** — NPCs request alcohol, consume it, exhibit drunk behavior. Ask for specific drinks by name!
 - **Automatic Sobering** — Gradual decay over time, fully configurable
 - **Sleep Sobering** — NPCs sober up while you sleep (configurable rate)
 - **Receive Food** — Followers request food via dynamic dialog (survival-friendly)
