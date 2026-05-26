@@ -235,7 +235,9 @@ This works without CC Survival Mode installed — `Update.esm` ships with all Sk
 ### v0.6.5
 - **Expanded Alcohol Detection** — 26 vanilla drinks now recognized (was 15), including Argonian Ale, Balmora Blue, Cliff Racer, Cyrodilic Brandy, and more
 - **Custom Drinks Config** — Add mod-added alcohol via `SKSE/Plugins/iActions/extra_alcohol.json` without ESP edits
-- **SKSE Decorator** — New `iActions.dll` provides accurate FormID-based alcohol detection in prompts
+- **SKSE Decorator** — New `iActions_get_npc_alcohol` decorator provides instant NPC alcohol inventory check
+- **Smart Spawning** — Free-drinks mode spawns the specific drink requested instead of random
+- **Prompt Simplification** — Removed expensive inventory scanning from drunk prompt (now handled by action description)
 - **Improved Prompt Accuracy** — Replaced fragile string-matching with proper FormID lookup (fixes "Matze" typo, missed drinks)
 - **Exchange Cleanup** — Empty exchanges no longer trigger pointless AI narration
 - **Specific Drink Selection** — NPCs can request specific drinks by name (e.g. "Have a Nord Mead")

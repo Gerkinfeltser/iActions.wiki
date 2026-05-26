@@ -8,6 +8,9 @@
 - **Custom Drinks Config** — Add mod-added alcohol via JSON config without ESP edits
 - **Improved Accuracy** — FormID-based detection replaces fragile string-matching
 - **Specific Drink Selection** — Tell NPCs "Have a Nord Mead" and they'll look for that exact drink
+- **Smart Alcohol Inventory** — New SKSE decorator checks NPC's actual alcohol stock in a single call
+- **Prompt Cleanup** — Removed expensive inventory scanning from the drunk prompt
+- **Smart Spawning** — Free-drinks mode spawns the specific drink the LLM requested (not random)
 - **Exchange Cleanup** — No more pointless narration when nothing is exchanged
 - Save-compatible with v0.6.0
 
