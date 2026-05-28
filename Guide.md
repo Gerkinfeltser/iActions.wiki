@@ -72,12 +72,19 @@ You can add mod-added alcoholic beverages (CC content, mod-added drinks) without
 
 #### How to Find FormIDs
 
+**Method A — SSEEdit (manual):**
 1. Open **SSEEdit** (or xEdit)
 2. Load your load order
 3. Find the drink item under its plugin
 4. Copy the FormID (the hex value before the item name)
 5. **Remove the first two digits** (load order index) — keep only the last 6 hex characters
 6. Add `0x` prefix — e.g. `xx000C2D` becomes `0x000C2D`
+
+**Method B — SkyrimNet web agent (automatic):**
+1. With the game running, open the SkyrimNet Web Dashboard
+2. Go to the **Agents** area
+3. Select the **iActions Extra Alcohol Helper** agent — it's pre-installed, ready to use
+4. It searches the game database, finds mod-added drinks, and outputs the completed JSON — no SSEEdit needed
 
 #### Notes
 

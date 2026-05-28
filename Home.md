@@ -9,6 +9,7 @@
 - **Improved Accuracy** — FormID-based detection replaces fragile string-matching
 - **Specific Drink Selection** — Tell NPCs "Have a Nord Mead" and they'll look for that exact drink
 - **Smart Alcohol Inventory** — New SKSE decorator checks NPC's actual alcohol stock in a single call
+- **Helper Agent** — Dedicated SkyrimNet web agent (`iActions Extra Alcohol Helper`) auto-discovers mod-added drinks and generates config — ready to use in the Agents area
 - **Prompt Cleanup** — Removed expensive inventory scanning from the drunk prompt
 - **Smart Spawning** — Free-drinks mode spawns the specific drink the LLM requested (not random)
 - **Exchange Cleanup** — No more pointless narration when nothing is exchanged
