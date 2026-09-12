@@ -158,9 +158,9 @@ This works without CC Survival Mode installed — `Update.esm` ships with all Sk
 
 ### Additional Actions
 
-- **StumbleAndFall** — NPCs trip and fall (especially when drunk)
-- **HaveArrowsExtracted** — Remove embedded arrows/bolts from characters
-- **SobersUp** — NPC clears their head and returns to normal
+- **stumble_and_fall** — NPCs trip and fall (especially when drunk)
+- **have_arrows_extracted** — Remove embedded arrows/bolts from characters
+- **sobers_up** — NPC clears their head and returns to normal
 
 ---
 
@@ -238,6 +238,15 @@ This works without CC Survival Mode installed — `Update.esm` ships with all Sk
 ---
 
 ## Changelog
+
+### v0.6.6
+- **SkyrimNet requirement** — **SkyrimNet Beta 25 or newer is REQUIRED; earlier versions are not supported**
+- **External content bundle** — Actions and prompts now ship under `phospheneoverdrive.iactions`
+- **Canonical action names** — All seven SkyrimNet action identifiers now use snake_case
+- **Action categories** — Drink/food actions are grouped under `food_and_drink`; arrow extraction/sobering actions are grouped under `health_and_recovery`
+- **Merchant guardrail** — `exchange_items` is explicitly limited to personal item handoffs and excluded from merchant transactions
+- **Wake-up event ownership** — The wake-up event is no longer included in iActions and is distributed by a separate plugin
+- **Safe v0.6.5 upgrade** — Save-compatible normal update; no clean install or uninstall preparation required
 
 ### v0.6.5
 - **Expanded Alcohol Detection** — 26 vanilla drinks now recognized (was 15), including Argonian Ale, Balmora Blue, Cliff Racer, Cyrodilic Brandy, and more

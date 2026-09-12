@@ -4,7 +4,7 @@
 
 ### Core
 - **Skyrim SE/AE** (1.6.1170+ tested)
-- **[SkyrimNet](https://www.nexusmods.com/skyrimspecialedition/mods/112587)** and its requirements
+- **[SkyrimNet Beta 25 or newer](https://www.nexusmods.com/skyrimspecialedition/mods/112587)** and its requirements — **REQUIRED; earlier SkyrimNet versions are not supported**
 - **[JContainers SE](https://www.nexusmods.com/skyrimspecialedition/mods/16495)** — Required for caching and storage
 - **[PO3 Papyrus Extender](https://www.nexusmods.com/skyrimspecialedition/mods/22854)** — Required for inventory optimization
 - **[Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578)** — Required for dynamic NPC-name dialogs
@@ -39,9 +39,19 @@ setstage SKI_ConfigManagerInstance 1
 
 ## Upgrading
 
-> **v0.5.0+ requires clean install** due to ESL conversion and PlayerInventoryAlias changes.
+> **SkyrimNet Beta 25 or newer is required for iActions v0.6.6.** Install or update SkyrimNet before launching the game.
+>
+> **Upgrading from iActions v0.6.5 does not require a clean install.** The save is compatible, but the external bundle now uses plugin id `phospheneoverdrive.iactions` and snake_case action names. Review plugin enablement, priority, Hub association, and overlay relationships after upgrading; reapply settings stored under the old action names. The wake-up event is now distributed by a separate plugin.
 
-### From v0.4.0 or later
+### From v0.6.5 to v0.6.6 (Safe update)
+
+1. Install or update to **SkyrimNet Beta 25 or newer**
+2. Update iActions normally — **no clean install or uninstall preparation is required**
+3. Review SkyrimNet plugin settings affected by the bundle and action-name migration described above
+
+### From v0.4.x (Clean migration required)
+
+The v0.5.0 ESL conversion requires a clean migration from v0.4.x:
 
 1. Open MCM → Configuration → "Prepare for Uninstall" → Confirm
 2. Save game, exit to desktop
