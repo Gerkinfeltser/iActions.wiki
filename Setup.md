@@ -13,9 +13,19 @@
 
 Intended runtime targets: **1.5.97.0, 1.6.640.0, 1.6.1170.0, 1.7.99.0 and 1.7.104.0**. The candidate uses a pinned MinLL/CommonLibVR source build with SE/AE support and the audited non-VR virtual-layout correction. VR and other patches are not claimed.
 
-Each runtime needs its matching SKSE and Address Library plus compatible SkyrimNet and the full iActions requirements above. Candidate in-game checks remain unexecuted; a successful native build does not establish compatibility. Keep the released 0.6.6 instructions below as historical upgrade guidance, and use a separate test profile with rollback saves for candidate testing.
+Each runtime needs its matching SKSE and Address Library plus compatible SkyrimNet and the full iActions requirements above. An ADT RC2 drinking/intoxication smoke test passed on 2026-10-07 (details below); full per-runtime acceptance remains incomplete. A successful native build or one drinking scenario does not establish compatibility across the target matrix. Keep the released 0.6.6 instructions below as historical upgrade guidance, and use a separate test profile with rollback saves for candidate testing.
 
 RC2 exposes drink, food, arrow-extraction and sobering actions directly, without the former `food_and_drink` / `health_and_recovery` categories. Replace the previous iActions mod folder rather than merging RC2 into it, and disable competing iActions copies/development overrides; otherwise old category YAMLs can survive the update.
+
+#### Observed RC2 test — 2026-10-07
+
+The user confirmed drinking worked in ADT. Indexed archive `SkyrimNetOutput_ADT_2026-10-07_23-23-36-300_b0f6f5cb.zip`, snapshot `b0f6f5cb-02e1-409b-b8d3-abeb489e89f0`, covers the operational session from 18:19:48.999 to 18:22:04.602 local wall time:
+
+- **Direct exposure and dispatch:** `drink_alcohol` appears individually in Brenuin's eligible action list (`SkyrimNet.log:6539`); the Nord Mead request is parsed, queued and dispatched at 18:20:35 (`:6924-6927,7008-7011`).
+- **Completed gameplay effect:** Nord Mead is unavailable; the existing player-sharing path selects Ale, and at 18:20:46 Papyrus reports “Brenuin drinks. They are now buzzed (0 left)” (`Papyrus.0.log:490-501`).
+- **Second attempt:** An Alto Wine request is dispatched at 18:21:59 and falls back to Ale at 18:22:01 (`SkyrimNet.log:12868-12871`; `Papyrus.0.log:599-606`); completion is outside the captured window.
+- **Remaining checks:** Sobering, save/reload, native FormList/NPC inventory payload correctness and depletion cases, exact loaded executable/DLL identity, and the other intended runtimes remain unverified. Prior inspection identified ADT's executable resource as 1.6.1170.0; that does not independently prove the executable or VFS-winning DLL used by this archived session.
+
 
 
 ### Animations
