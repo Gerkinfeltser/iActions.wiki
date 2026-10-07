@@ -240,10 +240,9 @@ This works without CC Survival Mode installed — `Update.esm` ships with all Sk
 ## Changelog
 
 ### v0.6.7 RC2 (unreleased)
-- **Standalone actions** — Removed the Food and Drink / Health and Recovery categories and `customCategory` links from their four actions; existing eligibility and execution functions remain unchanged.
-- **Upgrade cleanup** — Replace the old mod folder instead of merging so removed category YAMLs cannot remain active.
-- **Native compatibility candidate** — Pinned MinLL/CommonLibVR source build targets selected SE/AE runtimes; runtime compatibility is not yet certified. See [Setup](Setup).
-- **Observed ADT smoke test** — On 2026-10-07 the standalone drink action was exposed, selected and dispatched; Brenuin consumed player-provided Ale and reached Buzzed. This is a passed drinking/intoxication path, not full runtime-matrix or save/sobering acceptance. See [test evidence and remaining checks](Setup#observed-rc2-test--2026-10-07).
+- **Individual actions** — Drinking, food requests, arrow extraction and sobering are no longer grouped under Food and Drink / Health and Recovery.
+- **Upgrading** — Replace the previous iActions mod folder instead of merging files, and enable only one copy.
+- **Skyrim versions** — Compatibility work targets selected Skyrim 1.5.x, 1.6.x and 1.7.x versions. See [Setup](Setup) for version requirements and release-candidate guidance.
 
 
 ### v0.6.6
