@@ -239,6 +239,12 @@ This works without CC Survival Mode installed — `Update.esm` ships with all Sk
 
 ## Changelog
 
+### v0.6.7 RC2 (unreleased)
+- **Standalone actions** — Removed the Food and Drink / Health and Recovery categories and `customCategory` links from their four actions; existing eligibility and execution functions remain unchanged.
+- **Upgrade cleanup** — Replace the old mod folder instead of merging so removed category YAMLs cannot remain active.
+- **Native compatibility candidate** — Pinned MinLL/CommonLibVR source build targets selected SE/AE runtimes; runtime compatibility is not yet certified. See [Setup](Setup).
+
+
 ### v0.6.6
 - **SkyrimNet requirement** — **SkyrimNet Beta 25 or newer is REQUIRED; earlier versions are not supported**
 - **External content bundle** — Actions and prompts now ship under `phospheneoverdrive.iactions`

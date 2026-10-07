@@ -3,11 +3,20 @@
 ## Requirements
 
 ### Core
-- **Skyrim SE/AE** (1.6.1170+ tested)
+- **Skyrim SE/AE** (released v0.6.6 baseline: 1.6.1170 tested; candidate targets listed below)
 - **[SkyrimNet Beta 25 or newer](https://www.nexusmods.com/skyrimspecialedition/mods/112587)** and its requirements — **REQUIRED; earlier SkyrimNet versions are not supported**
 - **[JContainers SE](https://www.nexusmods.com/skyrimspecialedition/mods/16495)** — Required for caching and storage
 - **[PO3 Papyrus Extender](https://www.nexusmods.com/skyrimspecialedition/mods/22854)** — Required for inventory optimization
 - **[Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578)** — Required for dynamic NPC-name dialogs
+
+### v0.6.7 compatibility candidate (unreleased)
+
+Intended runtime targets: **1.5.97.0, 1.6.640.0, 1.6.1170.0, 1.7.99.0 and 1.7.104.0**. The candidate uses a pinned MinLL/CommonLibVR source build with SE/AE support and the audited non-VR virtual-layout correction. VR and other patches are not claimed.
+
+Each runtime needs its matching SKSE and Address Library plus compatible SkyrimNet and the full iActions requirements above. Candidate in-game checks remain unexecuted; a successful native build does not establish compatibility. Keep the released 0.6.6 instructions below as historical upgrade guidance, and use a separate test profile with rollback saves for candidate testing.
+
+RC2 exposes drink, food, arrow-extraction and sobering actions directly, without the former `food_and_drink` / `health_and_recovery` categories. Replace the previous iActions mod folder rather than merging RC2 into it, and disable competing iActions copies/development overrides; otherwise old category YAMLs can survive the update.
+
 
 ### Animations
 - **[Open Animation Replacer (OAR)](https://www.nexusmods.com/skyrimspecialedition/mods/92109)**
