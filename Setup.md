@@ -3,7 +3,7 @@
 ## Requirements
 
 ### Core
-- **Skyrim SE/AE** (released v0.6.6 baseline: 1.6.1170 tested; candidate targets listed below)
+- **Skyrim SE/AE** — Exact candidate targets and compatibility limits are listed below
 - **[SkyrimNet Beta 25 or newer](https://www.nexusmods.com/skyrimspecialedition/mods/112587)** and its requirements — **REQUIRED; earlier SkyrimNet versions are not supported**
 - **[JContainers SE](https://www.nexusmods.com/skyrimspecialedition/mods/16495)** — Required for caching and storage
 - **[PO3 Papyrus Extender](https://www.nexusmods.com/skyrimspecialedition/mods/22854)** — Required for inventory optimization
@@ -30,7 +30,7 @@ Drinking, food requests, arrow extraction and sobering are now individual action
 ### Fresh Install
 
 1. Install all requirements listed above
-2. Install iActions with your mod manager
+2. Install the v0.6.7 candidate ZIP with your mod manager. The ESP, meshes, Scripts, SKSE, Source and `README-iActions.md` belong at the mod folder root, with no extra `iActions/` or `Data/` wrapper. Enable only one iActions copy.
 3. **Load Order**: Place `iActions.esp` **AFTER** the OAR drunk animation mod
    - In MO2: drag iActions below "Drunk or drugged animations OAR" in left pane
 4. Enable `iActions.esp`
@@ -47,15 +47,15 @@ setstage SKI_ConfigManagerInstance 1
 
 ## Upgrading
 
-> **SkyrimNet Beta 25 or newer is required for iActions v0.6.6.** Install or update SkyrimNet before launching the game.
+> **SkyrimNet Beta 25 or newer is required for iActions v0.6.7.** Match SKSE and Address Library to your Skyrim executable before launching the game.
 >
-> **Upgrading from iActions v0.6.5 does not require a clean install.** The save is compatible, but the external bundle now uses plugin id `phospheneoverdrive.iactions` and snake_case action names. Review plugin enablement, priority, Hub association, and overlay relationships after upgrading; reapply settings stored under the old action names. The wake-up event is now distributed by a separate plugin.
+> **Upgrading from v0.6.5 or v0.6.6 does not require MCM uninstall preparation or a clean-save migration. Replace the previous mod folder rather than merging files.** For v0.6.5 upgrades, the external bundle uses plugin id `phospheneoverdrive.iactions` and snake_case action names: review plugin settings and reapply settings stored under old action names. The wake-up event is distributed by a separate plugin.
 
-### From v0.6.5 to v0.6.6 (Safe update)
+### From v0.6.5 or v0.6.6 to v0.6.7
 
 1. Install or update to **SkyrimNet Beta 25 or newer**
-2. Update iActions normally — **no clean install or uninstall preparation is required**
-3. Review SkyrimNet plugin settings affected by the bundle and action-name migration described above
+2. Replace the previous iActions mod folder to remove obsolete category files; enable only one copy. No MCM uninstall preparation or clean-save migration is required.
+3. Review SkyrimNet plugin settings; when upgrading from v0.6.5, reapply settings stored under old action names.
 
 ### From v0.4.x (Clean migration required)
 
@@ -74,14 +74,14 @@ The v0.5.0 ESL conversion requires a clean migration from v0.4.x:
 2. Save, exit, disable mod, load, save
 3. Install new version, enable, load
 
-### From v0.5.7 to v0.6.x (Safe update)
+### From v0.5.7 to v0.6.7
 
 1. Install [Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578) if not already installed
-2. Update iActions normally — save compatible, no migration needed
+2. Install or update to SkyrimNet Beta 25 or newer, then replace the previous iActions mod folder rather than merging files — no clean-save migration needed
 
-### From v0.6.0 to v0.6.5 (Safe update)
+### From v0.6.0 to v0.6.7
 
-1. Update iActions normally — save compatible, no migration needed
+1. Install or update to SkyrimNet Beta 25 or newer, then replace the previous iActions mod folder rather than merging files — no clean-save migration needed
 2. Optional: edit `SKSE/Plugins/iActions/extra_alcohol.json` to add mod-specific drinks
 
 ---

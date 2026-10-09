@@ -1,19 +1,19 @@
 # iActions [Drunk+] for SkyrimNet
 
-**Version 0.6.6** — NPCs drink, get drunk, sober up, request food, and trade items via SkyrimNet
+**Version 0.6.7 (unreleased candidate)** — NPCs drink, get drunk, sober up, request food, and trade items via SkyrimNet. The latest published release remains v0.6.6.
 
 > **SkyrimNet Beta 25 or newer is REQUIRED. Earlier SkyrimNet versions are not supported.**
 >
-> **Upgrading from iActions v0.6.5 is save-compatible and does not require a clean install.**
+> **Upgrading from v0.6.5 or v0.6.6 does not require MCM uninstall preparation or a clean-save migration. Replace the old mod folder rather than merging files.**
 
-## What's New in v0.6.6
+## What's New in v0.6.7
 
-- **SkyrimNet Beta 25 requirement** — The new external plugin bundle requires Beta 25 or newer
-- **External content bundle** — Actions and prompts now ship under `phospheneoverdrive.iactions`
+- **Compatibility candidate** — Targets Skyrim 1.5.97, 1.6.640, 1.6.1170, 1.7.99 and 1.7.104; compatibility is still being evaluated. Skyrim VR is not supported.
+- **SkyrimNet Beta 25 or newer required** — Actions and prompts use the `phospheneoverdrive.iactions` external bundle
 - **Canonical action names** — SkyrimNet action identifiers now use snake_case
-- **Action categories** — Related food/drink and health/recovery actions are grouped together
+- **Standalone actions** — Drinking, food requests, arrow extraction and sobering no longer use Food and Drink / Health and Recovery categories
 - **Merchant guardrail** — Item exchange is limited to personal handoffs, not merchant transactions
-- **Safe v0.6.5 upgrade** — Update normally; no clean install or uninstall preparation is required
+- **Upgrade installation** — Replace the previous mod folder to remove obsolete category files, and enable only one iActions copy
 
 ## Features
 
@@ -24,11 +24,12 @@
 - **Receive Food** — Followers request food via dynamic dialog (survival-friendly)
 - **Item Exchange** — NPCs can request to trade items with you
 - **OAR Animations** — Drunk sway, stumbling, drinking idles
-- **Performance Optimized** — 99% faster than legacy versions
+- **Optimized Inventory Detection** — Cached alcohol lookups and inventory checks
 
 ## Requirements
 
 - Skyrim SE/AE
+- SKSE and Address Library matching your Skyrim executable
 - **[SkyrimNet Beta 25 or newer](https://www.nexusmods.com/skyrimspecialedition/mods/112587) — REQUIRED; earlier versions are not supported**
 - [JContainers SE](https://www.nexusmods.com/skyrimspecialedition/mods/16495)
 - [PO3 Papyrus Extender](https://www.nexusmods.com/skyrimspecialedition/mods/22854)
