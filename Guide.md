@@ -243,11 +243,11 @@ This works without CC Survival Mode installed — `Update.esm` ships with all Sk
 
 ## Changelog
 
-### v0.6.7 (unreleased candidate)
+### v0.6.7
 - **Individual actions** — Drinking, food requests, arrow extraction and sobering are no longer grouped under Food and Drink / Health and Recovery.
 - **Upgrading** — Replace the previous iActions mod folder instead of merging files, and enable only one copy.
-- **Skyrim versions** — Compatibility work targets selected Skyrim 1.5.x, 1.6.x and 1.7.x versions. See [Setup](Setup) for version requirements and release-candidate guidance.
-- **Installation layout** — The candidate ZIP has a flat mod root with `iActions.esp`, Scripts, Source, meshes, SKSE and the updated `README-iActions.md`; enable only one iActions copy.
+- **Skyrim versions** — Compatibility work targets selected Skyrim 1.5.x, 1.6.x and 1.7.x versions. See [Setup](Setup) for version requirements and the temporary 1.7.x auto-give workaround.
+- **Installation layout** — The ZIP has a flat mod root with `iActions.esp`, Scripts, Source, meshes, SKSE and the updated `README-iActions.md`; enable only one iActions copy.
 
 
 ### v0.6.6

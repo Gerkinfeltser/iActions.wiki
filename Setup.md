@@ -3,17 +3,17 @@
 ## Requirements
 
 ### Core
-- **Skyrim SE/AE** — Exact candidate targets and compatibility limits are listed below
+- **Skyrim SE/AE** — Exact version targets and compatibility limits are listed below
 - **[SkyrimNet Beta 25 or newer](https://www.nexusmods.com/skyrimspecialedition/mods/112587)** and its requirements — **REQUIRED; earlier SkyrimNet versions are not supported**
 - **[JContainers SE](https://www.nexusmods.com/skyrimspecialedition/mods/16495)** — Required for caching and storage
 - **[PO3 Papyrus Extender](https://www.nexusmods.com/skyrimspecialedition/mods/22854)** — Required for inventory optimization
 - **[Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578)** — Required for dynamic NPC-name choice dialogs; not yet rebuilt for 1.7.x. On 1.7.x use the auto-give workaround below instead of installing an incompatible DLL.
 
-### v0.6.7 compatibility candidate (unreleased)
+### v0.6.7 compatibility and limitations
 
-This candidate is being prepared for Skyrim **1.5.97, 1.6.640, 1.6.1170, 1.7.99 and 1.7.104**. Compatibility is still being evaluated; **Skyrim VR is not supported**.
+Version 0.6.7 targets Skyrim **1.5.97, 1.6.640, 1.6.1170, 1.7.99 and 1.7.104**. Compatibility is still being evaluated; **Skyrim VR is not supported**.
 
-Install the SKSE and Address Library versions matching your Skyrim executable, plus a compatible SkyrimNet build and the dependencies above. Back up your save and co-save, and use a separate save when trying a release candidate.
+Install the SKSE and Address Library versions matching your Skyrim executable, plus a compatible SkyrimNet build and the dependencies above. Back up your save and co-save, and use a separate save when trying the update.
 
 Drinking, food requests, arrow extraction and sobering are now individual actions, without the former Food and Drink / Health and Recovery groups. **Replace the previous iActions mod folder rather than merging files**, so old category files cannot survive the update. Enable only one iActions copy.
 
@@ -39,7 +39,7 @@ Transfers then happen automatically without a choice/decline dialog. Keep both t
 ### Fresh Install
 
 1. Install all requirements listed above
-2. Install the v0.6.7 candidate ZIP with your mod manager. The ESP, meshes, Scripts, SKSE, Source and `README-iActions.md` belong at the mod folder root, with no extra `iActions/` or `Data/` wrapper. Enable only one iActions copy.
+2. Install the v0.6.7 ZIP with your mod manager. The ESP, meshes, Scripts, SKSE, Source and `README-iActions.md` belong at the mod folder root, with no extra `iActions/` or `Data/` wrapper. Enable only one iActions copy.
 3. **Load Order**: Place `iActions.esp` **AFTER** the OAR drunk animation mod
    - In MO2: drag iActions below "Drunk or drugged animations OAR" in left pane
 4. Enable `iActions.esp`

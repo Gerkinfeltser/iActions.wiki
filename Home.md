@@ -1,6 +1,6 @@
 # iActions [Drunk+] for SkyrimNet
 
-**Version 0.6.7 (unreleased candidate)** — NPCs drink, get drunk, sober up, request food, and trade items via SkyrimNet. The latest published release remains v0.6.6.
+**Version 0.6.7** — NPCs drink, get drunk, sober up, request food, and trade items via SkyrimNet.
 
 > **SkyrimNet Beta 25 or newer is REQUIRED. Earlier SkyrimNet versions are not supported.**
 >
@@ -8,7 +8,7 @@
 
 ## What's New in v0.6.7
 
-- **Compatibility candidate** — Targets Skyrim 1.5.97, 1.6.640, 1.6.1170, 1.7.99 and 1.7.104; compatibility is still being evaluated. Skyrim VR is not supported.
+- **Skyrim compatibility** — Targets Skyrim 1.5.97, 1.6.640, 1.6.1170, 1.7.99 and 1.7.104; compatibility is still being evaluated. Skyrim VR is not supported.
 - **Temporary 1.7.x limitation** — Papyrus MessageBox is not yet rebuilt for 1.7.x. For player-supplied drinks enable MCM **Drunk Behavior → Auto-Take Alcohol**; for food enable **Configuration → Auto-Give Food**. Transfers are automatic, without choice dialogs. Normal NPC-owned drinking does not need auto-take; see [Setup](Setup#temporary-17x-drink-and-food-workaround) for named-drink and reset caveats.
 - **SkyrimNet Beta 25 or newer required** — Actions and prompts use the `phospheneoverdrive.iactions` external bundle
 - **Canonical action names** — SkyrimNet action identifiers now use snake_case
