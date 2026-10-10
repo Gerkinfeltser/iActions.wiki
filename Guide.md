@@ -24,6 +24,8 @@ NPCs progress through 5 intoxication tiers:
 
 ### Alcohol Provisioning
 
+**Temporary 1.7.x limitation:** Papyrus MessageBox has not yet been rebuilt for 1.7.x. Enable MCM **Drunk Behavior → Auto-Take Alcohol** before using player-supplied drinks; if greyed out, enable **Require Alcohol in Inventory** first. This transfers a drink automatically without asking you to choose or decline. Normal NPC-owned drinking does not need it, but named-drink requests can check your inventory first. Keep it enabled after resets; the dialog choices below require a compatible MessageBox build.
+
 When an NPC wants to drink but has no alcohol, a dynamic dialog appears showing the NPC's name:
 
 > **"Lydia is asking for a drink..."**
@@ -134,6 +136,8 @@ Drunk NPCs gradually sober up while you sleep:
 ### Receive Food (v0.6.0)
 
 Followers can request food from the player via dynamic dialog. Designed for survival mode playthroughs where followers otherwise ignore hunger entirely. Restricted to followers only (via action eligibility rules).
+
+**Temporary 1.7.x limitation:** Enable MCM **Configuration → Auto-Give Food** before using food requests. Food transfers automatically without the choice/decline dialog below, up to **Auto-Give Max Food Items**. Keep the toggle enabled after resets until a compatible Papyrus MessageBox build is available.
 
 > **Note:** Currently tuned for CC Survival Mode. Support for other survival mods may come if there's demand.
 

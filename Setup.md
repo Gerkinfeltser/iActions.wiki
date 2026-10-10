@@ -7,7 +7,7 @@
 - **[SkyrimNet Beta 25 or newer](https://www.nexusmods.com/skyrimspecialedition/mods/112587)** and its requirements — **REQUIRED; earlier SkyrimNet versions are not supported**
 - **[JContainers SE](https://www.nexusmods.com/skyrimspecialedition/mods/16495)** — Required for caching and storage
 - **[PO3 Papyrus Extender](https://www.nexusmods.com/skyrimspecialedition/mods/22854)** — Required for inventory optimization
-- **[Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578)** — Required for dynamic NPC-name dialogs
+- **[Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578)** — Required for dynamic NPC-name choice dialogs; not yet rebuilt for 1.7.x. On 1.7.x use the auto-give workaround below instead of installing an incompatible DLL.
 
 ### v0.6.7 compatibility candidate (unreleased)
 
@@ -16,6 +16,15 @@ This candidate is being prepared for Skyrim **1.5.97, 1.6.640, 1.6.1170, 1.7.99 
 Install the SKSE and Address Library versions matching your Skyrim executable, plus a compatible SkyrimNet build and the dependencies above. Back up your save and co-save, and use a separate save when trying a release candidate.
 
 Drinking, food requests, arrow extraction and sobering are now individual actions, without the former Food and Drink / Health and Recovery groups. **Replace the previous iActions mod folder rather than merging files**, so old category files cannot survive the update. Enable only one iActions copy.
+
+### Temporary 1.7.x drink and food workaround
+
+Before using player-supplied drinking or food requests, open the iActions MCM:
+
+1. Under **Drunk Behavior**, turn **Auto-Take Alcohol ON**. If it is greyed out, enable **Require Alcohol in Inventory** first.
+2. Under **Configuration**, turn **Auto-Give Food ON** and choose your **Auto-Give Max Food Items** limit.
+
+Transfers then happen automatically without a choice/decline dialog. Keep both toggles enabled, including after an MCM reset. Normal NPC-owned drinking does not need auto-take; named-drink requests can check the player's inventory first, so keep it on for those too. The manual **Auto Give**, **Always Auto Give**, **Give (Choose)** and **Nope** dialogs require a compatible Papyrus MessageBox build and are unavailable on 1.7.x for now. Other dependencies still need to support your runtime; this workaround does not certify the full compatibility matrix.
 
 ### Animations
 - **[Open Animation Replacer (OAR)](https://www.nexusmods.com/skyrimspecialedition/mods/92109)**
@@ -76,7 +85,7 @@ The v0.5.0 ESL conversion requires a clean migration from v0.4.x:
 
 ### From v0.5.7 to v0.6.7
 
-1. Install [Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578) if not already installed
+1. Install [Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578) for choice dialogs only on runtimes it supports; on 1.7.x follow the auto-give workaround above.
 2. Install or update to SkyrimNet Beta 25 or newer, then replace the previous iActions mod folder rather than merging files — no clean-save migration needed
 
 ### From v0.6.0 to v0.6.7

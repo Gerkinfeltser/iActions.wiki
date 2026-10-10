@@ -9,6 +9,7 @@
 ## What's New in v0.6.7
 
 - **Compatibility candidate** — Targets Skyrim 1.5.97, 1.6.640, 1.6.1170, 1.7.99 and 1.7.104; compatibility is still being evaluated. Skyrim VR is not supported.
+- **Temporary 1.7.x limitation** — Papyrus MessageBox is not yet rebuilt for 1.7.x. For player-supplied drinks enable MCM **Drunk Behavior → Auto-Take Alcohol**; for food enable **Configuration → Auto-Give Food**. Transfers are automatic, without choice dialogs. Normal NPC-owned drinking does not need auto-take; see [Setup](Setup#temporary-17x-drink-and-food-workaround) for named-drink and reset caveats.
 - **SkyrimNet Beta 25 or newer required** — Actions and prompts use the `phospheneoverdrive.iactions` external bundle
 - **Canonical action names** — SkyrimNet action identifiers now use snake_case
 - **Standalone actions** — Drinking, food requests, arrow extraction and sobering no longer use Food and Drink / Health and Recovery categories
@@ -33,7 +34,7 @@
 - **[SkyrimNet Beta 25 or newer](https://www.nexusmods.com/skyrimspecialedition/mods/112587) — REQUIRED; earlier versions are not supported**
 - [JContainers SE](https://www.nexusmods.com/skyrimspecialedition/mods/16495)
 - [PO3 Papyrus Extender](https://www.nexusmods.com/skyrimspecialedition/mods/22854)
-- [Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578)
+- [Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578) for choice dialogs; on 1.7.x use the temporary auto-give workaround instead of an incompatible DLL
 - [Open Animation Replacer](https://www.nexusmods.com/skyrimspecialedition/mods/92109)
 - [Drunk Animations OAR](https://www.nexusmods.com/skyrimspecialedition/mods/62191) (optional but recommended)
 
