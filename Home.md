@@ -1,20 +1,20 @@
 # iActions [Drunk+] for SkyrimNet
 
-**Version 0.6.7** — NPCs drink, get drunk, sober up, request food, and trade items via SkyrimNet.
+**Version 0.6.8 candidate** — NPCs drink, get drunk, sober up, request food, and trade items via SkyrimNet.
 
-> **SkyrimNet Beta 25 or newer is REQUIRED. Earlier SkyrimNet versions are not supported.**
+> **[SkyrimNet Beta 25 or newer]([SKYRIMNET_NEXUS_URL]) is REQUIRED. Earlier versions are not supported.**
 >
-> **Upgrading from v0.6.5 or v0.6.6 does not require MCM uninstall preparation or a clean-save migration. Replace the old mod folder rather than merging files.**
+> **Upgrading from v0.6.7 does not require a clean-save migration. Replace the old mod folder rather than merging files.**
 
-## What's New in v0.6.7
+## What's New in v0.6.8
 
-- **Skyrim compatibility** — Targets Skyrim 1.5.97, 1.6.640, 1.6.1170, 1.7.99 and 1.7.104; compatibility is still being evaluated. Skyrim VR is not supported.
-- **Temporary 1.7.x limitation** — Papyrus MessageBox is not yet rebuilt for 1.7.x. For player-supplied drinks enable MCM **Drunk Behavior → Auto-Take Alcohol**; for food enable **Configuration → Auto-Give Food**. Transfers are automatic, without choice dialogs. Normal NPC-owned drinking does not need auto-take; see [Setup](Setup#temporary-17x-drink-and-food-workaround) for named-drink and reset caveats.
+- **Skyrim VR support** — One native DLL supports Skyrim SE/AE and VR. The 0.6.8 DLL needs runtime retesting; owner-reported tests for the preceding 0.6.7-numbered VR-capable DLL covered Skyrim 1.6.1170, 1.7.104 and VR 1.4.15. Skyrim 1.5.97, 1.6.640 and 1.7.99 remain untested, expected via Address Library.
+- **MessageBox workaround** — Papyrus MessageBox is unavailable on Skyrim VR and 1.7.x; use the MCM auto-take/auto-give workaround for player-supplied drinks and food. See [Setup](Setup#temporary-messagebox-workaround-17x-and-vr).
+- **Upgrade installation** — Replace the previous mod folder and enable only one iActions copy; no clean-save migration is required from v0.6.7.
 - **SkyrimNet Beta 25 or newer required** — Actions and prompts use the `phospheneoverdrive.iactions` external bundle
-- **Canonical action names** — SkyrimNet action identifiers now use snake_case
+- **Canonical action names** — SkyrimNet action identifiers use snake_case
 - **Standalone actions** — Drinking, food requests, arrow extraction and sobering no longer use Food and Drink / Health and Recovery categories
 - **Merchant guardrail** — Item exchange is limited to personal handoffs, not merchant transactions
-- **Upgrade installation** — Replace the previous mod folder to remove obsolete category files, and enable only one iActions copy
 
 ## Features
 
@@ -29,20 +29,22 @@
 
 ## Requirements
 
-- Skyrim SE/AE
-- SKSE and Address Library matching your Skyrim executable
-- **[SkyrimNet Beta 25 or newer](https://www.nexusmods.com/skyrimspecialedition/mods/112587) — REQUIRED; earlier versions are not supported**
-- [JContainers SE](https://www.nexusmods.com/skyrimspecialedition/mods/16495)
-- [PO3 Papyrus Extender](https://www.nexusmods.com/skyrimspecialedition/mods/22854)
-- [Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578) for choice dialogs; on 1.7.x use the temporary auto-give workaround instead of an incompatible DLL
-- [Open Animation Replacer](https://www.nexusmods.com/skyrimspecialedition/mods/92109)
-- [Drunk Animations OAR](https://www.nexusmods.com/skyrimspecialedition/mods/62191) (optional but recommended)
+- Skyrim SE/AE or VR
+- SKSE64 or SKSEVR, with Address Library matching your runtime
+- **[SkyrimNet Beta 25 or newer]([SKYRIMNET_NEXUS_URL]) — REQUIRED**
+- [JContainers SE](https://www.nexusmods.com/skyrimspecialedition/mods/16495) or its VR build
+- [PO3 Papyrus Extender](https://www.nexusmods.com/skyrimspecialedition/mods/22854) or Papyrus Extender VR
+- [SkyUI SE](https://www.nexusmods.com/skyrimspecialedition/mods/12604) or SkyUI VR
+- [Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578) for choice dialogs on supported runtimes; unavailable on Skyrim VR and 1.7.x, where the MCM workaround is used instead
+- [Open Animation Replacer](https://www.nexusmods.com/skyrimspecialedition/mods/92109) — OPTIONAL
+- [Drunk Animations OAR](https://www.nexusmods.com/skyrimspecialedition/mods/62191) — OPTIONAL
 
 ## Quick Links
 
 - **[Setup](Setup)** — Installation, upgrading, uninstalling
 - **[Guide](Guide)** — Features, MCM settings, troubleshooting, changelog
-- **[GitHub Releases](https://github.com/Gerkinfeltser/iActions/releases)**
+- **[Nexus Mods]([IACTIONS_NEXUS_URL])** — Primary downloads and future updates
+- **[GitHub Releases](https://github.com/Gerkinfeltser/iActions/releases)** — Previous release history; not the primary download source
 
 ## About
 
