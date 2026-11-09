@@ -9,25 +9,25 @@
 - **[JContainers SE](https://www.nexusmods.com/skyrimspecialedition/mods/16495)** or its VR build — Required for caching and storage
 - **[PO3 Papyrus Extender](https://www.nexusmods.com/skyrimspecialedition/mods/22854)** or Papyrus Extender VR — Required for inventory optimization
 - **[SkyUI SE](https://www.nexusmods.com/skyrimspecialedition/mods/12604) or SkyUI VR** — Required for the MCM
-- **[Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578)** — Required for choice dialogs on supported runtimes; unavailable on Skyrim VR and 1.7.x, where the workaround below is used instead
+- **[Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578)** — Required for choice dialogs on supported runtimes; the normal v1.0.0 file worked on Skyrim VR. Unavailable on 1.7.x, where the workaround below applies
 
 ### v0.6.8 compatibility and limitations
 
-One native DLL supports Skyrim SE/AE and VR. The rebuilt 0.6.8 DLL needs runtime retesting; owner-reported tests for the preceding 0.6.7-numbered VR-capable DLL covered Skyrim 1.6.1170, 1.7.104 and VR 1.4.15. Skyrim 1.5.97, 1.6.640 and 1.7.99 are untested, expected via Address Library. This is not runtime acceptance of the rebuilt DLL.
+One native DLL supports Skyrim SE/AE and VR. Owner-tested 0.6.8 DLL on 2026-11-09 (SKSE reported iActions 00060080): Skyrim 1.6.1170 (ADT) loaded; NPC alcohol detection, full player-requested drink and animation worked. Skyrim 1.7.104 loaded; detection and full NPC-inventory drink worked; ask-the-player dialog was not tested. Skyrim VR 1.4.15 (FUS) loaded; detection and ask-the-player choice dialog worked; ale transferred; NPC became Buzzed (seated run); standing IdleDrink animation reported working. Papyrus MessageBox 83578 v1.0.0 loaded and its dialog worked on VR. Skyrim 1.5.97, 1.6.640 and 1.7.99 remain untested, expected via Address Library.
 
 Match SKSE64/SKSEVR and Address Library to your Skyrim executable, and use compatible builds of SkyrimNet and the dependencies above. Back up your save and co-save, and use a separate save when trying the update.
 
 Drinking, food requests, arrow extraction and sobering are individual actions, without the former Food and Drink / Health and Recovery groups. **Replace the previous iActions mod folder rather than merging files**, so old category files cannot survive the update. Enable only one iActions copy.
 
 
-### Temporary MessageBox workaround (1.7.x and VR)
+### Temporary MessageBox workaround (1.7.x)
 
 Before using player-supplied drinking or food requests, open the iActions MCM:
 
 1. Under **Drunk Behavior**, turn **Auto-Take Alcohol ON**. If it is greyed out, enable **Require Alcohol in Inventory** first.
 2. Under **Configuration**, turn **Auto-Give Food ON** and choose your **Auto-Give Max Food Items** limit.
 
-Transfers then happen automatically without a choice/decline dialog. Keep both toggles enabled, including after an MCM reset. Normal NPC-owned drinking does not need auto-take; named-drink requests can check the player's inventory first, so keep it on for those too. The manual **Auto Give**, **Always Auto Give**, **Give (Choose)** and **Nope** dialogs require a compatible Papyrus MessageBox build and are unavailable on 1.7.x and VR. Other dependencies still need to support your runtime; this workaround does not certify the full compatibility matrix.
+Papyrus MessageBox choice dialogs remain unavailable on 1.7.x. On VR, the normal v1.0.0 file worked; this workaround is optional if you prefer no dialogs. Other dependencies still need to support your runtime; this workaround does not certify the full compatibility matrix.
 
 ### Optional animations
 - **[Open Animation Replacer (OAR)](https://www.nexusmods.com/skyrimspecialedition/mods/92109)** — OPTIONAL
@@ -98,7 +98,7 @@ The v0.5.0 ESL conversion requires a clean migration from v0.4.x:
 
 ### From v0.5.7 to v0.6.8
 
-1. Install [Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578) for choice dialogs only on runtimes it supports; on 1.7.x and VR follow the auto-give workaround above.
+1. Install [Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578) for supported runtimes; on 1.7.x follow the auto-give workaround above. On VR, MessageBox v1.0.0 worked; the workaround is optional if you prefer no dialogs.
 2. Install or update to SkyrimNet Beta 25 or newer, then replace the previous iActions mod folder rather than merging files — no clean-save migration needed
 
 ### From v0.6.0 to v0.6.8
