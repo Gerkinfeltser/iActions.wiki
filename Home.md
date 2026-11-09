@@ -24,7 +24,7 @@
 - **Sleep Sobering** — NPCs sober up while you sleep (configurable rate)
 - **Receive Food** — Followers request food via dynamic dialog (survival-friendly)
 - **Item Exchange** — NPCs can request to trade items with you
-- **OAR Animations** — Drunk sway, stumbling, drinking idles
+- **OAR Animations** — Drunk sway, stumbling and drinking idles via the included first-party trigger configuration
 - **Optimized Inventory Detection** — Cached alcohol lookups and inventory checks
 
 ## Requirements
@@ -37,7 +37,7 @@
 - [SkyUI SE](https://www.nexusmods.com/skyrimspecialedition/mods/12604) or SkyUI VR
 - [Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578) for choice dialogs on supported runtimes; the normal v1.0.0 file worked on Skyrim VR. Unavailable on Skyrim 1.7.x, where the MCM workaround applies
 - [Open Animation Replacer](https://www.nexusmods.com/skyrimspecialedition/mods/92109) — OPTIONAL
-- [Drunk Animations OAR](https://www.nexusmods.com/skyrimspecialedition/mods/62191) — OPTIONAL
+- Optional separate animation download: [Drunk or drugged animations OAR](https://www.nexusmods.com/skyrimspecialedition/mods/62191) by samuelga24 (assets not included)
 
 ## Quick Links
 

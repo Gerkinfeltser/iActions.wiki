@@ -30,10 +30,12 @@ Before using player-supplied drinking or food requests, open the iActions MCM:
 Papyrus MessageBox choice dialogs remain unavailable on 1.7.x. On VR, the normal v1.0.0 file worked; this workaround is optional if you prefer no dialogs. Other dependencies still need to support your runtime; this workaround does not certify the full compatibility matrix.
 
 ### Optional animations
-- **[Open Animation Replacer (OAR)](https://www.nexusmods.com/skyrimspecialedition/mods/92109)** — OPTIONAL
-- **[Drunk Animations OAR](https://www.nexusmods.com/skyrimspecialedition/mods/62191)** — OPTIONAL
+- **[Open Animation Replacer (OAR)](https://www.nexusmods.com/skyrimspecialedition/mods/92109)** — OPTIONAL; supports VR. iActions includes a first-party drunk-animation trigger configuration.
+- **[Drunk or drugged animations OAR](https://www.nexusmods.com/skyrimspecialedition/mods/62191)** by samuelga24 — OPTIONAL separate animation download; assets are not included.
 
-> Without OAR and drunk animations, NPCs will enter drunk states but won't display animations.
+Load iActions after the optional animation mod. The iActions config replaces its config, so its other-mod triggers (SunHelm, iNeed, etc.) no longer apply while this override is active. Hide or remove the iActions config to restore them.
+
+> Animation credit: samuelga24. No permission to redistribute or modify the separately downloaded animation assets is implied.
 
 ---
 
@@ -41,10 +43,10 @@ Papyrus MessageBox choice dialogs remain unavailable on 1.7.x. On VR, the normal
 
 ### Fresh Install
 
-1. Install all requirements listed above
+1. Install all requirements listed above.
 2. Install the v0.6.8 ZIP from [iActions on Nexus Mods]([IACTIONS_NEXUS_URL]) with your mod manager. The ESP, meshes, Scripts, SKSE, Source and `README-iActions.md` belong at the mod folder root, with no extra `iActions/` or `Data/` wrapper. Enable only one iActions copy.
-3. If using OAR drunk animations, place `iActions.esp` **AFTER** that mod
-   - In MO2, if installed, drag iActions below "Drunk or drugged animations OAR" in left pane
+3. If using the optional animation mod, load `iActions.esp` **AFTER** it.
+   - In MO2, drag iActions below "Drunk or drugged animations OAR" in the left pane, if installed.
 4. Enable `iActions.esp`
 5. Launch game, configure in MCM
 
@@ -151,9 +153,9 @@ Warnings like this can appear after uninstalling a script-based mod. Their effec
 
 ## Load Order
 
-If you use an OAR drunk animation mod, load iActions **after** it.
+If using the optional OAR animation mod, load iActions **after** it.
 
-This lets the included OAR config override apply when that animation mod is installed.
+The included first-party iActions config replaces the animation mod's config, so its other-mod triggers (SunHelm, iNeed, etc.) no longer apply while this override is active. Hide or remove the iActions config to restore those triggers.
 
 ---
 
