@@ -8,7 +8,7 @@
 
 ## What's New in v0.6.8
 
-- **Skyrim VR support** — One native DLL supports Skyrim SE/AE and VR. Owner-tested 0.6.8 DLL on 2026-11-09 (SKSE reported iActions 00060080): Skyrim 1.6.1170 (ADT) loaded; detection, player-requested full drink and animation worked. Skyrim 1.7.104 loaded; detection and full NPC-inventory drink worked; ask-the-player dialog was not tested. Skyrim VR 1.4.15 (FUS) loaded; detection and ask-the-player choice dialog worked; ale transferred; NPC became Buzzed (seated run); standing IdleDrink animation reported working. Papyrus MessageBox 83578 v1.0.0 loaded and its dialog worked on VR. Skyrim 1.5.97, 1.6.640 and 1.7.99 remain untested, expected via Address Library.
+- **Skyrim VR support** — One native DLL supports Skyrim SE/AE and VR. Tested on 0.6.8: Skyrim 1.6.1170, 1.7.104 and VR 1.4.15. Expected to work on 1.5.97, 1.6.640 and 1.7.99 via Address Library, but untested.
 - **MessageBox workaround** — MessageBox remains unavailable on 1.7.x; use the MCM workaround there. VR choice dialog worked; the workaround is optional on VR if you prefer no dialogs. See [Setup](Setup#temporary-messagebox-workaround-17x).
 - **Upgrade installation** — Replace the previous mod folder and enable only one iActions copy; no clean-save migration is required from v0.6.7.
 - **SkyrimNet Beta 25 or newer required** — Actions and prompts use the `phospheneoverdrive.iactions` external bundle

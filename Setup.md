@@ -13,7 +13,7 @@
 
 ### v0.6.8 compatibility and limitations
 
-One native DLL supports Skyrim SE/AE and VR. Owner-tested 0.6.8 DLL on 2026-11-09 (SKSE reported iActions 00060080): Skyrim 1.6.1170 (ADT) loaded; NPC alcohol detection, full player-requested drink and animation worked. Skyrim 1.7.104 loaded; detection and full NPC-inventory drink worked; ask-the-player dialog was not tested. Skyrim VR 1.4.15 (FUS) loaded; detection and ask-the-player choice dialog worked; ale transferred; NPC became Buzzed (seated run); standing IdleDrink animation reported working. Papyrus MessageBox 83578 v1.0.0 loaded and its dialog worked on VR. Skyrim 1.5.97, 1.6.640 and 1.7.99 remain untested, expected via Address Library.
+One native DLL supports Skyrim SE/AE and VR. Tested on 0.6.8: Skyrim 1.6.1170, 1.7.104 and VR 1.4.15. Expected to work on 1.5.97, 1.6.640 and 1.7.99 via Address Library, but untested.
 
 Match SKSE64/SKSEVR and Address Library to your Skyrim executable, and use compatible builds of SkyrimNet and the dependencies above. Back up your save and co-save, and use a separate save when trying the update.
 
