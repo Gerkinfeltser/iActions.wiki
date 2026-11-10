@@ -2,7 +2,7 @@
 
 **Version 0.6.8 candidate** — NPCs drink, get drunk, sober up, request food, and trade items via SkyrimNet.
 
-> **[SkyrimNet Beta 25 or newer](https://www.nexusmods.com/skyrimspecialedition/mods/198346) is REQUIRED. Earlier versions are not supported.**
+> **[SkyrimNet](https://www.nexusmods.com/skyrimspecialedition/mods/198346) is REQUIRED.**
 >
 > **Upgrading from v0.6.7 does not require a clean-save migration. Replace the old mod folder rather than merging files.**
 
@@ -11,7 +11,7 @@
 - **Skyrim VR support** — One native DLL supports Skyrim SE/AE and VR. Tested on 0.6.8: Skyrim 1.6.1170, 1.7.104 and VR 1.4.15. Expected to work on 1.5.97, 1.6.640 and 1.7.99 via Address Library, but untested.
 - **MessageBox workaround** — MessageBox remains unavailable on 1.7.x; use the MCM workaround there. VR choice dialog worked; the workaround is optional on VR if you prefer no dialogs. See [Setup](Setup#temporary-messagebox-workaround-17x).
 - **Upgrade installation** — Replace the previous mod folder and enable only one iActions copy; no clean-save migration is required from v0.6.7.
-- **SkyrimNet Beta 25 or newer required** — Actions and prompts use the `phospheneoverdrive.iactions` external bundle
+- **SkyrimNet required** — Actions and prompts use the `phospheneoverdrive.iactions` external bundle
 - **Canonical action names** — SkyrimNet action identifiers use snake_case
 - **Standalone actions** — Drinking, food requests, arrow extraction and sobering no longer use Food and Drink / Health and Recovery categories
 - **Merchant guardrail** — Item exchange is limited to personal handoffs, not merchant transactions
@@ -31,7 +31,7 @@
 
 - Skyrim SE/AE or VR
 - SKSE64 or SKSEVR, with Address Library matching your runtime
-- **[SkyrimNet Beta 25 or newer](https://www.nexusmods.com/skyrimspecialedition/mods/198346) — REQUIRED**
+- **[SkyrimNet](https://www.nexusmods.com/skyrimspecialedition/mods/198346) — REQUIRED**
 - [JContainers SE](https://www.nexusmods.com/skyrimspecialedition/mods/16495) or its VR build
 - [PO3 Papyrus Extender](https://www.nexusmods.com/skyrimspecialedition/mods/22854) or Papyrus Extender VR
 - [SkyUI SE](https://www.nexusmods.com/skyrimspecialedition/mods/12604) or SkyUI VR

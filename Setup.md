@@ -4,7 +4,7 @@
 
 ### Core
 - **Skyrim SE/AE or VR** — Runtime compatibility notes are below
-- **[SkyrimNet Beta 25 or newer](https://www.nexusmods.com/skyrimspecialedition/mods/198346)** and its requirements — **REQUIRED**
+- **[SkyrimNet](https://www.nexusmods.com/skyrimspecialedition/mods/198346)** and its requirements — **REQUIRED**
 - **SKSE64 or SKSEVR** and the matching Address Library for your runtime
 - **[JContainers SE](https://www.nexusmods.com/skyrimspecialedition/mods/16495)** or its VR build — Required for caching and storage
 - **[PO3 Papyrus Extender](https://www.nexusmods.com/skyrimspecialedition/mods/22854)** or Papyrus Extender VR — Required for inventory optimization
@@ -61,13 +61,13 @@ setstage SKI_ConfigManagerInstance 1
 
 ## Upgrading
 
-> **SkyrimNet Beta 25 or newer is required for iActions v0.6.8.** Match SKSE64/SKSEVR and Address Library to your Skyrim executable before launching the game.
+> **SkyrimNet is required for iActions v0.6.8.** Match SKSE64/SKSEVR and Address Library to your Skyrim executable before launching the game.
 >
 > **Upgrading from v0.6.7 does not require a clean-save migration. Replace the previous mod folder rather than merging files.**
 
 ### From v0.6.7 to v0.6.8
 
-1. Install or update to **SkyrimNet Beta 25 or newer**
+1. Install or update to **SkyrimNet**
 2. Replace the previous iActions mod folder; enable only one copy. No clean-save migration is required.
 3. No MCM uninstall preparation is required.
 
@@ -77,7 +77,7 @@ Upgrading from v0.6.5 or v0.6.6 did not require MCM uninstall preparation or a c
 
 ### From v0.6.5 or v0.6.6 to v0.6.7
 
-1. Install or update to **SkyrimNet Beta 25 or newer**
+1. Install or update to **SkyrimNet**
 2. Replace the previous iActions mod folder to remove obsolete category files; enable only one copy. No MCM uninstall preparation or clean-save migration is required.
 3. Review SkyrimNet plugin settings; when upgrading from v0.6.5, reapply settings stored under old action names.
 
@@ -101,11 +101,11 @@ The v0.5.0 ESL conversion requires a clean migration from v0.4.x:
 ### From v0.5.7 to v0.6.8
 
 1. Install [Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578) for supported runtimes; on 1.7.x follow the auto-give workaround above. On VR, MessageBox v1.0.0 worked; the workaround is optional if you prefer no dialogs.
-2. Install or update to SkyrimNet Beta 25 or newer, then replace the previous iActions mod folder rather than merging files — no clean-save migration needed
+2. Install or update to SkyrimNet, then replace the previous iActions mod folder rather than merging files — no clean-save migration needed
 
 ### From v0.6.0 to v0.6.8
 
-1. Install or update to SkyrimNet Beta 25 or newer, then replace the previous iActions mod folder rather than merging files — no clean-save migration needed
+1. Install or update to SkyrimNet, then replace the previous iActions mod folder rather than merging files — no clean-save migration needed
 2. Optional: edit `SKSE/Plugins/iActions/extra_alcohol.json` to add mod-specific drinks
 
 ---
