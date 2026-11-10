@@ -4,7 +4,7 @@
 
 ### Core
 - **Skyrim SE/AE or VR** — Runtime compatibility notes are below
-- **[SkyrimNet Beta 25 or newer]([SKYRIMNET_NEXUS_URL])** and its requirements — **REQUIRED**
+- **[SkyrimNet Beta 25 or newer](https://www.nexusmods.com/skyrimspecialedition/mods/198346)** and its requirements — **REQUIRED**
 - **SKSE64 or SKSEVR** and the matching Address Library for your runtime
 - **[JContainers SE](https://www.nexusmods.com/skyrimspecialedition/mods/16495)** or its VR build — Required for caching and storage
 - **[PO3 Papyrus Extender](https://www.nexusmods.com/skyrimspecialedition/mods/22854)** or Papyrus Extender VR — Required for inventory optimization

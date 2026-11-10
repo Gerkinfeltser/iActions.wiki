@@ -2,7 +2,7 @@
 
 **Version 0.6.8 candidate** — NPCs drink, get drunk, sober up, request food, and trade items via SkyrimNet.
 
-> **[SkyrimNet Beta 25 or newer]([SKYRIMNET_NEXUS_URL]) is REQUIRED. Earlier versions are not supported.**
+> **[SkyrimNet Beta 25 or newer](https://www.nexusmods.com/skyrimspecialedition/mods/198346) is REQUIRED. Earlier versions are not supported.**
 >
 > **Upgrading from v0.6.7 does not require a clean-save migration. Replace the old mod folder rather than merging files.**
 
@@ -31,7 +31,7 @@
 
 - Skyrim SE/AE or VR
 - SKSE64 or SKSEVR, with Address Library matching your runtime
-- **[SkyrimNet Beta 25 or newer]([SKYRIMNET_NEXUS_URL]) — REQUIRED**
+- **[SkyrimNet Beta 25 or newer](https://www.nexusmods.com/skyrimspecialedition/mods/198346) — REQUIRED**
 - [JContainers SE](https://www.nexusmods.com/skyrimspecialedition/mods/16495) or its VR build
 - [PO3 Papyrus Extender](https://www.nexusmods.com/skyrimspecialedition/mods/22854) or Papyrus Extender VR
 - [SkyUI SE](https://www.nexusmods.com/skyrimspecialedition/mods/12604) or SkyUI VR
