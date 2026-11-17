@@ -2,8 +2,6 @@
 
 **Version 0.7.0** — NPCs drink, get drunk, sober up, request food, and trade items via SkyrimNet.
 
-**Made with AI.** iActions couldn't have been made without the aid of AI, but it is tested by real humans.
-
 > **[SkyrimNet](https://www.nexusmods.com/skyrimspecialedition/mods/198346) is REQUIRED.**
 >
 > **Upgrading from v0.6.7 does not require a clean-save migration. Replace the old mod folder rather than merging files.**
@@ -53,6 +51,8 @@
 ## About
 
 This mod extends SkyrimNet with drunk-related NPC behaviors. NPCs can drink alcohol, become visibly intoxicated with OAR animations, and gradually sober up over time.
+
+**Made with AI.** iActions couldn't have been made without the aid of AI, but it is tested by real humans.
 
 > **Note:** Documentation written by LLM, reviewed by human. Found an issue? [Report it on GitHub](https://github.com/Gerkinfeltser/iActions).
 
