@@ -9,6 +9,8 @@
 - **[JContainers SE](https://www.nexusmods.com/skyrimspecialedition/mods/16495)** or its VR build — Required for caching and storage
 - **[PO3 Papyrus Extender](https://www.nexusmods.com/skyrimspecialedition/mods/22854)** or Papyrus Extender VR — Required for inventory optimization
 - **[SkyUI SE](https://www.nexusmods.com/skyrimspecialedition/mods/12604) or SkyUI VR** — Required for the MCM
+- **[PapyrusUtil SE](https://www.nexusmods.com/skyrimspecialedition/mods/13048)** or its VR build — Required for storage and NPC scans (SkyrimNet also requires it)
+- **[Magelight UI](https://www.nexusmods.com/skyrimspecialedition/mods/193303)** — OPTIONAL; drink and food requests use the iActions prompt when it is installed (tested on 1.7.104), otherwise Papyrus MessageBox
 - **[Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578)** — Required for choice dialogs on supported runtimes; the normal v1.0.0 file worked on Skyrim VR. Unavailable on 1.7.x, where the workaround below applies
 
 ### v0.6.8 compatibility and limitations
