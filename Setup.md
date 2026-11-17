@@ -12,7 +12,7 @@
 - **[PapyrusUtil SE](https://www.nexusmods.com/skyrimspecialedition/mods/13048)** or its VR build — Required for storage and NPC scans (SkyrimNet also requires it)
 - **A request prompt, one of:**
   - **[Magelight UI](https://www.nexusmods.com/skyrimspecialedition/mods/193303)** 1.6.0 or newer — recommended; drink and food requests use the iActions prompt. Works on 1.7.x; tested on 1.6.1170 and 1.7.104, untested on VR. SeverActions includes a copy
-  - **[Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578)** — older; unavailable on Skyrim 1.7.x and expected to be dropped in a later version; v1.0.0 worked on VR
+  - **[Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578)** — older and expected to be dropped in a later version; v1.0.0 worked on VR; on 1.7.104 add the community [PapyrusMessageBox-1.7.104](https://www.nexusmods.com/skyrimspecialedition/mods/193932) build
   - With neither, use the MCM workaround below
 - **[Keyword Item Distributor](https://www.nexusmods.com/skyrimspecialedition/mods/55728)** — OPTIONAL; to tag mod drinks with the keyword `iActions_Alcohol`
 
@@ -27,7 +27,7 @@ Drinking, food requests, arrow extraction and sobering are individual actions, w
 
 ### No request prompt? MCM workaround
 
-With neither Magelight UI nor Papyrus MessageBox (unavailable on 1.7.x), open the iActions MCM before using player-supplied drinking or food requests:
+With neither Magelight UI nor Papyrus MessageBox (on 1.7.104 it needs a community build), open the iActions MCM before using player-supplied drinking or food requests:
 
 1. Under **Drunk Behavior**, turn **Auto-Take Alcohol ON**. If it is greyed out, enable **Require Alcohol in Inventory** first.
 2. Under **Configuration**, turn **Auto-Give Food ON** and choose your **Auto-Give Max Food Items** limit.

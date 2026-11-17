@@ -24,7 +24,7 @@ NPCs progress through 5 intoxication tiers:
 
 ### Alcohol Provisioning
 
-**No request prompt:** with neither Magelight UI nor Papyrus MessageBox (unavailable on 1.7.x), enable MCM **Drunk Behavior → Auto-Take Alcohol** before using player-supplied drinks; if greyed out, enable **Require Alcohol in Inventory** first. This transfers a drink automatically without asking you to choose or decline. Normal NPC-owned drinking does not need it, but named-drink requests can check your inventory first. Keep it enabled after resets; the choices below need a request prompt.
+**No request prompt:** with neither Magelight UI nor Papyrus MessageBox (on 1.7.104 it needs a community build), enable MCM **Drunk Behavior → Auto-Take Alcohol** before using player-supplied drinks; if greyed out, enable **Require Alcohol in Inventory** first. This transfers a drink automatically without asking you to choose or decline. Normal NPC-owned drinking does not need it, but named-drink requests can check your inventory first. Keep it enabled after resets; the choices below need a request prompt.
 
 When an NPC wants to drink but has no alcohol, a dynamic dialog appears showing the NPC's name:
 
@@ -263,7 +263,7 @@ This works without CC Survival Mode installed — `Update.esm` ships with all Sk
 ### v0.7.0
 - **Skyrim VR support** — One native DLL for Skyrim SE/AE and VR (the unpublished 0.6.8 build).
 - **Drinks from other NPCs** — NPCs hand each other drinks, merchants sell them, and a drinker with nothing buys from a nearby merchant who sells alcohol; see [Where drinks come from](#where-drinks-come-from).
-- **Request prompt** — Drink and food requests use an iActions prompt in [Magelight UI](https://www.nexusmods.com/skyrimspecialedition/mods/193303). It replaces Papyrus MessageBox, which still works where installed but is unavailable on 1.7.x and expected to be dropped later.
+- **Request prompt** — Drink and food requests use an iActions prompt in [Magelight UI](https://www.nexusmods.com/skyrimspecialedition/mods/193303). It replaces Papyrus MessageBox, which still works where installed (on 1.7.104 with a community build) and is expected to be dropped later.
 - **Keyword drinks** — Items with the keyword `iActions_Alcohol` count as alcohol (works with Keyword Item Distributor).
 - **New MCM options** — NPC Drinks on the House and Short-Lived Drink Events (Drunk Behavior page, both off by default).
 - **Fixes** — Drunk-NPC limit, sobering race, one bottle drunk twice, unusual mod drink names.
