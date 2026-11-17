@@ -13,9 +13,9 @@
 - **[Magelight UI](https://www.nexusmods.com/skyrimspecialedition/mods/193303)** — OPTIONAL; drink and food requests use the iActions prompt when it is installed (tested on 1.7.104), otherwise Papyrus MessageBox
 - **[Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578)** — Required for choice dialogs on supported runtimes; the normal v1.0.0 file worked on Skyrim VR. Unavailable on 1.7.x, where the workaround below applies
 
-### v0.6.8 compatibility and limitations
+### v0.7.0 compatibility and limitations
 
-One native DLL supports Skyrim SE/AE and VR. Tested on 0.6.8: Skyrim 1.6.1170, 1.7.104 and VR 1.4.15. Expected to work on 1.5.97, 1.6.640 and 1.7.99 via Address Library, but untested.
+One native DLL supports Skyrim SE/AE and VR. The DLL was tested on Skyrim 1.6.1170, 1.7.104 and VR 1.4.15 (as the unpublished 0.6.8 build); the 0.7.0 drink changes were tested on 1.6.1170 and 1.7.104. Expected to work on 1.5.97, 1.6.640 and 1.7.99 via Address Library, but untested.
 
 Match SKSE64/SKSEVR and Address Library to your Skyrim executable, and use compatible builds of SkyrimNet and the dependencies above. Back up your save and co-save, and use a separate save when trying the update.
 
@@ -29,13 +29,13 @@ Before using player-supplied drinking or food requests, open the iActions MCM:
 1. Under **Drunk Behavior**, turn **Auto-Take Alcohol ON**. If it is greyed out, enable **Require Alcohol in Inventory** first.
 2. Under **Configuration**, turn **Auto-Give Food ON** and choose your **Auto-Give Max Food Items** limit.
 
-Papyrus MessageBox choice dialogs remain unavailable on 1.7.x. On VR, the normal v1.0.0 file worked; this workaround is optional if you prefer no dialogs. Other dependencies still need to support your runtime; this workaround does not certify the full compatibility matrix.
+With the optional [Magelight UI](https://www.nexusmods.com/skyrimspecialedition/mods/193303) installed, iActions shows its own request prompt instead of a MessageBox, so this workaround is not needed (tested on 1.7.104). Papyrus MessageBox choice dialogs remain unavailable on 1.7.x. On VR, the normal v1.0.0 file worked; this workaround is optional if you prefer no dialogs. Other dependencies still need to support your runtime; this workaround does not certify the full compatibility matrix.
 
 ### Optional animations
 - **[Open Animation Replacer (OAR)](https://www.nexusmods.com/skyrimspecialedition/mods/92109)** — OPTIONAL; supports VR. iActions includes a drunk-animation configuration adapted from samuelga24's Drunk or drugged animations OAR.
 - **[Drunk or drugged animations OAR](https://www.nexusmods.com/skyrimspecialedition/mods/62191)** by samuelga24 — OPTIONAL separate animation download; assets are not included.
 
-Load iActions after the optional animation mod. The iActions config replaces its config, so its other-mod triggers (SunHelm, iNeed, etc.) no longer apply while this override is active. Hide or remove the iActions config to restore them.
+Load iActions after the optional animation mod.
 
 > Animation credit: samuelga24. No permission to redistribute or modify the separately downloaded animation assets is implied.
 
@@ -46,7 +46,7 @@ Load iActions after the optional animation mod. The iActions config replaces its
 ### Fresh Install
 
 1. Install all requirements listed above.
-2. Install the v0.6.8 ZIP from [iActions on Nexus Mods]([IACTIONS_NEXUS_URL]) with your mod manager. The ESP, meshes, Scripts, SKSE, Source and `README-iActions.md` belong at the mod folder root, with no extra `iActions/` or `Data/` wrapper. Enable only one iActions copy.
+2. Install the v0.7.0 ZIP from [iActions on Nexus Mods](https://www.nexusmods.com/skyrimspecialedition/mods/198692) with your mod manager. The ESP, meshes, Scripts, SKSE, Source and `README-iActions.md` belong at the mod folder root, with no extra `iActions/` or `Data/` wrapper. Enable only one iActions copy.
 3. If using the optional animation mod, load `iActions.esp` **AFTER** it.
    - In MO2, drag iActions below "Drunk or drugged animations OAR" in the left pane, if installed.
 4. Enable `iActions.esp`
@@ -63,15 +63,15 @@ setstage SKI_ConfigManagerInstance 1
 
 ## Upgrading
 
-> **SkyrimNet is required for iActions v0.6.8.** Match SKSE64/SKSEVR and Address Library to your Skyrim executable before launching the game.
+> **SkyrimNet is required for iActions v0.7.0.** Match SKSE64/SKSEVR and Address Library to your Skyrim executable before launching the game.
 >
 > **Upgrading from v0.6.7 does not require a clean-save migration. Replace the previous mod folder rather than merging files.**
 
-### From v0.6.7 to v0.6.8
+### From v0.6.7 (or the 0.6.8 candidate) to v0.7.0
 
 1. Install or update to **SkyrimNet**
 2. Replace the previous iActions mod folder; enable only one copy. No clean-save migration is required.
-3. No MCM uninstall preparation is required.
+3. No MCM uninstall preparation is required. The new MCM options (NPC Drinks on the House, Short-Lived Drink Events) start off.
 
 ### Historical v0.6.5/v0.6.6 to v0.6.7 notes
 
@@ -100,12 +100,12 @@ The v0.5.0 ESL conversion requires a clean migration from v0.4.x:
 2. Save, exit, disable mod, load, save
 3. Install new version, enable, load
 
-### From v0.5.7 to v0.6.8
+### From v0.5.7 to v0.7.0
 
 1. Install [Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578) for supported runtimes; on 1.7.x follow the auto-give workaround above. On VR, MessageBox v1.0.0 worked; the workaround is optional if you prefer no dialogs.
 2. Install or update to SkyrimNet, then replace the previous iActions mod folder rather than merging files — no clean-save migration needed
 
-### From v0.6.0 to v0.6.8
+### From v0.6.0 to v0.7.0
 
 1. Install or update to SkyrimNet, then replace the previous iActions mod folder rather than merging files — no clean-save migration needed
 2. Optional: edit `SKSE/Plugins/iActions/extra_alcohol.json` to add mod-specific drinks
