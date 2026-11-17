@@ -18,7 +18,7 @@
 
 ### v0.7.0 compatibility and limitations
 
-One native DLL supports Skyrim SE/AE and VR. The DLL was tested on Skyrim 1.6.1170, 1.7.104 and VR 1.4.15 (as the unpublished 0.6.8 build); the 0.7.0 drink changes were tested on 1.6.1170 and 1.7.104. Expected to work on 1.5.97, 1.6.640 and 1.7.99 via Address Library, but untested.
+One native DLL supports Skyrim SE/AE and VR. 0.7.0 (DLL and drink changes) was tested on Skyrim 1.6.1170 and 1.7.104; VR 1.4.15 was tested with the 0.6.8 build; 0.7.0 is untested on VR. Expected to work on 1.5.97, 1.6.640 and 1.7.99 via Address Library, but untested.
 
 Match SKSE64/SKSEVR and Address Library to your Skyrim executable, and use compatible builds of SkyrimNet and the dependencies above. Back up your save and co-save, and use a separate save when trying the update.
 
@@ -49,7 +49,7 @@ Load iActions after the optional animation mod.
 ### Fresh Install
 
 1. Install all requirements listed above.
-2. Install the v0.7.0 ZIP from [iActions on Nexus Mods](https://www.nexusmods.com/skyrimspecialedition/mods/198692) with your mod manager. The ESP, meshes, Scripts, SKSE, Source and `README-iActions.md` belong at the mod folder root, with no extra `iActions/` or `Data/` wrapper. Enable only one iActions copy.
+2. Install the v0.7.0 ZIP from [iActions on Nexus Mods](https://www.nexusmods.com/skyrimspecialedition/mods/198692) with your mod manager. The ESP, Magelight, meshes, Scripts, SKSE, Source and `README-iActions.md` belong at the mod folder root, with no extra `iActions/` or `Data/` wrapper. Enable only one iActions copy.
 3. If using the optional animation mod, load `iActions.esp` **AFTER** it.
    - In MO2, drag iActions below "Drunk or drugged animations OAR" in the left pane, if installed.
 4. Enable `iActions.esp`
@@ -177,6 +177,6 @@ If using the optional OAR animation mod, load iActions **after** it.
 
 | Setting | Range | Default | Description |
 |---------|-------|---------|-------------|
-| **PointsPerSleepHour** | 0-100 | 4 | Controls how many drunk points NPCs lose per hour of sleep. Set to 0 to disable sleep sobering. Example: 8 hours sleep × 4 points/hour = 32 points lost. |
+| **PointsPerSleepHour** | 0-40 | 4 | Controls how many drunk points NPCs lose per hour of sleep. Set to 0 to disable sleep sobering. Example: 8 hours sleep × 4 points/hour = 32 points lost. |
 
 For all other MCM settings, see the **[Guide](Guide)**.

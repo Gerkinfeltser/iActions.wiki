@@ -59,7 +59,7 @@ When an NPC drinks, iActions looks for the drink in this order and stops at the 
    - A giver who is dead or too far from the drinker is ignored.
 2. **The drinker's own inventory.**
 3. **The nearest merchant who sells alcohol.** When no NPC giver was named (or you were named but carry no alcohol), a drinker with nothing buys from the nearest merchant within reach whose stock has alcohol: an innkeeper, a tavern keeper, a general store. Same price and gold check as above; only when alcohol is required. With MCM **Drunk Behavior → NPC Drinks on the House** on (default off), no gold changes hands, here and in step 1, but the narration reads as a normal sale, so neither NPC knows it was free. Your own trades are unchanged.
-4. **A free drink**, when alcohol is not required (MCM **Require Alcohol in Inventory** off, or in an inn with the inn option on).
+4. **A free drink**, when alcohol is not required (MCM **Require Alcohol in Inventory** off, or in an inn with **Disable Alcohol Requirement in Inns** on; only locations Skyrim tags as inns count, and some taverns, such as the Drunken Huntsman, are not tagged).
 5. **You**, only when SkyrimNet names you as the giver: the request prompt (or Auto-Take) gives a drink from your inventory.
 
 If the NPC asks for a drink by name ("a bottle of Black-Briar Mead"), each step looks for that drink first. The narration says where the drink came from, and the drinker reacts (with a giver or seller, the drinker decides who to address).
@@ -141,7 +141,7 @@ NPCs can request to trade items with you:
 Drunk NPCs gradually sober up while you sleep:
 
 - **How it works**: When you sleep in a bed, all drunk NPCs lose points based on hours slept
-- **PointsPerSleepHour MCM Setting**: Controls the sobering rate (0-100, default: 4)
+- **PointsPerSleepHour MCM Setting**: Controls the sobering rate (0-40, default: 4)
   - Example: 8 hours sleep × 4 points/hour = 32 points lost (~4 drunk tiers)
   - Set to 0 to disable sleep sobering entirely
 - **Save-compatible**: Works with existing drunk NPCs from v0.5.5 saves
@@ -190,7 +190,7 @@ This works without CC Survival Mode installed — `Update.esm` ships with all Sk
 | Setting | Default | Effect |
 |---------|---------|--------|
 | Require Alcohol in Inventory | ON | NPCs need alcohol items to drink |
-| Disable Requirement in Inns | OFF | Waive alcohol requirement in taverns |
+| Disable Alcohol Requirement in Inns | OFF | Waive the alcohol requirement in locations tagged as inns (not every tavern is) |
 | Auto-Take Alcohol | OFF | Skip dialog, auto-give drinks |
 | NPC Drinks on the House | OFF | No gold changes hands when an NPC buys a drink, but the narration reads as a normal sale, so neither NPC knows it was free (your trades unchanged) |
 | Short-Lived Drink Events | OFF | Drink results stay in scene context for 2 minutes and are never saved to history or memories |
@@ -201,7 +201,7 @@ This works without CC Survival Mode installed — `Update.esm` ships with all Sk
 | Points Per Drink | 2 | Points gained per drink |
 | Points Per Decay | 1 | Points lost per poll cycle |
 | Poll Rate | 300s | Time between decay checks |
-| **PointsPerSleepHour** | **4** | **Points lost per hour of sleep (0-100, 0=disabled)** |
+| **PointsPerSleepHour** | **4** | **Points lost per hour of sleep (0-40, 0=disabled)** |
 
 ### Configuration Page
 
@@ -305,7 +305,7 @@ This works without CC Survival Mode installed — `Update.esm` ships with all Sk
 
 ### v0.5.7
 - **Sleep Sobering** — Drunk NPCs sober up while you sleep
-- **PointsPerSleepHour MCM Setting** — Configure sleep sobering rate (0-100, default: 4)
+- **PointsPerSleepHour MCM Setting** — Configure sleep sobering rate (0-40, default: 4)
 - Save-compatible with v0.5.5
 
 ### v0.5.5
