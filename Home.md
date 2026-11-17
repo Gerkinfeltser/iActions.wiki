@@ -24,7 +24,7 @@
 - **Sleep Sobering** — NPCs sober up while you sleep (configurable rate)
 - **Receive Food** — Followers request food via dynamic dialog (survival-friendly)
 - **Item Exchange** — NPCs can request to trade items with you
-- **OAR Animations** — Drunk sway, stumbling and drinking idles via the included first-party trigger configuration
+- **OAR Animations** — Drunk sway, stumbling and drinking idles via the included OAR configuration, adapted from samuelga24's Drunk or drugged animations OAR
 - **Optimized Inventory Detection** — Cached alcohol lookups and inventory checks
 
 ## Requirements

@@ -49,6 +49,20 @@ The FormList `iActions_AlcoholList` defines recognized drinks:
 
 **Adding custom drinks** — see [Custom Drinks](#custom-drinks) below.
 
+### Where drinks come from
+
+When an NPC drinks, iActions looks for the drink in this order and stops at the first one it finds:
+
+1. **Another NPC (the giver).** When SkyrimNet names an NPC as handing or selling the drink:
+   - If the giver carries alcohol, they hand one over.
+   - If not, and the giver is a merchant (an innkeeper, for example), the drinker buys one from the giver's shop stock at its base price. A drinker without enough gold doesn't drink, and the narration says why. Buying only happens when alcohol is required.
+   - A giver who is dead or too far from the drinker is ignored.
+2. **The drinker's own inventory.**
+3. **A free drink**, when alcohol is not required (MCM **Require Alcohol in Inventory** off, or in an inn with the inn option on).
+4. **You**, only when SkyrimNet names you as the giver: the request prompt (or Auto-Take) gives a drink from your inventory.
+
+If the NPC asks for a drink by name ("a bottle of Black-Briar Mead"), each step looks for that drink first. The narration says where the drink came from, and the giver or seller is the one who answers.
+
 ### Custom Drinks
 
 You can add mod-added alcoholic beverages (CC content, mod-added drinks) without editing the ESP. Create or edit:
@@ -242,6 +256,13 @@ This works without CC Survival Mode installed — `Update.esm` ships with all Sk
 ---
 
 ## Changelog
+
+### v0.7.0
+- **Skyrim VR support** — One native DLL for Skyrim SE/AE and VR (the unpublished 0.6.8 build).
+- **Drinks from other NPCs** — NPCs hand each other drinks, and merchants sell them; see [Where drinks come from](#where-drinks-come-from).
+- **Request prompt** — With the optional [Magelight UI](https://www.nexusmods.com/skyrimspecialedition/mods/193303), drink and food requests use an iActions prompt; otherwise Papyrus MessageBox.
+- **Keyword drinks** — Items with the keyword `iActions_Alcohol` count as alcohol (works with Keyword Item Distributor).
+- **Fixes** — Drunk-NPC limit, sobering race, one bottle drunk twice, unusual mod drink names.
 
 ### v0.6.7
 - **Individual actions** — Drinking, food requests, arrow extraction and sobering are no longer grouped under Food and Drink / Health and Recovery.

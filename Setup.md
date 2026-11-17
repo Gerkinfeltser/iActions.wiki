@@ -30,7 +30,7 @@ Before using player-supplied drinking or food requests, open the iActions MCM:
 Papyrus MessageBox choice dialogs remain unavailable on 1.7.x. On VR, the normal v1.0.0 file worked; this workaround is optional if you prefer no dialogs. Other dependencies still need to support your runtime; this workaround does not certify the full compatibility matrix.
 
 ### Optional animations
-- **[Open Animation Replacer (OAR)](https://www.nexusmods.com/skyrimspecialedition/mods/92109)** — OPTIONAL; supports VR. iActions includes a first-party drunk-animation trigger configuration.
+- **[Open Animation Replacer (OAR)](https://www.nexusmods.com/skyrimspecialedition/mods/92109)** — OPTIONAL; supports VR. iActions includes a drunk-animation configuration adapted from samuelga24's Drunk or drugged animations OAR.
 - **[Drunk or drugged animations OAR](https://www.nexusmods.com/skyrimspecialedition/mods/62191)** by samuelga24 — OPTIONAL separate animation download; assets are not included.
 
 Load iActions after the optional animation mod. The iActions config replaces its config, so its other-mod triggers (SunHelm, iNeed, etc.) no longer apply while this override is active. Hide or remove the iActions config to restore them.
@@ -154,8 +154,6 @@ Warnings like this can appear after uninstalling a script-based mod. Their effec
 ## Load Order
 
 If using the optional OAR animation mod, load iActions **after** it.
-
-The included first-party iActions config replaces the animation mod's config, so its other-mod triggers (SunHelm, iNeed, etc.) no longer apply while this override is active. Hide or remove the iActions config to restore those triggers.
 
 ---
 
