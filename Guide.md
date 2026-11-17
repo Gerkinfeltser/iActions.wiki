@@ -62,7 +62,7 @@ When an NPC drinks, iActions looks for the drink in this order and stops at the 
 4. **A free drink**, when alcohol is not required (MCM **Require Alcohol in Inventory** off, or in an inn with the inn option on).
 5. **You**, only when SkyrimNet names you as the giver: the request prompt (or Auto-Take) gives a drink from your inventory.
 
-If the NPC asks for a drink by name ("a bottle of Black-Briar Mead"), each step looks for that drink first. The narration says where the drink came from, and the drinker speaks to the giver or seller.
+If the NPC asks for a drink by name ("a bottle of Black-Briar Mead"), each step looks for that drink first. The narration says where the drink came from, and the drinker reacts (with a giver or seller, the drinker decides who to address).
 
 ### Custom Drinks
 
@@ -193,6 +193,7 @@ This works without CC Survival Mode installed — `Update.esm` ships with all Sk
 | Disable Requirement in Inns | OFF | Waive alcohol requirement in taverns |
 | Auto-Take Alcohol | OFF | Skip dialog, auto-give drinks |
 | NPC Drinks on the House | OFF | NPCs buying a drink from a merchant pay nothing (your trades unchanged) |
+| Short-Lived Drink Events | OFF | Drink results stay in scene context for 2 minutes and are never saved to history or memories |
 | Enable Auto-Sobering | ON | Gradual point decay over time |
 | Enable Drunk Level Cap | ON | Cap progression at Blackout |
 | Max Drunk NPCs | 32 | Performance limit (8-128) |
@@ -264,6 +265,7 @@ This works without CC Survival Mode installed — `Update.esm` ships with all Sk
 - **Drinks from other NPCs** — NPCs hand each other drinks, merchants sell them, and a drinker with nothing buys from a nearby merchant who sells alcohol; see [Where drinks come from](#where-drinks-come-from).
 - **Request prompt** — With the optional [Magelight UI](https://www.nexusmods.com/skyrimspecialedition/mods/193303), drink and food requests use an iActions prompt; otherwise Papyrus MessageBox.
 - **Keyword drinks** — Items with the keyword `iActions_Alcohol` count as alcohol (works with Keyword Item Distributor).
+- **New MCM options** — NPC Drinks on the House and Short-Lived Drink Events (Drunk Behavior page, both off by default).
 - **Fixes** — Drunk-NPC limit, sobering race, one bottle drunk twice, unusual mod drink names.
 
 ### v0.6.7
