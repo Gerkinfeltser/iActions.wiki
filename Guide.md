@@ -24,7 +24,7 @@ NPCs progress through 5 intoxication tiers:
 
 ### Alcohol Provisioning
 
-**Temporary 1.7.x limitation:** Papyrus MessageBox has not yet been rebuilt for 1.7.x. Enable MCM **Drunk Behavior → Auto-Take Alcohol** before using player-supplied drinks; if greyed out, enable **Require Alcohol in Inventory** first. This transfers a drink automatically without asking you to choose or decline. Normal NPC-owned drinking does not need it, but named-drink requests can check your inventory first. Keep it enabled after resets; the dialog choices below require a compatible MessageBox build.
+**No request prompt:** with neither Magelight UI nor Papyrus MessageBox (unavailable on 1.7.x), enable MCM **Drunk Behavior → Auto-Take Alcohol** before using player-supplied drinks; if greyed out, enable **Require Alcohol in Inventory** first. This transfers a drink automatically without asking you to choose or decline. Normal NPC-owned drinking does not need it, but named-drink requests can check your inventory first. Keep it enabled after resets; the choices below need a request prompt.
 
 When an NPC wants to drink but has no alcohol, a dynamic dialog appears showing the NPC's name:
 
@@ -35,7 +35,7 @@ When an NPC wants to drink but has no alcohol, a dynamic dialog appears showing 
 3. **"Give (Choose)"** — Open container menu to select which drink
 4. **"Nope"** — Decline
 
-Dialog uses `SkyMessage.Show()` (Papyrus MessageBox) to display the actual NPC name dynamically.
+The prompt uses Magelight UI when installed, otherwise `SkyMessage.Show()` (Papyrus MessageBox), and shows the actual NPC name.
 
 **What counts as alcohol:**
 
@@ -152,7 +152,7 @@ Drunk NPCs gradually sober up while you sleep:
 
 Followers can request food from the player via dynamic dialog. Designed for survival mode playthroughs where followers otherwise ignore hunger entirely. Restricted to followers only (via action eligibility rules).
 
-**Temporary 1.7.x limitation:** Enable MCM **Configuration → Auto-Give Food** before using food requests. Food transfers automatically without the choice/decline dialog below, up to **Auto-Give Max Food Items**. Keep the toggle enabled after resets until a compatible Papyrus MessageBox build is available.
+**No request prompt:** with neither Magelight UI nor Papyrus MessageBox, enable MCM **Configuration → Auto-Give Food** before using food requests. Food transfers automatically without the choice/decline prompt below, up to **Auto-Give Max Food Items**. Keep the toggle enabled after resets.
 
 > **Note:** Currently tuned for CC Survival Mode. Support for other survival mods may come if there's demand.
 
@@ -263,7 +263,7 @@ This works without CC Survival Mode installed — `Update.esm` ships with all Sk
 ### v0.7.0
 - **Skyrim VR support** — One native DLL for Skyrim SE/AE and VR (the unpublished 0.6.8 build).
 - **Drinks from other NPCs** — NPCs hand each other drinks, merchants sell them, and a drinker with nothing buys from a nearby merchant who sells alcohol; see [Where drinks come from](#where-drinks-come-from).
-- **Request prompt** — With the optional [Magelight UI](https://www.nexusmods.com/skyrimspecialedition/mods/193303), drink and food requests use an iActions prompt; otherwise Papyrus MessageBox.
+- **Request prompt** — Drink and food requests use an iActions prompt in [Magelight UI](https://www.nexusmods.com/skyrimspecialedition/mods/193303). It replaces Papyrus MessageBox, which still works where installed but is unavailable on 1.7.x and expected to be dropped later.
 - **Keyword drinks** — Items with the keyword `iActions_Alcohol` count as alcohol (works with Keyword Item Distributor).
 - **New MCM options** — NPC Drinks on the House and Short-Lived Drink Events (Drunk Behavior page, both off by default).
 - **Fixes** — Drunk-NPC limit, sobering race, one bottle drunk twice, unusual mod drink names.
@@ -271,7 +271,7 @@ This works without CC Survival Mode installed — `Update.esm` ships with all Sk
 ### v0.6.7
 - **Individual actions** — Drinking, food requests, arrow extraction and sobering are no longer grouped under Food and Drink / Health and Recovery.
 - **Upgrading** — Replace the previous iActions mod folder instead of merging files, and enable only one copy.
-- **Skyrim versions** — Compatibility work targets selected Skyrim 1.5.x, 1.6.x and 1.7.x versions. See [Setup](Setup) for version requirements and the temporary 1.7.x auto-give workaround.
+- **Skyrim versions** — Compatibility work targets selected Skyrim 1.5.x, 1.6.x and 1.7.x versions. See [Setup](Setup) for version requirements and the MCM workaround when no request prompt is installed.
 - **Installation layout** — The ZIP has a flat mod root with `iActions.esp`, Scripts, Source, meshes, SKSE and the updated `README-iActions.md`; enable only one iActions copy.
 
 

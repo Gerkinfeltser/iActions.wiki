@@ -10,8 +10,8 @@
 
 ## What's New in v0.6.8
 
-- **Skyrim VR support** — One native DLL supports Skyrim SE/AE and VR. Tested on 0.6.8: Skyrim 1.6.1170, 1.7.104 and VR 1.4.15. Expected to work on 1.5.97, 1.6.640 and 1.7.99 via Address Library, but untested.
-- **MessageBox workaround** — MessageBox remains unavailable on 1.7.x; use the MCM workaround there. VR choice dialog worked; the workaround is optional on VR if you prefer no dialogs. See [Setup](Setup#temporary-messagebox-workaround-17x).
+- **Skyrim VR support** — One native DLL supports Skyrim SE/AE and VR. The DLL was tested on Skyrim 1.6.1170, 1.7.104 and VR 1.4.15. Expected to work on 1.5.97, 1.6.640 and 1.7.99 via Address Library, but untested.
+- **Request prompt** — Drink and food requests ask you through Magelight UI, which replaces Papyrus MessageBox (unavailable on 1.7.x, expected to be dropped later). With neither, use the MCM workaround. See [Setup](Setup#no-request-prompt-mcm-workaround).
 - **Upgrade installation** — Replace the previous mod folder and enable only one iActions copy; no clean-save migration is required from v0.6.7.
 - **SkyrimNet required** — Actions and prompts use the `phospheneoverdrive.iactions` external bundle
 - **Canonical action names** — SkyrimNet action identifiers use snake_case
@@ -37,7 +37,9 @@
 - [JContainers SE](https://www.nexusmods.com/skyrimspecialedition/mods/16495) or its VR build
 - [PO3 Papyrus Extender](https://www.nexusmods.com/skyrimspecialedition/mods/22854) or Papyrus Extender VR
 - [SkyUI SE](https://www.nexusmods.com/skyrimspecialedition/mods/12604) or SkyUI VR
-- [Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578) for choice dialogs on supported runtimes; the normal v1.0.0 file worked on Skyrim VR. Unavailable on Skyrim 1.7.x, where the MCM workaround applies
+- [PapyrusUtil SE](https://www.nexusmods.com/skyrimspecialedition/mods/13048) or its VR build
+- For request prompts, [Magelight UI](https://www.nexusmods.com/skyrimspecialedition/mods/193303) (recommended) or [Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578) (unavailable on 1.7.x); with neither, the MCM workaround applies
+- [Keyword Item Distributor](https://www.nexusmods.com/skyrimspecialedition/mods/55728) — OPTIONAL, to tag mod drinks
 - [Open Animation Replacer](https://www.nexusmods.com/skyrimspecialedition/mods/92109) — OPTIONAL
 - Optional separate animation download: [Drunk or drugged animations OAR](https://www.nexusmods.com/skyrimspecialedition/mods/62191) by samuelga24 (assets not included)
 

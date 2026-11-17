@@ -10,8 +10,11 @@
 - **[PO3 Papyrus Extender](https://www.nexusmods.com/skyrimspecialedition/mods/22854)** or Papyrus Extender VR — Required for inventory optimization
 - **[SkyUI SE](https://www.nexusmods.com/skyrimspecialedition/mods/12604) or SkyUI VR** — Required for the MCM
 - **[PapyrusUtil SE](https://www.nexusmods.com/skyrimspecialedition/mods/13048)** or its VR build — Required for storage and NPC scans (SkyrimNet also requires it)
-- **[Magelight UI](https://www.nexusmods.com/skyrimspecialedition/mods/193303)** — OPTIONAL; drink and food requests use the iActions prompt when it is installed (tested on 1.7.104), otherwise Papyrus MessageBox
-- **[Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578)** — Required for choice dialogs on supported runtimes; the normal v1.0.0 file worked on Skyrim VR. Unavailable on 1.7.x, where the workaround below applies
+- **A request prompt, one of:**
+  - **[Magelight UI](https://www.nexusmods.com/skyrimspecialedition/mods/193303)** 1.6.0 or newer — recommended; drink and food requests use the iActions prompt. Works on 1.7.x; tested on 1.6.1170 and 1.7.104, untested on VR. SeverActions includes a copy
+  - **[Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578)** — older; unavailable on Skyrim 1.7.x and expected to be dropped in a later version; v1.0.0 worked on VR
+  - With neither, use the MCM workaround below
+- **[Keyword Item Distributor](https://www.nexusmods.com/skyrimspecialedition/mods/55728)** — OPTIONAL; to tag mod drinks with the keyword `iActions_Alcohol`
 
 ### v0.7.0 compatibility and limitations
 
@@ -22,14 +25,14 @@ Match SKSE64/SKSEVR and Address Library to your Skyrim executable, and use compa
 Drinking, food requests, arrow extraction and sobering are individual actions, without the former Food and Drink / Health and Recovery groups. **Replace the previous iActions mod folder rather than merging files**, so old category files cannot survive the update. Enable only one iActions copy.
 
 
-### Temporary MessageBox workaround (1.7.x)
+### No request prompt? MCM workaround
 
-Before using player-supplied drinking or food requests, open the iActions MCM:
+With neither Magelight UI nor Papyrus MessageBox (unavailable on 1.7.x), open the iActions MCM before using player-supplied drinking or food requests:
 
 1. Under **Drunk Behavior**, turn **Auto-Take Alcohol ON**. If it is greyed out, enable **Require Alcohol in Inventory** first.
 2. Under **Configuration**, turn **Auto-Give Food ON** and choose your **Auto-Give Max Food Items** limit.
 
-With the optional [Magelight UI](https://www.nexusmods.com/skyrimspecialedition/mods/193303) installed, iActions shows its own request prompt instead of a MessageBox, so this workaround is not needed (tested on 1.7.104). Papyrus MessageBox choice dialogs remain unavailable on 1.7.x. On VR, the normal v1.0.0 file worked; this workaround is optional if you prefer no dialogs. Other dependencies still need to support your runtime; this workaround does not certify the full compatibility matrix.
+With a prompt installed, this workaround is optional, for players who prefer not to be asked. Other dependencies still need to support your runtime; this workaround does not certify the full compatibility matrix.
 
 ### Optional animations
 - **[Open Animation Replacer (OAR)](https://www.nexusmods.com/skyrimspecialedition/mods/92109)** — OPTIONAL; supports VR. iActions includes a drunk-animation configuration adapted from samuelga24's Drunk or drugged animations OAR.
@@ -102,7 +105,7 @@ The v0.5.0 ESL conversion requires a clean migration from v0.4.x:
 
 ### From v0.5.7 to v0.7.0
 
-1. Install [Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578) for supported runtimes; on 1.7.x follow the auto-give workaround above. On VR, MessageBox v1.0.0 worked; the workaround is optional if you prefer no dialogs.
+1. Install Magelight UI (or Papyrus MessageBox where available) for request prompts; with neither, follow the MCM workaround above.
 2. Install or update to SkyrimNet, then replace the previous iActions mod folder rather than merging files — no clean-save migration needed
 
 ### From v0.6.0 to v0.7.0
