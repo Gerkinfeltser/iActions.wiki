@@ -1,6 +1,8 @@
 # iActions [Drunk+] for SkyrimNet
 
-**Version 0.6.8 candidate** — NPCs drink, get drunk, sober up, request food, and trade items via SkyrimNet.
+**Version 0.7.0** — NPCs drink, get drunk, sober up, request food, and trade items via SkyrimNet.
+
+**Made with AI.** iActions couldn't have been made without the aid of AI, but it is tested by real humans.
 
 > **[SkyrimNet](https://www.nexusmods.com/skyrimspecialedition/mods/198346) is REQUIRED.**
 >
