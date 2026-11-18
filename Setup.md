@@ -14,7 +14,7 @@
   - **[Magelight UI](https://www.nexusmods.com/skyrimspecialedition/mods/193303)** 1.6.0 or newer — recommended; drink and food requests use the iActions prompt. Works on 1.7.x; tested on 1.6.1170 and 1.7.104, untested on VR. SeverActions includes a copy
   - **[Papyrus MessageBox](https://www.nexusmods.com/skyrimspecialedition/mods/83578)** — older and expected to be dropped in a later version; v1.0.0 worked on VR; on 1.7.104 add the community [PapyrusMessageBox-1.7.104](https://www.nexusmods.com/skyrimspecialedition/mods/193932) build
   - With neither, use the MCM workaround below
-- **[Keyword Item Distributor](https://www.nexusmods.com/skyrimspecialedition/mods/55728)** — OPTIONAL; to tag mod drinks with the keyword `iActions_Alcohol`
+- **[Keyword Item Distributor](https://www.nexusmods.com/skyrimspecialedition/mods/55728)** — OPTIONAL; to tag mod drinks with the keyword `iActions_Alcohol` (with [Object Categorization Framework](https://www.nexusmods.com/skyrimspecialedition/mods/81469), one line covers its alcohol: see [Custom Drinks](Guide#custom-drinks))
 
 ### v0.7.0 compatibility and limitations
 

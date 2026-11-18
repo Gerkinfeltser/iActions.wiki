@@ -66,7 +66,19 @@ If the NPC asks for a drink by name ("a bottle of Black-Briar Mead"), each step 
 
 ### Custom Drinks
 
-You can add mod-added alcoholic beverages (CC content, mod-added drinks) without editing the ESP. Create or edit:
+**With Keyword Item Distributor (KID):** any item with the keyword `iActions_Alcohol` counts as alcohol. Put lines like these in a text file whose name ends in `_KID.ini` in your Data folder (in MO2, the root of any mod folder), then restart the game:
+
+```ini
+; By exact item name or EditorID
+Keyword = iActions_Alcohol|Potion|Greenwood Mead,Applewatch Cider
+
+; With Object Categorization Framework (OCF): every drink OCF marks as alcohol
+Keyword = iActions_Alcohol|Potion|OCF_AlchDrinkAlcohol
+```
+
+With [Object Categorization Framework](https://www.nexusmods.com/skyrimspecialedition/mods/81469), the OCF line is usually all you need. KID writes what it tagged to `po3_KeywordItemDistributor.log` in your SKSE log folder. Drinks found only by keyword count when an NPC or you carry them; they are not used for free spawned drinks (alcohol requirement off).
+
+**Without KID:** you can add mod-added alcoholic beverages (CC content, mod-added drinks) without editing the ESP. Create or edit:
 
 **File**: `SKSE/Plugins/iActions/extra_alcohol.json`
 
